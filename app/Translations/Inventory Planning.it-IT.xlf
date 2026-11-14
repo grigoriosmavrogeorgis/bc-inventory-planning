@@ -454,14 +454,14 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Demand Statistics - NamedType SKUNoteLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3207458723 - NamedType 1031707219" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Warning: trailing %1-day demand runs %2%% below the full-window average — history may overstate future demand (phase-out?).</source>
-          <target state="translated">Avviso: la domanda degli ultimi %1 giorni è inferiore del %2%% alla media dell'intera finestra; lo storico potrebbe sovrastimare la domanda futura (articolo in dismissione?).</target>
+          <source>Warning: trailing %1-day demand runs %2% below the full-window average — history may overstate future demand (phase-out?).</source>
+          <target state="translated">Avviso: la domanda degli ultimi %1 giorni è inferiore del %2% alla media dell'intera finestra; lo storico potrebbe sovrastimare la domanda futura (articolo in dismissione?).</target>
           <note from="Developer" annotates="general" priority="2">%1 = recent window days, %2 = deviation percent</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Demand Statistics - NamedType TrendDownLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3207458723 - NamedType 2976511010" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Warning: trailing %1-day demand runs %2%% above the full-window average — history-based values lag an upward trend.</source>
-          <target state="translated">Avviso: la domanda degli ultimi %1 giorni è superiore del %2%% alla media dell'intera finestra; i valori basati sullo storico sono in ritardo rispetto a una tendenza in crescita.</target>
+          <source>Warning: trailing %1-day demand runs %2% above the full-window average — history-based values lag an upward trend.</source>
+          <target state="translated">Avviso: la domanda degli ultimi %1 giorni è superiore del %2% alla media dell'intera finestra; i valori basati sullo storico sono in ritardo rispetto a una tendenza in crescita.</target>
           <note from="Developer" annotates="general" priority="2">%1 = recent window days, %2 = deviation percent</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Demand Statistics - NamedType TrendUpLbl</note>
         </trans-unit>
@@ -772,14 +772,14 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Run All - NamedType ProgressLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1439516025 - NamedType 3712530721" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Buffer covers demand and lead-time variability at %1%% service level.</source>
-          <target state="translated">Il margine copre la variabilità della domanda e del lead time con un livello di servizio del %1%%.</target>
+          <source>Buffer covers demand and lead-time variability at %1% service level.</source>
+          <target state="translated">Il margine copre la variabilità della domanda e del lead time con un livello di servizio del %1%.</target>
           <note from="Developer" annotates="general" priority="2">%1 = service level percent</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Safety Stock - NamedType BothVaryLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1439516025 - NamedType 186580641" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Buffer covers demand variability over a stable lead time at %1%% service level.</source>
-          <target state="translated">Il margine copre la variabilità della domanda con un lead time stabile, con un livello di servizio del %1%%.</target>
+          <source>Buffer covers demand variability over a stable lead time at %1% service level.</source>
+          <target state="translated">Il margine copre la variabilità della domanda con un lead time stabile, con un livello di servizio del %1%.</target>
           <note from="Developer" annotates="general" priority="2">%1 = service level percent</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Safety Stock - NamedType DemandVariesLbl</note>
         </trans-unit>
@@ -808,8 +808,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Safety Stock - NamedType ItemBlockedLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1439516025 - NamedType 1497909880" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Buffer covers lead-time variability over stable demand at %1%% service level.</source>
-          <target state="translated">Il margine copre la variabilità del lead time con una domanda stabile, con un livello di servizio del %1%%.</target>
+          <source>Buffer covers lead-time variability over stable demand at %1% service level.</source>
+          <target state="translated">Il margine copre la variabilità del lead time con una domanda stabile, con un livello di servizio del %1%.</target>
           <note from="Developer" annotates="general" priority="2">%1 = service level percent</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Safety Stock - NamedType LeadVariesLbl</note>
         </trans-unit>

@@ -35,7 +35,7 @@ using Microsoft.Purchases.History;
 ///   date: enough
 ///   samples for stability without scanning unbounded history.
 /// </summary>
-codeunit 73030580 "GSO Demand Statistics"
+codeunit 73030585 "GSO Demand Statistics"
 {
     SingleInstance = true;
     Permissions = tabledata "GSO Setup" = ri,
@@ -56,8 +56,8 @@ codeunit 73030580 "GSO Demand Statistics"
         CacheWorkDate: Date;
         CacheCreatedAt: DateTime;
         BackDaysFormulaLbl: Label '<-%1D>', Locked = true, Comment = '%1 = number of days; language-independent date formula';
-        TrendUpLbl: Label 'Warning: trailing %1-day demand runs %2%% above the full-window average — history-based values lag an upward trend.', Comment = '%1 = recent window days, %2 = deviation percent';
-        TrendDownLbl: Label 'Warning: trailing %1-day demand runs %2%% below the full-window average — history may overstate future demand (phase-out?).', Comment = '%1 = recent window days, %2 = deviation percent';
+        TrendUpLbl: Label 'Warning: trailing %1-day demand runs %2% above the full-window average — history-based values lag an upward trend.', Comment = '%1 = recent window days, %2 = deviation percent';
+        TrendDownLbl: Label 'Warning: trailing %1-day demand runs %2% below the full-window average — history may overstate future demand (phase-out?).', Comment = '%1 = recent window days, %2 = deviation percent';
         SKUNoteLbl: Label 'Note: %1 stockkeeping unit(s) exist for this item; standard planning reads SKU values at those locations, not these item-card values.', Comment = '%1 = number of stockkeeping units';
 
     /// <summary>

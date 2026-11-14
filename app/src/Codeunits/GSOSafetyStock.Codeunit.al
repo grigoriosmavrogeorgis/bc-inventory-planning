@@ -9,7 +9,7 @@ using Microsoft.Inventory.Item;
 /// Lead time comes from the shared ComputeLeadTime resolution, so safety stock
 /// and reorder point always agree on the lead time for an item.
 /// </summary>
-codeunit 73030582 "GSO Safety Stock"
+codeunit 73030587 "GSO Safety Stock"
 {
     Permissions = tabledata Item = rm,
                   tabledata "GSO Setup" = ri,
@@ -27,9 +27,9 @@ codeunit 73030582 "GSO Safety Stock"
         InsufficientDataLbl: Label 'Only %1 demand observations found (minimum %2).', Comment = '%1 = observations found, %2 = minimum required';
         NoLeadTimeLbl: Label 'No lead time available: no receipt history, no Lead Time Calculation, and the setup fallback is 0.';
         NoBufferLbl: Label 'No buffer needed: demand and lead time are perfectly stable over the history window.';
-        BothVaryLbl: Label 'Buffer covers demand and lead-time variability at %1%% service level.', Comment = '%1 = service level percent';
-        DemandVariesLbl: Label 'Buffer covers demand variability over a stable lead time at %1%% service level.', Comment = '%1 = service level percent';
-        LeadVariesLbl: Label 'Buffer covers lead-time variability over stable demand at %1%% service level.', Comment = '%1 = service level percent';
+        BothVaryLbl: Label 'Buffer covers demand and lead-time variability at %1% service level.', Comment = '%1 = service level percent';
+        DemandVariesLbl: Label 'Buffer covers demand variability over a stable lead time at %1% service level.', Comment = '%1 = service level percent';
+        LeadVariesLbl: Label 'Buffer covers lead-time variability over stable demand at %1% service level.', Comment = '%1 = service level percent';
         IntermittentWarnLbl: Label 'Warning: intermittent demand (ADI %1) — the Z-score method assumes roughly normal demand and may be unreliable here.', Comment = '%1 = average demand interval';
         StatsLbl: Label 'Z=%1; LT=%2 d (s=%3); D=%4/d (s=%5); n=%6 obs.', Comment = '%1 = Z-score, %2 = lead time days, %3 = lead time std dev, %4 = avg daily demand, %5 = demand std dev, %6 = observations';
         ProgressLbl: Label 'Calculating Safety Stock...\#1######### / #2#########', Comment = '#1 = current item counter, #2 = total items';

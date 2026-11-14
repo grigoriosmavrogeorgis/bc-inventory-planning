@@ -454,14 +454,14 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Demand Statistics - NamedType SKUNoteLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3207458723 - NamedType 1031707219" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Warning: trailing %1-day demand runs %2%% below the full-window average — history may overstate future demand (phase-out?).</source>
-          <target state="translated">Warning: trailing %1-day demand runs %2%% below the full-window average — history may overstate future demand (phase-out?).</target>
+          <source>Warning: trailing %1-day demand runs %2% below the full-window average — history may overstate future demand (phase-out?).</source>
+          <target state="translated">Warning: trailing %1-day demand runs %2% below the full-window average — history may overstate future demand (phase-out?).</target>
           <note from="Developer" annotates="general" priority="2">%1 = recent window days, %2 = deviation percent</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Demand Statistics - NamedType TrendDownLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3207458723 - NamedType 2976511010" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Warning: trailing %1-day demand runs %2%% above the full-window average — history-based values lag an upward trend.</source>
-          <target state="translated">Warning: trailing %1-day demand runs %2%% above the full-window average — history-based values lag an upward trend.</target>
+          <source>Warning: trailing %1-day demand runs %2% above the full-window average — history-based values lag an upward trend.</source>
+          <target state="translated">Warning: trailing %1-day demand runs %2% above the full-window average — history-based values lag an upward trend.</target>
           <note from="Developer" annotates="general" priority="2">%1 = recent window days, %2 = deviation percent</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Demand Statistics - NamedType TrendUpLbl</note>
         </trans-unit>
@@ -772,14 +772,14 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Run All - NamedType ProgressLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1439516025 - NamedType 3712530721" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Buffer covers demand and lead-time variability at %1%% service level.</source>
-          <target state="translated">Buffer covers demand and lead-time variability at %1%% service level.</target>
+          <source>Buffer covers demand and lead-time variability at %1% service level.</source>
+          <target state="translated">Buffer covers demand and lead-time variability at %1% service level.</target>
           <note from="Developer" annotates="general" priority="2">%1 = service level percent</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Safety Stock - NamedType BothVaryLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1439516025 - NamedType 186580641" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Buffer covers demand variability over a stable lead time at %1%% service level.</source>
-          <target state="translated">Buffer covers demand variability over a stable lead time at %1%% service level.</target>
+          <source>Buffer covers demand variability over a stable lead time at %1% service level.</source>
+          <target state="translated">Buffer covers demand variability over a stable lead time at %1% service level.</target>
           <note from="Developer" annotates="general" priority="2">%1 = service level percent</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Safety Stock - NamedType DemandVariesLbl</note>
         </trans-unit>
@@ -808,8 +808,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Safety Stock - NamedType ItemBlockedLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1439516025 - NamedType 1497909880" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Buffer covers lead-time variability over stable demand at %1%% service level.</source>
-          <target state="translated">Buffer covers lead-time variability over stable demand at %1%% service level.</target>
+          <source>Buffer covers lead-time variability over stable demand at %1% service level.</source>
+          <target state="translated">Buffer covers lead-time variability over stable demand at %1% service level.</target>
           <note from="Developer" annotates="general" priority="2">%1 = service level percent</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Safety Stock - NamedType LeadVariesLbl</note>
         </trans-unit>

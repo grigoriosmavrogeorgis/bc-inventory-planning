@@ -20,8 +20,9 @@ using Microsoft.Inventory.Planning;
 ///   values batch mode would have written there.
 /// - SingleInstance with a per-run cache: the event fires once per planned
 ///   item/SKU, and a cold ILE aggregation per call would make a large planning
-///   run crawl. The cache invalidates after 5 minutes or when the setup is
-///   saved, and an item's entry when the item is modified; eligibility
+///   run crawl. The cache invalidates after 5 minutes, when the setup is
+///   saved or when the work date changes, and an item's entry when the item
+///   is modified; eligibility
 ///   (blocked, excluded, make-to-order) is rechecked on every call, before
 ///   the cache.
 /// - The supplied reorder point is built on the safety stock supplied with it.
@@ -51,6 +52,7 @@ codeunit 73030587 "GSO Planning Provider"
         CachedItemStamp: Dictionary of [Code[20], DateTime];
         CacheCreatedAt: DateTime;
         CacheSetupStamp: DateTime;
+        CacheWorkDate: Date;
         CacheTTLMinutes: Integer;
         DynamicSupplyLbl: Label 'Supplied at planning time: SS=%1, ROP=%2, RQ=%3.', Comment = '%1 = safety stock, %2 = reorder point, %3 = reorder quantity (0 = not supplied)';
 
@@ -143,9 +145,10 @@ codeunit 73030587 "GSO Planning Provider"
     end;
 
     /// <summary>
-    /// Drops the per-run cache once it passes its TTL or the setup has been
-    /// saved since it was built, so a changed setting (EOQ target, service
-    /// level, history window...) is used by the next planning run.
+    /// Drops the per-run cache once it passes its TTL, the setup has been
+    /// saved since it was built, or the work date has changed, so a changed
+    /// setting (EOQ target, service level, history window...) or a moved
+    /// history window is used by the next planning run.
     ///
     /// Nested rather than combined with OR: AL does not short-circuit boolean
     /// operators, so subtracting CacheCreatedAt would be evaluated even when it
@@ -160,10 +163,12 @@ codeunit 73030587 "GSO Planning Provider"
         if CacheCreatedAt <> 0DT then
             if CurrentDateTime() - CacheCreatedAt <= CacheTTLMinutes * 60000 then
                 if CacheSetupStamp = Setup.SystemModifiedAt then
-                    exit;
+                    if CacheWorkDate = WorkDate() then
+                        exit;
 
         ClearCache();
         CacheSetupStamp := Setup.SystemModifiedAt;
+        CacheWorkDate := WorkDate();
     end;
 
     /// <summary>

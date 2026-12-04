@@ -196,6 +196,29 @@ codeunit 50208 "GSO Planning Provider Tests"
     end;
 
     [Test]
+    procedure WorkDateMoved_CachedValuesDropped()
+    var
+        Item: Record Item;
+        Provider: Codeunit "GSO Planning Provider";
+        SS, ROP, RQ : Decimal;
+        OriginalWorkDate: Date;
+        ServedAfterMove: Boolean;
+    begin
+        TestLib.InitSetup();
+        EnableProvider();
+        CreatePlannedItem(Item); // sales on the 30 days before the work date
+        Assert.IsTrue(Provider.TryGetPlanningValues(Item."No.", SS, ROP, RQ), 'Provider serves values');
+
+        // 100 days later every sale has left the 90-day window.
+        OriginalWorkDate := WorkDate();
+        WorkDate(OriginalWorkDate + 100);
+        ServedAfterMove := Provider.TryGetPlanningValues(Item."No.", SS, ROP, RQ);
+        WorkDate(OriginalWorkDate);
+
+        Assert.IsFalse(ServedAfterMove, 'The moved history window is used at once, not the values cached for the old work date');
+    end;
+
+    [Test]
     procedure ItemModified_CachedValuesDropped()
     var
         Item: Record Item;

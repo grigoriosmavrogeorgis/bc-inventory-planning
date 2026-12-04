@@ -493,6 +493,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Install - NamedType SetupTitleLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 141275559 - NamedType 3788215960" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The Parameter String "%1" is not valid for the Inventory Planning job. Use SAFETYSTOCK, REORDERPOINT, EOQ, ADVISOR or ALL (or leave it empty for ALL).</source>
+          <note from="Developer" annotates="general" priority="2">%1 = the parameter string on the job queue entry</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Job Queue - NamedType UnknownParameterErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2691105617 - NamedType 1634871408" size-unit="char" translate="yes" xml:space="preserve">
           <source>Supplied at planning time: SS=%1, ROP=%2, RQ=%3.</source>
           <note from="Developer" annotates="general" priority="2">%1 = safety stock, %2 = reorder point, %3 = reorder quantity (0 = not supplied)</note>

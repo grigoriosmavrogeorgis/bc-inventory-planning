@@ -132,6 +132,38 @@ codeunit 50209 "GSO Lifecycle Tests"
     end;
 
     [Test]
+    procedure JobQueue_AllParameter_RunsAll()
+    var
+        Item: Record Item;
+    begin
+        PrepareScheduledItem(Item);
+
+        RunScheduledJob('ALL');
+
+        Item.Get(Item."No.");
+        Assert.IsTrue(Item."Safety Stock Quantity" > 0, 'Safety stock written');
+        Assert.IsTrue(Item."Reorder Point" > 0, 'Reorder point written');
+        Assert.IsTrue(Item."Reorder Quantity" > 0, 'EOQ written');
+    end;
+
+    [Test]
+    procedure JobQueue_UnknownParameter_ErrorsAndWritesNothing()
+    var
+        Item: Record Item;
+    begin
+        PrepareScheduledItem(Item);
+
+        asserterror RunScheduledJob('EOQQ');
+
+        Assert.ExpectedError('"EOQQ" is not valid');
+        Item.Get(Item."No.");
+        Assert.AreEqual(0, Item."Safety Stock Quantity", 'A typo must not widen the job: no safety stock');
+        Assert.AreEqual(0, Item."Reorder Point", 'No reorder point');
+        Assert.AreEqual(0, Item."Reorder Quantity", 'No EOQ');
+        Assert.AreEqual(0, TestLib.CountLog(Item."No."), 'Nothing logged');
+    end;
+
+    [Test]
     procedure JobQueue_Parameter_TrimmedAndCaseInsensitive()
     var
         Item: Record Item;

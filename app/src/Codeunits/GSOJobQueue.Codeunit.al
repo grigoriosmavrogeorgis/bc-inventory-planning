@@ -6,11 +6,15 @@ using System.Threading;
 /// <summary>
 /// Job Queue entry point for scheduled recalculation. The Parameter String on
 /// the Job Queue Entry selects what runs: SAFETYSTOCK, REORDERPOINT, EOQ,
-/// ADVISOR, or ALL (default when empty). Results are applied and logged.
+/// ADVISOR, or ALL (also when empty). Any other value is an error, so a typo
+/// never widens a scheduled job into a full run. Results are applied and logged.
 /// </summary>
 codeunit 73030588 "GSO Job Queue"
 {
     TableNo = "Job Queue Entry";
+
+    var
+        UnknownParameterErr: Label 'The Parameter String "%1" is not valid for the Inventory Planning job. Use SAFETYSTOCK, REORDERPOINT, EOQ, ADVISOR or ALL (or leave it empty for ALL).', Comment = '%1 = the parameter string on the job queue entry';
 
     trigger OnRun()
     var
@@ -37,8 +41,10 @@ codeunit 73030588 "GSO Job Queue"
                 Processed := EOQCalc.CalculateBulk(Item, true);
             'ADVISOR':
                 Processed := PolicyAdvisor.AdviseBulk(Item, true);
-            else
+            '', 'ALL':
                 Processed := RunAll.RunBulk(Item, true);
+            else
+                Error(UnknownParameterErr, Rec."Parameter String");
         end;
 
         Telemetry.LogScheduledRun(Param, Processed, CurrentDateTime() - StartTime);

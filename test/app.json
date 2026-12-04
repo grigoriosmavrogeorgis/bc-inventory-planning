@@ -6,7 +6,7 @@
   "brief": "Tests for the Inventory Planning app.",
   "description": "Test suite for the consolidated Inventory Planning app: math helpers, demand statistics, and the four calculators.",
   "privacyStatement": "https://insidebusinesscentral.com/privacy/",
-  "EULA": "https://github.com/GmsoftLtd/bc-inventory-planning/blob/main/LICENSE",
+  "EULA": "https://github.com/grigoriosmavrogeorgis/bc-inventory-planning/blob/main/LICENSE",
   "help": "https://insidebusinesscentral.com/",
   "url": "https://insidebusinesscentral.com/",
   "logo": "",

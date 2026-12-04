@@ -2,8 +2,11 @@ namespace GMSoft.InventoryPlanning;
 
 /// <summary>
 /// Planner access: run the calculators, use the worksheet, read the log and
-/// setup. Writes to Item and the log happen through the calculators' own
-/// Permissions elevation, so this set stays read-only on data.
+/// setup. A codeunit's Permissions property only raises an indirect
+/// permission the user already has, so the planner gets indirect Insert on
+/// the log (every logged calculation inserts a row) and on setup (GetSetup
+/// creates the record when it is missing). Direct writes stay with the admin
+/// set. Item writes rely on the user's standard Business Central permissions.
 /// </summary>
 permissionset 73030576 "GSO - User"
 {
@@ -11,8 +14,8 @@ permissionset 73030576 "GSO - User"
     Assignable = true;
 
     Permissions =
-        tabledata "GSO Setup" = R,
-        tabledata "GSO Calculation Log" = R,
+        tabledata "GSO Setup" = Ri,
+        tabledata "GSO Calculation Log" = Ri,
         tabledata "GSO Planning Proposal" = RIMD,
         table "GSO Setup" = X,
         table "GSO Calculation Log" = X,

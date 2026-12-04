@@ -330,9 +330,12 @@ codeunit 50209 "GSO Lifecycle Tests"
         FindTableData(UserRoleTxt, Database::"GSO Setup", ExpandedPermission);
         Assert.AreEqual(ExpandedPermission."Read Permission"::Yes, ExpandedPermission."Read Permission", 'User reads setup');
         Assert.AreEqual(ExpandedPermission."Modify Permission"::" ", ExpandedPermission."Modify Permission", 'User cannot change setup');
+        Assert.AreEqual(ExpandedPermission."Insert Permission"::Indirect, ExpandedPermission."Insert Permission", 'User creates missing setup only through the app');
 
         FindTableData(UserRoleTxt, Database::"GSO Calculation Log", ExpandedPermission);
         Assert.AreEqual(ExpandedPermission."Read Permission"::Yes, ExpandedPermission."Read Permission", 'User reads the log');
+        Assert.AreEqual(ExpandedPermission."Insert Permission"::Indirect, ExpandedPermission."Insert Permission", 'Calculations insert log entries for the user, indirectly');
+        Assert.AreEqual(ExpandedPermission."Modify Permission"::" ", ExpandedPermission."Modify Permission", 'User cannot change log entries');
         Assert.AreEqual(ExpandedPermission."Delete Permission"::" ", ExpandedPermission."Delete Permission", 'User cannot delete log entries');
 
         FindTableData(UserRoleTxt, Database::"GSO Planning Proposal", ExpandedPermission);

@@ -50,6 +50,15 @@ codeunit 50207 "GSO Run All Tests"
         ItemFilter.MarkedOnly(true);
     end;
 
+    local procedure SetReorderPointWrite(WriteReorderPoint: Boolean)
+    var
+        Setup: Record "GSO Setup";
+    begin
+        Setup.GetSetup();
+        Setup."Apply Reorder Point" := WriteReorderPoint;
+        Setup.Modify(false);
+    end;
+
     local procedure CountMaxInventoryLogs(ItemNo: Code[20]): Integer
     var
         LogEntry: Record "GSO Calculation Log";
@@ -216,6 +225,84 @@ codeunit 50207 "GSO Run All Tests"
         Item.Get(Item."No.");
         Assert.AreEqual(50, Item."Reorder Point", 'When the run does not rewrite the maximum, the cap at the existing one still holds');
         Assert.AreEqual(50, Item."Maximum Inventory", 'Maximum untouched');
+    end;
+
+    [Test]
+    procedure MaximumInventory_ReorderPointWriteOff_BuiltOnStoredReorderPoint()
+    var
+        Item: Record Item;
+        LogEntry: Record "GSO Calculation Log";
+        RunAll: Codeunit "GSO Run All";
+    begin
+        TestLib.InitSetup();
+        SetReorderPointWrite(false);
+        CreateSmoothItem(Item);
+        SetMaximumQtyPolicy(Item, 0);
+        Item."Reorder Point" := 500;
+        Item.Modify(false);
+
+        RunAll.RunForItem(Item."No.", true);
+
+        Item.Get(Item."No.");
+        Assert.AreEqual(500, Item."Reorder Point", 'The reorder point is not written');
+        Assert.IsTrue(Item."Reorder Quantity" > 0, 'EOQ written');
+        Assert.AreEqual(500 + Item."Reorder Quantity", Item."Maximum Inventory", 'Maximum Inventory sits on the stored reorder point, not the unwritten calculated one');
+        Assert.IsTrue(TestLib.FindLastLog(Item."No.", LogEntry."Calculation Type"::"Maximum Inventory", LogEntry), 'Logged');
+        Assert.AreEqual(500, LogEntry."Raw Result", 'The log shows the reorder point actually used');
+    end;
+
+    [Test]
+    procedure MaximumInventory_EOQWriteOff_UsesCalculatedEOQ()
+    var
+        Item: Record Item;
+        Setup: Record "GSO Setup";
+        EOQCalc: Codeunit "GSO EOQ";
+        RunAll: Codeunit "GSO Run All";
+        ResultCode: Enum "GSO Result Code";
+        ExpectedEOQ: Decimal;
+    begin
+        TestLib.InitSetup();
+        Setup.GetSetup();
+        Setup."Apply EOQ" := false;
+        Setup.Modify(false);
+        CreateSmoothItem(Item);
+        SetMaximumQtyPolicy(Item, 0);
+        EOQCalc.CalculatePreview(Item, ResultCode, ExpectedEOQ);
+
+        RunAll.RunForItem(Item."No.", true);
+
+        Item.Get(Item."No.");
+        Assert.AreEqual(0, Item."Reorder Quantity", 'The EOQ is not written');
+        Assert.IsTrue(Item."Reorder Point" > 0, 'The reorder point is written');
+        Assert.AreEqual(Item."Reorder Point" + ExpectedEOQ, Item."Maximum Inventory", 'The order-up-to level still uses the calculated EOQ as the order size');
+    end;
+
+    [Test]
+    procedure Proposals_ReorderPointWriteOff_MaximumBuiltOnStoredReorderPoint()
+    var
+        Item: Record Item;
+        ItemFilter: Record Item;
+        TempProposal: Record "GSO Planning Proposal" temporary;
+        RunAll: Codeunit "GSO Run All";
+    begin
+        TestLib.InitSetup();
+        SetReorderPointWrite(false);
+        CreateSmoothItem(Item);
+        SetMaximumQtyPolicy(Item, 0);
+        Item."Reorder Point" := 500;
+        Item.Modify(false);
+        ItemFilter.SetRange("No.", Item."No.");
+
+        RunAll.BuildProposals(TempProposal, ItemFilter);
+
+        TempProposal.FindFirst();
+        Assert.AreNotEqual(500, TempProposal."Proposed Reorder Point", 'The calculated reorder point differs from the stored one');
+        Assert.AreEqual(500 + TempProposal."Proposed EOQ", TempProposal."Proposed Maximum Inventory", 'The preview builds the maximum on the reorder point that stays stored');
+
+        RunAll.ApplySelected(TempProposal);
+
+        Item.Get(Item."No.");
+        Assert.AreEqual(TempProposal."Proposed Maximum Inventory", Item."Maximum Inventory", 'Apply writes the maximum the worksheet showed');
     end;
 
     [Test]

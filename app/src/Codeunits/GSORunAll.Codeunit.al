@@ -101,9 +101,10 @@ codeunit 73030586 "GSO Run All"
         NewMax: Decimal;
         PreviousMax: Decimal;
     begin
-        if not CanApplyMaxInventory(ROPValue, ROPCode, EOQOk, EOQQty) then
-            exit(false);
         if not Item.Get(ItemNo) then
+            exit(false);
+        ROPValue := ReorderPointKept(Item, ROPValue);
+        if not CanApplyMaxInventory(ROPValue, ROPCode, EOQOk, EOQQty) then
             exit(false);
         if Item."Reordering Policy" <> Item."Reordering Policy"::"Maximum Qty." then
             exit(false);
@@ -117,6 +118,18 @@ codeunit 73030586 "GSO Run All"
         Item.Modify(true);
         LogMaxInventory(ItemNo, ROPValue, EOQQty, NewMax, PreviousMax);
         exit(true);
+    end;
+
+    /// <summary>
+    /// The reorder point the item keeps after the run: the calculated one when
+    /// setup writes it, otherwise the stored one. Maximum Inventory is built on
+    /// this value, so it never ends up below the reorder point planning uses.
+    /// </summary>
+    local procedure ReorderPointKept(Item: Record Item; CalculatedROP: Decimal): Decimal
+    begin
+        if Setup."Apply Reorder Point" then
+            exit(CalculatedROP);
+        exit(Item."Reorder Point");
     end;
 
     /// <summary>
@@ -319,11 +332,14 @@ codeunit 73030586 "GSO Run All"
     /// Maximum Qty. policy, under the same conditions as TryApplyMaxInventory.
     /// </summary>
     local procedure SetMaximumInventoryPreview(var Proposal: Record "GSO Planning Proposal"; Item: Record Item)
+    var
+        ROPKept: Decimal;
     begin
         if not PreviewEndsOnMaximumQty(Proposal, Item) then
             exit;
-        if CanApplyMaxInventory(Proposal."Proposed Reorder Point", Proposal."ROP Result Code", IsUsableResult(Proposal."EOQ Result Code"), Proposal."Proposed EOQ") then
-            Proposal."Proposed Maximum Inventory" := Proposal."Proposed Reorder Point" + Proposal."Proposed EOQ";
+        ROPKept := ReorderPointKept(Item, Proposal."Proposed Reorder Point");
+        if CanApplyMaxInventory(ROPKept, Proposal."ROP Result Code", IsUsableResult(Proposal."EOQ Result Code"), Proposal."Proposed EOQ") then
+            Proposal."Proposed Maximum Inventory" := ROPKept + Proposal."Proposed EOQ";
     end;
 
     /// <summary>

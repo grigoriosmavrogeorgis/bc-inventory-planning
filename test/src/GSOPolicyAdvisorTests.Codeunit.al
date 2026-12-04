@@ -437,6 +437,67 @@ codeunit 50206 "GSO Policy Advisor Tests"
     end;
 
     [Test]
+    procedure Log_ResultCodes_TellSkipsFromAdvice()
+    var
+        Advised, ShortHistory, Excluded, Blocked, Service : Record Item;
+        PolicyAdvisor: Codeunit "GSO Policy Advisor";
+        Pattern: Text[30];
+        Note: Text[250];
+    begin
+        Init();
+        CreateSmoothItem(Advised);
+        TestLib.CreateItem(ShortHistory);
+        TestLib.AddSales(ShortHistory."No.", 1, 3, 1, 10, 10);
+        CreateSmoothItem(Excluded);
+        Excluded."GSO Exclude From Planning" := true;
+        Excluded.Modify(false);
+        CreateSmoothItem(Blocked);
+        Blocked.Blocked := true;
+        Blocked.Modify(false);
+        CreateSmoothItem(Service);
+        Service.Type := Service.Type::Service;
+        Service.Modify(false);
+
+        PolicyAdvisor.AdviseForItem(Advised."No.", false, Pattern, Note);
+        PolicyAdvisor.AdviseForItem(ShortHistory."No.", false, Pattern, Note);
+        PolicyAdvisor.AdviseForItem(Excluded."No.", false, Pattern, Note);
+        PolicyAdvisor.AdviseForItem(Blocked."No.", false, Pattern, Note);
+        PolicyAdvisor.AdviseForItem(Service."No.", false, Pattern, Note);
+
+        AssertAdviceResult(Advised."No.", Enum::"GSO Result Code"::OK, 'Real advice');
+        AssertAdviceResult(ShortHistory."No.", Enum::"GSO Result Code"::"Insufficient Demand Data", 'Too little history');
+        AssertAdviceResult(Excluded."No.", Enum::"GSO Result Code"::Excluded, 'Excluded item');
+        AssertAdviceResult(Blocked."No.", Enum::"GSO Result Code"::"Item Blocked", 'Blocked item');
+        AssertAdviceResult(Service."No.", Enum::"GSO Result Code"::"Not an Inventory Item", 'Service item');
+    end;
+
+    [Test]
+    procedure Log_MakeToOrder_ResultCode()
+    var
+        Item: Record Item;
+        PolicyAdvisor: Codeunit "GSO Policy Advisor";
+        Pattern: Text[30];
+        Note: Text[250];
+    begin
+        Init();
+        CreateSmoothItem(Item);
+        Item."Manufacturing Policy" := Item."Manufacturing Policy"::"Make-to-Order";
+        Item.Modify(false);
+
+        PolicyAdvisor.AdviseForItem(Item."No.", false, Pattern, Note);
+
+        AssertAdviceResult(Item."No.", Enum::"GSO Result Code"::"Make-to-Order Skipped", 'Make-to-order item');
+    end;
+
+    local procedure AssertAdviceResult(ItemNo: Code[20]; Expected: Enum "GSO Result Code"; Context: Text)
+    var
+        LogEntry: Record "GSO Calculation Log";
+    begin
+        Assert.IsTrue(TestLib.FindLastLog(ItemNo, LogEntry."Calculation Type"::"Policy Advice", LogEntry), Context + ': logged');
+        Assert.AreEqual(Expected, LogEntry."Result Code", Context + ': result code');
+    end;
+
+    [Test]
     procedure Bulk_AdvisesFilteredItems()
     var
         Item1, Item2 : Record Item;

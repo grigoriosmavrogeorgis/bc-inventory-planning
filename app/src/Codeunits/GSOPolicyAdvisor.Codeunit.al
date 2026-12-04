@@ -63,6 +63,7 @@ codeunit 73030585 "GSO Policy Advisor"
         ADI: Decimal;
         CV2: Decimal;
         Applied: Boolean;
+        ResultCode: Enum "GSO Result Code";
     begin
         EnsureSetup();
         Pattern := '';
@@ -73,8 +74,8 @@ codeunit 73030585 "GSO Policy Advisor"
             exit(Recommendation::"Insufficient Data");
         end;
 
-        if not CheckEligible(Item, Recommendation, Note) then begin
-            LogAdvice(Item, 0, 0, 0, 0, 0, Pattern, Recommendation, false, DoLog, Note);
+        if not CheckEligible(Item, Recommendation, ResultCode, Note) then begin
+            LogAdvice(Item, 0, 0, 0, 0, 0, Pattern, Recommendation, false, DoLog, ResultCode, Note);
             exit(Recommendation);
         end;
 
@@ -84,7 +85,7 @@ codeunit 73030585 "GSO Policy Advisor"
             Recommendation := Recommendation::"Insufficient Data";
             Pattern := UnknownTxt;
             Note := CopyStr(StrSubstNo(InsufficientLbl, Observations, Setup."Min Demand Observations"), 1, MaxStrLen(Note));
-            LogAdvice(Item, AvgDemand, Observations, ADI, CV2, 0, Pattern, Recommendation, false, DoLog, Note);
+            LogAdvice(Item, AvgDemand, Observations, ADI, CV2, 0, Pattern, Recommendation, false, DoLog, ResultCode::"Insufficient Demand Data", Note);
             exit(Recommendation);
         end;
 
@@ -93,27 +94,38 @@ codeunit 73030585 "GSO Policy Advisor"
 
         Applied := ApplyPolicy(Item, Recommendation, Apply);
 
-        LogAdvice(Item, AvgDemand, Observations, ADI, CV2, StdDev, Pattern, Recommendation, Applied, DoLog, Note);
+        LogAdvice(Item, AvgDemand, Observations, ADI, CV2, StdDev, Pattern, Recommendation, Applied, DoLog, ResultCode::OK, Note);
         exit(Recommendation);
     end;
 
     /// <summary>
-    /// False, with the recommendation and note set, when the item gets no
-    /// demand-based advice.
+    /// False, with the recommendation, result code and note set, when the item
+    /// gets no demand-based advice. The result code is logged, so the log tells
+    /// skipped items apart from real advice.
     /// </summary>
-    local procedure CheckEligible(Item: Record Item; var Recommendation: Enum "GSO Policy Recommendation"; var Note: Text[250]): Boolean
+    local procedure CheckEligible(Item: Record Item; var Recommendation: Enum "GSO Policy Recommendation"; var ResultCode: Enum "GSO Result Code"; var Note: Text[250]): Boolean
     begin
         Recommendation := Recommendation::"Insufficient Data";
         case true of
             Item.Type <> Item.Type::Inventory:
-                Note := NotInventoryLbl;
+                begin
+                    ResultCode := ResultCode::"Not an Inventory Item";
+                    Note := NotInventoryLbl;
+                end;
             Item.Blocked:
-                Note := ItemBlockedLbl;
+                begin
+                    ResultCode := ResultCode::"Item Blocked";
+                    Note := ItemBlockedLbl;
+                end;
             Item."GSO Exclude From Planning":
-                Note := ExcludedLbl;
+                begin
+                    ResultCode := ResultCode::Excluded;
+                    Note := ExcludedLbl;
+                end;
             Setup."Skip Make-to-Order" and DemandStats.IsMakeToOrder(Item):
                 begin
                     Recommendation := Recommendation::Order;
+                    ResultCode := ResultCode::"Make-to-Order Skipped";
                     Note := MTOLbl;
                 end;
             else
@@ -244,7 +256,7 @@ codeunit 73030585 "GSO Policy Advisor"
         exit(Format(Item."Expiration Calculation") <> '');
     end;
 
-    local procedure LogAdvice(Item: Record Item; AvgD: Decimal; Obs: Integer; ADI: Decimal; CV2: Decimal; StdDev: Decimal; Pattern: Text[30]; Recommendation: Enum "GSO Policy Recommendation"; Applied: Boolean; DoLog: Boolean; Note: Text[250])
+    local procedure LogAdvice(Item: Record Item; AvgD: Decimal; Obs: Integer; ADI: Decimal; CV2: Decimal; StdDev: Decimal; Pattern: Text[30]; Recommendation: Enum "GSO Policy Recommendation"; Applied: Boolean; DoLog: Boolean; ResultCode: Enum "GSO Result Code"; Note: Text[250])
     var
         LogEntry: Record "GSO Calculation Log";
     begin
@@ -265,7 +277,7 @@ codeunit 73030585 "GSO Policy Advisor"
         LogEntry."Demand Pattern" := Pattern;
         LogEntry."Recommended Policy" := Recommendation;
         LogEntry.Applied := Applied;
-        LogEntry."Result Code" := LogEntry."Result Code"::OK;
+        LogEntry."Result Code" := ResultCode;
         LogEntry.Note := Note;
         LogEntry.Insert(true);
     end;

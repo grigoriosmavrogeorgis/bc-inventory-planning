@@ -2,7 +2,7 @@
   "id": "1847f862-8f8f-41bf-9bc1-e3093dc9c5b5",
   "name": "Inventory Planning",
   "publisher": "GMSOFT Limited",
-  "version": "1.29.3.1",
+  "version": "2.0.0.0",
   "brief": "Safety stock, reorder point, EOQ and replenishment policy advice from actual demand history.",
   "description": "Consolidates the four free GMSoft planning calculators into one app. Computes safety stock (Z-score method), reorder point, EOQ (Wilson formula) and a recommended reordering policy from Item Ledger Entry history, writes them to the standard planning fields, and can optionally supply them dynamically at planning time via the Planning-Get Parameters integration events.",
   "privacyStatement": "https://gmsoftdynamics.com/privacy-statement-uk/",

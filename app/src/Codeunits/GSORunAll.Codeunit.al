@@ -181,7 +181,9 @@ codeunit 73030586 "GSO Run All"
         Total: Integer;
         Done: Integer;
     begin
-        Item.CopyFilters(ItemFilter);
+        // Copy, not CopyFilters: a multi-selection on the Item List arrives as
+        // marks plus MarkedOnly, which CopyFilters drops.
+        Item.Copy(ItemFilter);
         Item.SetRange(Type, Item.Type::Inventory);
         Item.SetRange(Blocked, false);
         Item.SetRange("GSO Exclude From Planning", false);
@@ -230,7 +232,9 @@ codeunit 73030586 "GSO Run All"
         Proposal.Reset();
         Proposal.DeleteAll(false);
 
-        Item.CopyFilters(ItemFilter);
+        // Copy, not CopyFilters: a multi-selection on the Item List arrives as
+        // marks plus MarkedOnly, which CopyFilters drops.
+        Item.Copy(ItemFilter);
         Item.SetRange(Type, Item.Type::Inventory);
         Item.SetRange(Blocked, false);
         Item.SetRange("GSO Exclude From Planning", false);

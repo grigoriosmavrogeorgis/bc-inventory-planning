@@ -32,6 +32,24 @@ codeunit 50207 "GSO Run All Tests"
         Item.Modify(false);
     end;
 
+    /// <summary>
+    /// Three items in the filter with the first and last marked, the way the
+    /// Item List hands over a multi-selection of rows that are not next to
+    /// each other: marks plus MarkedOnly. The middle item must stay untouched.
+    /// </summary>
+    local procedure SelectFirstAndLast(var ItemFilter: Record Item; var Item1: Record Item; var Item2: Record Item; var Item3: Record Item)
+    begin
+        CreateSmoothItem(Item1);
+        CreateSmoothItem(Item2);
+        CreateSmoothItem(Item3);
+        ItemFilter.SetFilter("No.", '%1|%2|%3', Item1."No.", Item2."No.", Item3."No.");
+        ItemFilter.Get(Item1."No.");
+        ItemFilter.Mark(true);
+        ItemFilter.Get(Item3."No.");
+        ItemFilter.Mark(true);
+        ItemFilter.MarkedOnly(true);
+    end;
+
     local procedure CountMaxInventoryLogs(ItemNo: Code[20]): Integer
     var
         LogEntry: Record "GSO Calculation Log";
@@ -198,6 +216,63 @@ codeunit 50207 "GSO Run All Tests"
         Item.Get(Item."No.");
         Assert.AreEqual(50, Item."Reorder Point", 'When the run does not rewrite the maximum, the cap at the existing one still holds');
         Assert.AreEqual(50, Item."Maximum Inventory", 'Maximum untouched');
+    end;
+
+    [Test]
+    procedure Bulk_MultiSelection_ProcessesOnlySelectedItems()
+    var
+        Item1, Item2, Item3 : Record Item;
+        ItemFilter: Record Item;
+        RunAll: Codeunit "GSO Run All";
+    begin
+        TestLib.InitSetup();
+        SelectFirstAndLast(ItemFilter, Item1, Item2, Item3);
+
+        Assert.AreEqual(2, RunAll.RunBulk(ItemFilter, true), 'Only the two selected items');
+
+        Item1.Get(Item1."No.");
+        Item2.Get(Item2."No.");
+        Item3.Get(Item3."No.");
+        Assert.IsTrue(Item1."Reorder Point" > 0, 'First selected item written');
+        Assert.IsTrue(Item3."Reorder Point" > 0, 'Second selected item written');
+        Assert.AreEqual(0, Item2."Reorder Point", 'The unselected item in between is untouched');
+        Assert.AreEqual(0, TestLib.CountLog(Item2."No."), 'Nor logged');
+    end;
+
+    [Test]
+    procedure AdviseBulk_MultiSelection_ProcessesOnlySelectedItems()
+    var
+        Item1, Item2, Item3 : Record Item;
+        ItemFilter: Record Item;
+        PolicyAdvisor: Codeunit "GSO Policy Advisor";
+    begin
+        TestLib.InitSetup();
+        SelectFirstAndLast(ItemFilter, Item1, Item2, Item3);
+
+        Assert.AreEqual(2, PolicyAdvisor.AdviseBulk(ItemFilter, true), 'Only the two selected items');
+        Assert.AreEqual(0, TestLib.CountLog(Item2."No."), 'The unselected item in between is not advised');
+    end;
+
+    [Test]
+    procedure CalculatorBulks_MultiSelection_ProcessOnlySelectedItems()
+    var
+        Item1, Item2, Item3 : Record Item;
+        ItemFilter: Record Item;
+        SafetyStockCalc: Codeunit "GSO Safety Stock";
+        ReorderPointCalc: Codeunit "GSO Reorder Point";
+        EOQCalc: Codeunit "GSO EOQ";
+    begin
+        TestLib.InitSetup();
+        SelectFirstAndLast(ItemFilter, Item1, Item2, Item3);
+
+        Assert.AreEqual(2, SafetyStockCalc.CalculateBulk(ItemFilter, 0, true), 'Safety stock: only the two selected items');
+        Assert.AreEqual(2, ReorderPointCalc.CalculateBulk(ItemFilter, true), 'Reorder point: only the two selected items');
+        Assert.AreEqual(2, EOQCalc.CalculateBulk(ItemFilter, true), 'EOQ: only the two selected items');
+
+        Item2.Get(Item2."No.");
+        Assert.AreEqual(0, Item2."Safety Stock Quantity", 'Unselected item: no safety stock');
+        Assert.AreEqual(0, Item2."Reorder Point", 'Unselected item: no reorder point');
+        Assert.AreEqual(0, Item2."Reorder Quantity", 'Unselected item: no EOQ');
     end;
 
     [Test]

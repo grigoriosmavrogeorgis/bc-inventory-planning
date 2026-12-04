@@ -23,7 +23,7 @@ codeunit 50209 "GSO Lifecycle Tests"
     var
         Assert: Codeunit "Library Assert";
         TestLib: Codeunit "GSO Test Library";
-        AppIdTxt: Label '16b338f4-22c0-4426-8d1b-946290d76d30', Locked = true;
+        AppIdTxt: Label '1847f862-8f8f-41bf-9bc1-e3093dc9c5b5', Locked = true;
         UserRoleTxt: Label 'GSO - USER', Locked = true;
         AdminRoleTxt: Label 'GSO', Locked = true;
         UserMustRunMsg: Label 'GSO - User must be able to run %1 %2', Locked = true;

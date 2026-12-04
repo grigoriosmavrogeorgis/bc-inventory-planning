@@ -3,5 +3,6 @@
     "GSO"
   ],
   "name": "Inventory Planning",
-  "publisher": "GMSOFT Limited"
+  "publisher": "GMSOFT Limited",
+  "baselinePackageCachePath": "./.appSourceCopPackages"
 }

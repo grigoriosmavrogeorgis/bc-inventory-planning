@@ -54,6 +54,9 @@ page 73030576 "GSO Calculation Log"
                 }
                 field("Recommended Policy"; Rec."Recommended Policy")
                 {
+                    // The enum's first value is Insufficient Data, so other
+                    // calculators' entries would otherwise show it.
+                    HideValue = not IsPolicyAdvice;
                     ToolTip = 'Specifies the recommended reordering policy (policy advice entries only).';
                 }
                 field("Demand Pattern"; Rec."Demand Pattern")
@@ -78,6 +81,7 @@ page 73030576 "GSO Calculation Log"
                 }
                 field("Service Level %"; Rec."Service Level %")
                 {
+                    BlankZero = true;
                     ToolTip = 'Specifies the service level used (safety stock entries only).';
                 }
                 field(Note; Rec.Note)
@@ -91,4 +95,12 @@ page 73030576 "GSO Calculation Log"
             }
         }
     }
+
+    var
+        IsPolicyAdvice: Boolean;
+
+    trigger OnAfterGetRecord()
+    begin
+        IsPolicyAdvice := Rec."Calculation Type" = Rec."Calculation Type"::"Policy Advice";
+    end;
 }

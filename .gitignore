@@ -10,3 +10,6 @@ rad.json
 # signing toolchain - restored on demand by build/sign.ps1
 build/.tools/
 build/out/
+
+# AL Test Runner code coverage output
+.coverage/

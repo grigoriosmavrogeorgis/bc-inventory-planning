@@ -1,0 +1,124 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 2 /Kids [6 0 R 8 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 4785 >>
+stream
+0.09 0.16 0.23 rg BT /F2 25 Tf 1 0 0 1 49 783 Tm (GMSOFT Inventory Planning) Tj ET
+0.0 0.48 0.50 RG 1.5 w 49 758 m 546 758 l S
+0.04 0.37 0.40 rg BT /F2 16 Tf 1 0 0 1 49 737 Tm (Phase 5.4 \267 Final M01 Runtime Acceptance) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 49 715 Tm (6 December 2026 \267 Europe/London \(GMT\) \267 Inventory Planning 2.0.0.0) Tj ET
+0.09 0.16 0.23 rg BT /F2 10.2 Tf 1 0 0 1 49 696 Tm (M01 verdict: Conditional pass. Phase 5.4 blocked at preflight.) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 49 677 Tm (The runtime target is the existing disposable gso-m01-bc29 container. The prior validation identified) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 49 663 Tm (Business Central 29.1.57326.58275 GB, platform 29.0.58113.0, tenant default. Live identity and) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 49 649 Tm (package installation could not be confirmed during this attempt.) Tj ET
+0.04 0.37 0.40 rg BT /F2 13 Tf 1 0 0 1 49 624 Tm (Preflight and reused evidence) Tj ET
+0.09 0.16 0.23 rg BT /F2 10.2 Tf 1 0 0 1 49 602 Tm (-) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 602 Tm (Host memory. The Windows Available MBytes counter read 9,626 at 15:20:02 and 9,602 at the) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 588 Tm (second preflight sample. Both readings exceeded the 4 GB pause threshold. Continuous sampling) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 574 Tm (is required during live execution. No runtime workload was dispatched.) Tj ET
+0.09 0.16 0.23 rg BT /F2 10.2 Tf 1 0 0 1 49 557 Tm (-) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 557 Tm (Container access. The user reported all three containers healthy. This session received access) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 543 Tm (denied on the Windows Docker named pipes and could not independently verify health. HTTP and) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 529 Tm (HTTPS connection attempts to the disposable web client failed by hostname and by its resolved) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 515 Tm (IPv4 address. No container was changed.) Tj ET
+0.09 0.16 0.23 rg BT /F2 10.2 Tf 1 0 0 1 49 498 Tm (-) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 498 Tm (Repository. main at 0e619d94ecba24dddf4f543b2b2465a5c0c49504. The index and unstaged) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 484 Tm (diff fingerprints match Claude\222s review. The staged diff is empty and Git whitespace checks) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 470 Tm (passed. The current snapshot covers 105 readable files and the two pre-existing tracked) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 456 Tm (documentation deletions.) Tj ET
+0.09 0.16 0.23 rg BT /F2 10.2 Tf 1 0 0 1 49 439 Tm (-) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 439 Tm (Automated tests. Reused the verified 19/19 focused and 273/273 full run. The full run had zero) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 425 Tm (failures, skips, or duplicates. The previous package-to-source comparison covered 28 application) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 411 Tm (and 12 test AL files. Claude reported zero blocking and seven non-blocking findings. The) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 397 Tm (automated suite was not rerun.) Tj ET
+0.04 0.37 0.40 rg BT /F2 13 Tf 1 0 0 1 49 369 Tm (Package fingerprints) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 49 347 Tm (The retained binaries match the recorded SHA-256 values. Package IDs below are from the previous) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 49 333 Tm (verified deployment. Current installation, synchronization, and runtime identity remain unverified.) Tj ET
+0.09 0.16 0.23 rg BT /F2 10.2 Tf 1 0 0 1 49 314 Tm (-) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 314 Tm (Inventory Planning 2.0.0.0) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 300 Tm (Package ID c73ae33b-9e23-48a4-9f5a-c10fca4fce8e) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 286 Tm (SHA-256) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 272 Tm (893B30869BBB7D3B6F561B3122726733FFA3252F620201D587C714E267D92924) Tj ET
+0.09 0.16 0.23 rg BT /F2 10.2 Tf 1 0 0 1 49 255 Tm (-) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 255 Tm (Inventory Planning Tests 2.0.0.0) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 241 Tm (Package ID 84626f6a-5211-44c3-bb04-ae3684edffb3) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 227 Tm (SHA-256) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 213 Tm (A3F569139F361B8E12F0AAB6B3C6AFC7179FF653BE1FF6A487B8C198DE06748C) Tj ET
+0.75 0.81 0.85 RG 0.6 w 49 54 m 546 54 l S
+0.28 0.38 0.48 rg BT /F1 9 Tf 1 0 0 1 49 37 Tm (GMSOFT | Phase 5.4) Tj ET
+0.09 0.16 0.23 rg BT /F1 9 Tf 1 0 0 1 540 37 Tm (1) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 4072 >>
+stream
+0.04 0.37 0.40 rg BT /F2 9 Tf 1 0 0 1 49 783 Tm (GMSOFT INVENTORY PLANNING) Tj ET
+0.04 0.37 0.40 rg BT /F2 13 Tf 1 0 0 1 49 757 Tm (Sequential acceptance gates) Tj ET
+0.09 0.16 0.23 rg BT /F2 10.2 Tf 1 0 0 1 49 735 Tm (1.) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 735 Tm (Native web client \267 Open. Run Item List Calculate All and Advise Policy, Item Card Advise Policy,) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 721 Tm (and Worksheet Apply Selected in en-US and one translated locale. Verify substituted text, default) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 707 Tm (No with Enter and Esc, cancellation without writes, and expected writes and logs on Yes for single) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 693 Tm (and multiple selections where supported.) Tj ET
+0.09 0.16 0.23 rg BT /F2 10.2 Tf 1 0 0 1 49 676 Tm (2.) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 676 Tm (Real Job Queue \267 Open. With the task scheduler enabled, run real entries for ALL, ADVISOR, and) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 662 Tm (an invalid parameter. Capture status, error message, retry behavior, write checks, and telemetry for) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 648 Tm (valid runs.) Tj ET
+0.09 0.16 0.23 rg BT /F2 10.2 Tf 1 0 0 1 49 631 Tm (3.) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 631 Tm (Concurrency, locking and cache \267 Open. Exercise bulk apply while a second session edits an) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 617 Tm (in-scope item. Capture update-lock waits and timeouts, the 100-item checkpoint under contention,) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 603 Tm (and any deadlocks. Warm the cache in one session and verify identity after a rename and number) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 589 Tm (reuse in the other.) Tj ET
+0.09 0.16 0.23 rg BT /F2 10.2 Tf 1 0 0 1 49 572 Tm (4.) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 572 Tm (Performance \267 Open. Measure Run All and Advise on at least 1,000 items and on a larger) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 558 Tm (catalogue. Record elapsed time, SQL reads including identity-check overhead, checkpoint) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 544 Tm (frequency, and session cache memory.) Tj ET
+0.09 0.16 0.23 rg BT /F2 10.2 Tf 1 0 0 1 49 527 Tm (5.) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 527 Tm (GSO - USER permissions \267 Open. Exercise the four actions with a user assigned only GSO -) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 64 513 Tm (USER. Record effective permissions and results.) Tj ET
+0.04 0.37 0.40 rg BT /F2 13 Tf 1 0 0 1 49 485 Tm (Resumption conditions and sources) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 49 463 Tm (Confirm access to the Windows engine and disposable web client, then verify live health and installed) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 49 449 Tm (package identities and hashes. Execute one gate at a time. Pause safely if host available RAM falls) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 49 435 Tm (below 4 GB or any container becomes unhealthy. ctl29 and bcsandbox were untouched. No source) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 49 421 Tm (change, commit, push, package installation, or M02 work occurred during this attempt.) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 49 402 Tm (Evidence sources are Claude\222s Phase 5.3.3 independent review \(144723\) and the Phase 5.3.2) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 49 388 Tm (runtime corrections report \(135452\), both dated 6 December 2026 in docs/audits. The audit used) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 49 374 Tm (bc-product-auditor-medium v1.2 without subagents. The native reasoning setting could not be verified) Tj ET
+0.09 0.16 0.23 rg BT /F1 10.2 Tf 1 0 0 1 49 360 Tm (or changed in this session.) Tj ET
+0.75 0.81 0.85 RG 0.6 w 49 54 m 546 54 l S
+0.28 0.38 0.48 rg BT /F1 9 Tf 1 0 0 1 49 37 Tm (GMSOFT | Phase 5.4) Tj ET
+0.09 0.16 0.23 rg BT /F1 9 Tf 1 0 0 1 540 37 Tm (2) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000005156 00000 n 
+0000005292 00000 n 
+0000009415 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+9551
+%%EOF

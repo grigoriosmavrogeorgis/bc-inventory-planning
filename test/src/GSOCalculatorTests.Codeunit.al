@@ -3,6 +3,7 @@ namespace GMSoft.InventoryPlanning.Test;
 using GMSoft.InventoryPlanning;
 using Microsoft.Inventory.Item;
 using Microsoft.Inventory.Journal;
+using Microsoft.Inventory.Ledger;
 using System.TestLibraries.Utilities;
 
 /// <summary>
@@ -18,6 +19,8 @@ codeunit 50201 "GSO Calculator Tests"
     var
         Assert: Codeunit "Library Assert";
         LibraryInventory: Codeunit "Library - Inventory";
+        TestLib: Codeunit "GSO Test Library";
+        RollbackFixtureErr: Label 'Roll back the item that populated the demand cache.', Locked = true;
 
     local procedure Initialize()
     var
@@ -36,6 +39,7 @@ codeunit 50201 "GSO Calculator Tests"
         Setup."Trend Warning Threshold %" := 30;
         Setup."Include Consumption Demand" := false;
         Setup.Modify(false);
+        ClearStatsCache();
     end;
 
     local procedure CreateItemWithSalesHistory(var Item: Record Item; DemandDays: Integer; QtyPerDay: Decimal)
@@ -157,6 +161,88 @@ codeunit 50201 "GSO Calculator Tests"
         Assert.AreEqual(ResultCode::"Insufficient Demand Data", ResultCode, 'Result code must say why');
         Item.Get(Item."No.");
         Assert.AreEqual(0, Item."Safety Stock Quantity", 'Item must not be touched on a skip');
+    end;
+
+    [Test]
+    [TransactionModel(TransactionModel::AutoCommit)]
+    procedure SafetyStock_ReusedNumberAfterRollback_DoesNotInheritDemand()
+    var
+        ReplacementItem: Record Item;
+        OriginalNo: Code[20];
+        OriginalId: Guid;
+    begin
+        Initialize();
+        // Keep the setup while the error rolls back the item and its number allocation.
+        Commit();
+
+        asserterror PrimeDemandAndRollBackItem(OriginalNo, OriginalId);
+        Assert.ExpectedError(RollbackFixtureErr);
+        Assert.IsFalse(ReplacementItem.Get(OriginalNo), 'The item that populated the cache rolled back');
+
+        LibraryInventory.CreateItem(ReplacementItem);
+        Assert.AreEqual(OriginalNo, ReplacementItem."No.", 'The fixture reused the rolled-back item number');
+        Assert.AreNotEqual(OriginalId, ReplacementItem.SystemId, 'The replacement has a new record identity');
+        AssertNoHistorySafetyStock(ReplacementItem);
+    end;
+
+    [Test]
+    [TransactionModel(TransactionModel::AutoCommit)]
+    procedure SafetyStock_ReusedNumberAfterRename_DoesNotInheritDemand()
+    var
+        OriginalItem: Record Item;
+        ReplacementItem: Record Item;
+        OriginalNo: Code[20];
+        RenamedNo: Code[20];
+    begin
+        Initialize();
+        CreateItemAndPrimeDemand(OriginalItem);
+        Commit();
+        OriginalNo := OriginalItem."No.";
+        RenamedNo := CopyStr(DelChr(Format(CreateGuid()), '=', '{}-'), 1, MaxStrLen(RenamedNo));
+        OriginalItem.Rename(RenamedNo);
+        Commit();
+
+        ReplacementItem."No." := OriginalNo;
+        ReplacementItem.Insert(true);
+        Assert.AreNotEqual(OriginalItem.SystemId, ReplacementItem.SystemId, 'The reused number identifies a new item');
+        AssertNoHistorySafetyStock(ReplacementItem);
+    end;
+
+    local procedure PrimeDemandAndRollBackItem(var ItemNo: Code[20]; var ItemId: Guid)
+    var
+        Item: Record Item;
+    begin
+        CreateItemAndPrimeDemand(Item);
+        ItemNo := Item."No.";
+        ItemId := Item.SystemId;
+        Error(RollbackFixtureErr);
+    end;
+
+    local procedure CreateItemAndPrimeDemand(var Item: Record Item)
+    var
+        SafetyStockCalc: Codeunit "GSO Safety Stock";
+        ResultCode: Enum "GSO Result Code";
+        Note: Text[250];
+    begin
+        LibraryInventory.CreateItem(Item);
+        TestLib.AddSales(Item."No.", 1, 30, 1, 10, 10);
+        Assert.AreEqual(21, SafetyStockCalc.CalculateForItem(Item."No.", 95, false, ResultCode, Note), 'The first item populates the cache from demand history');
+        Assert.AreEqual(ResultCode::OK, ResultCode, 'The first item has enough observations');
+    end;
+
+    local procedure AssertNoHistorySafetyStock(Item: Record Item)
+    var
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        SafetyStockCalc: Codeunit "GSO Safety Stock";
+        ResultCode: Enum "GSO Result Code";
+        Note: Text[250];
+    begin
+        ItemLedgerEntry.SetRange("Item No.", Item."No.");
+        Assert.IsTrue(ItemLedgerEntry.IsEmpty(), 'The replacement item has no ledger history');
+        Assert.AreEqual(0, SafetyStockCalc.CalculateForItem(Item."No.", 95, true, ResultCode, Note), 'The replacement must not inherit the old demand');
+        Assert.AreEqual(ResultCode::"Insufficient Demand Data", ResultCode, 'The replacement reports insufficient history');
+        Item.Get(Item."No.");
+        Assert.AreEqual(0, Item."Safety Stock Quantity", 'The replacement item must not be updated');
     end;
 
     [Test]

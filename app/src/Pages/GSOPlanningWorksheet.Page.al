@@ -166,18 +166,18 @@ page 73030577 "GSO Planning Worksheet"
                     Telemetry: Codeunit "GSO Telemetry";
                     ConfirmQst: Label 'Apply calculated planning values to %1 selected item(s)?', Comment = '%1 = number of selected items';
                     AppliedMsg: Label '%1 item(s) updated.', Comment = '%1 = number of items applied';
+                    ItemIds: List of [Guid];
                     SelectedCount: Integer;
                     AppliedCount: Integer;
                 begin
                     TempProposal.Copy(Rec, true);
-                    TempProposal.Reset();
-                    TempProposal.SetRange(Selected, true);
-                    SelectedCount := TempProposal.Count();
+                    ItemIds := RunAll.CollectSelectedProposalItemIds(TempProposal);
+                    SelectedCount := ItemIds.Count();
                     if SelectedCount = 0 then
                         exit;
-                    if not Confirm(ConfirmQst, false, SelectedCount) then
+                    if not Confirm(StrSubstNo(ConfirmQst, SelectedCount), false) then
                         exit;
-                    AppliedCount := RunAll.ApplySelected(TempProposal);
+                    AppliedCount := RunAll.ApplySelectedItems(ItemIds);
                     Telemetry.LogWorksheetApplied(SelectedCount, AppliedCount);
                     RefreshCurrentValues(TempProposal);
                     CurrPage.Update(false);
@@ -262,7 +262,7 @@ page 73030577 "GSO Planning Worksheet"
         // removes a line from that set — so drain with FindFirst instead of
         // FindSet/Next, which would skip lines when the filter field changes.
         while TempProposal.FindFirst() do begin
-            if Item.Get(TempProposal."Item No.") then begin
+            if Item.GetBySystemId(TempProposal."Item SystemId") then begin
                 TempProposal."Current Safety Stock" := Item."Safety Stock Quantity";
                 TempProposal."Current Reorder Point" := Item."Reorder Point";
                 TempProposal."Current Reorder Quantity" := Item."Reorder Quantity";

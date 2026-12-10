@@ -9,7 +9,7 @@ using Microsoft.Inventory.Item;
 /// Lead time comes from the shared ComputeLeadTime resolution, so safety stock
 /// and reorder point always agree on the lead time for an item.
 /// </summary>
-codeunit 73030582 "GSO Safety Stock"
+codeunit 73030587 "GSO Safety Stock"
 {
     Permissions = tabledata Item = rm,
                   tabledata "GSO Setup" = ri,
@@ -27,9 +27,9 @@ codeunit 73030582 "GSO Safety Stock"
         InsufficientDataLbl: Label 'Only %1 demand observations found (minimum %2).', Comment = '%1 = observations found, %2 = minimum required';
         NoLeadTimeLbl: Label 'No lead time available: no receipt history, no Lead Time Calculation, and the setup fallback is 0.';
         NoBufferLbl: Label 'No buffer needed: demand and lead time are perfectly stable over the history window.';
-        BothVaryLbl: Label 'Buffer covers demand and lead-time variability at %1%% service level.', Comment = '%1 = service level percent';
-        DemandVariesLbl: Label 'Buffer covers demand variability over a stable lead time at %1%% service level.', Comment = '%1 = service level percent';
-        LeadVariesLbl: Label 'Buffer covers lead-time variability over stable demand at %1%% service level.', Comment = '%1 = service level percent';
+        BothVaryLbl: Label 'Buffer covers demand and lead-time variability at %1% service level.', Comment = '%1 = service level percent';
+        DemandVariesLbl: Label 'Buffer covers demand variability over a stable lead time at %1% service level.', Comment = '%1 = service level percent';
+        LeadVariesLbl: Label 'Buffer covers lead-time variability over stable demand at %1% service level.', Comment = '%1 = service level percent';
         IntermittentWarnLbl: Label 'Warning: intermittent demand (ADI %1) — the Z-score method assumes roughly normal demand and may be unreliable here.', Comment = '%1 = average demand interval';
         StatsLbl: Label 'Z=%1; LT=%2 d (s=%3); D=%4/d (s=%5); n=%6 obs.', Comment = '%1 = Z-score, %2 = lead time days, %3 = lead time std dev, %4 = avg daily demand, %5 = demand std dev, %6 = observations';
         ProgressLbl: Label 'Calculating Safety Stock...\#1######### / #2#########', Comment = '#1 = current item counter, #2 = total items';
@@ -54,6 +54,15 @@ codeunit 73030582 "GSO Safety Stock"
     local procedure RunCalc(ItemNo: Code[20]; ServiceLevelPct: Decimal; Apply: Boolean; DoLog: Boolean; var ResultCode: Enum "GSO Result Code"; var Note: Text[250]): Decimal
     var
         Item: Record Item;
+    begin
+        EnsureSetup();
+        if not Item.Get(ItemNo) then
+            exit(0);
+        exit(CalculateItem(Item, ServiceLevelPct, Apply, DoLog, ResultCode, Note));
+    end;
+
+    internal procedure CalculateItem(Item: Record Item; ServiceLevelPct: Decimal; Apply: Boolean; DoLog: Boolean; var ResultCode: Enum "GSO Result Code"; var Note: Text[250]): Decimal
+    var
         AvgDemand: Decimal;
         DemandStdDev: Decimal;
         Observations: Integer;
@@ -67,10 +76,6 @@ codeunit 73030582 "GSO Safety Stock"
         Applied: Boolean;
     begin
         EnsureSetup();
-
-        if not Item.Get(ItemNo) then
-            exit(0);
-
         ServiceLevelPct := ResolveServiceLevel(Item, ServiceLevelPct);
 
         if not CheckEligible(Item, ResultCode, Note) then begin
@@ -101,7 +106,7 @@ codeunit 73030582 "GSO Safety Stock"
                 Format(Round(ZScore, 0.0001), 0, 9), Format(Round(AvgLeadTime, 0.01), 0, 9),
                 Format(Round(LeadTimeStdDev, 0.01), 0, 9), Format(Round(AvgDemand, 0.01), 0, 9),
                 Format(Round(DemandStdDev, 0.01), 0, 9), Observations) +
-            DemandStats.BuildAdvisoryText(ItemNo, Setup."History Window (Days)", Setup."Trend Warning Threshold %"),
+            DemandStats.BuildAdvisoryText(Item."No.", Setup."History Window (Days)", Setup."Trend Warning Threshold %"),
             1, MaxStrLen(Note));
 
         LogResult(Item, ServiceLevelPct, ZScore, AvgDemand, DemandStdDev, Observations, AvgLeadTime, LeadTimeStdDev, LeadTimeSource, SafetyStock, PreviousSS, Applied, DoLog, ResultCode, Note);
@@ -180,38 +185,39 @@ codeunit 73030582 "GSO Safety Stock"
 
     /// <summary>
     /// Bulk calculation for the items filtered on the record passed in.
-    /// Commits every 100 items, so callers must tolerate intermediate commits.
+    /// Write-capable runs commit after every 100 visited identities, including skips.
     /// </summary>
     procedure CalculateBulk(var ItemFilter: Record Item; ServiceLevelPct: Decimal; Apply: Boolean): Integer
     var
         Item: Record Item;
+        RunAll: Codeunit "GSO Run All";
         ResultCode: Enum "GSO Result Code";
         Note: Text[250];
         ProgressDialog: Dialog;
-        Total: Integer;
+        ItemIds: List of [Guid];
+        ItemId: Guid;
+        Visited: Integer;
         Done: Integer;
+        LogsPending: Boolean;
     begin
         EnsureSetup();
-        // Copy, not CopyFilters: a multi-selection on the Item List arrives as
-        // marks plus MarkedOnly, which CopyFilters drops.
-        Item.Copy(ItemFilter);
-        Item.SetRange(Type, Item.Type::Inventory);
-        Item.SetRange(Blocked, false);
-        Item.SetRange("GSO Exclude From Planning", false);
-        Total := Item.Count();
-        if Total = 0 then
+        ItemIds := RunAll.CollectBulkItemIds(ItemFilter);
+        if ItemIds.Count() = 0 then
             exit(0);
 
-        OpenProgress(ProgressDialog, Total);
+        Apply := Apply and Setup."Apply Safety Stock";
+        OpenProgress(ProgressDialog, ItemIds.Count());
 
-        if Item.FindSet() then
-            repeat
+        foreach ItemId in ItemIds do begin
+            Visited += 1;
+            UpdateProgress(ProgressDialog, Visited);
+            if RunAll.GetEligibleBulkItem(ItemId, Item, Apply) then begin
+                CalculateItem(Item, ServiceLevelPct, Apply, true, ResultCode, Note);
                 Done += 1;
-                UpdateProgress(ProgressDialog, Done);
-                CalculateForItem(Item."No.", ServiceLevelPct, Apply, ResultCode, Note);
-                if Done mod 100 = 0 then
-                    Commit();
-            until Item.Next() = 0;
+                LogsPending := Setup."Log History";
+            end;
+            RunAll.CommitBulkCheckpoint(Visited, Apply, LogsPending);
+        end;
 
         CloseProgress(ProgressDialog);
         exit(Done);
@@ -285,6 +291,12 @@ codeunit 73030582 "GSO Safety Stock"
         LogEntry."Result Code" := ResultCode;
         LogEntry.Note := Note;
         LogEntry.Insert(true);
+    end;
+
+    internal procedure UseSetup(RunSetup: Record "GSO Setup")
+    begin
+        Setup := RunSetup;
+        SetupLoaded := true;
     end;
 
     local procedure EnsureSetup()

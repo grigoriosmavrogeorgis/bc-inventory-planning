@@ -379,12 +379,12 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Demand Statistics - NamedType SKUNoteLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3207458723 - NamedType 1031707219" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Warning: trailing %1-day demand runs %2%% below the full-window average — history may overstate future demand (phase-out?).</source>
+          <source>Warning: trailing %1-day demand runs %2% below the full-window average — history may overstate future demand (phase-out?).</source>
           <note from="Developer" annotates="general" priority="2">%1 = recent window days, %2 = deviation percent</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Demand Statistics - NamedType TrendDownLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3207458723 - NamedType 2976511010" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Warning: trailing %1-day demand runs %2%% above the full-window average — history-based values lag an upward trend.</source>
+          <source>Warning: trailing %1-day demand runs %2% above the full-window average — history-based values lag an upward trend.</source>
           <note from="Developer" annotates="general" priority="2">%1 = recent window days, %2 = deviation percent</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Demand Statistics - NamedType TrendUpLbl</note>
         </trans-unit>
@@ -503,6 +503,26 @@
           <note from="Developer" annotates="general" priority="2">%1 = safety stock, %2 = reorder point, %3 = reorder quantity (0 = not supplied)</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Planning Provider - NamedType DynamicSupplyLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 4147089433 - NamedType 4153421438" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Advise on and apply the reordering policy for item %1 and log the recommendation?</source>
+          <note from="Developer" annotates="general" priority="2">%1 = item number</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Policy Advisor - NamedType ConfirmItemApplyAndLogQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4147089433 - NamedType 4114484639" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Advise on and apply the reordering policy for item %1?</source>
+          <note from="Developer" annotates="general" priority="2">%1 = item number</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Policy Advisor - NamedType ConfirmItemApplyQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4147089433 - NamedType 3072239859" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Log the reordering policy recommendation for item %1?</source>
+          <note from="Developer" annotates="general" priority="2">%1 = item number</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Policy Advisor - NamedType ConfirmItemLogOnlyQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4147089433 - NamedType 187490129" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculate the reordering policy recommendation for item %1 in read-only mode?</source>
+          <note from="Developer" annotates="general" priority="2">%1 = item number</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Policy Advisor - NamedType ConfirmItemReadOnlyQst</note>
+        </trans-unit>
         <trans-unit id="Codeunit 4147089433 - NamedType 776512038" size-unit="char" translate="yes" xml:space="preserve">
           <source>Erratic</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -537,6 +557,11 @@
           <source>Item not found.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Policy Advisor - NamedType ItemNotFoundLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4147089433 - NamedType 3316138274" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The approved item is unavailable or ineligible for policy advice.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Policy Advisor - NamedType ItemUnavailableMsg</note>
         </trans-unit>
         <trans-unit id="Codeunit 4147089433 - NamedType 164200945" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 demand: stock turns over infrequently (ADI %2 &gt;= %3). Lot-for-Lot orders to each demand and holds no standing stock.</source>
@@ -649,12 +674,12 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Run All - NamedType ProgressLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1439516025 - NamedType 3712530721" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Buffer covers demand and lead-time variability at %1%% service level.</source>
+          <source>Buffer covers demand and lead-time variability at %1% service level.</source>
           <note from="Developer" annotates="general" priority="2">%1 = service level percent</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Safety Stock - NamedType BothVaryLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1439516025 - NamedType 186580641" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Buffer covers demand variability over a stable lead time at %1%% service level.</source>
+          <source>Buffer covers demand variability over a stable lead time at %1% service level.</source>
           <note from="Developer" annotates="general" priority="2">%1 = service level percent</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Safety Stock - NamedType DemandVariesLbl</note>
         </trans-unit>
@@ -679,7 +704,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Safety Stock - NamedType ItemBlockedLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1439516025 - NamedType 1497909880" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Buffer covers lead-time variability over stable demand at %1%% service level.</source>
+          <source>Buffer covers lead-time variability over stable demand at %1% service level.</source>
           <note from="Developer" annotates="general" priority="2">%1 = service level percent</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Safety Stock - NamedType LeadVariesLbl</note>
         </trans-unit>
@@ -1283,6 +1308,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item Card Ext - Control GSO Service Level % - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="PageExtension 1960582583 - NamedType 2875616477" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1960582583">
+          <source>There are no eligible items in the current selection or filter.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item List Ext - NamedType NoEligibleItemsMsg</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1960582583 - Method 1485874266 - NamedType 3252036287" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1960582583">
+          <source>The approved items are unavailable or ineligible for policy advice.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item List Ext - Method ShowAdviceResult - NamedType NoApprovedItemsMsg</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1960582583 - Action 2680382170 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4178721393">
           <source>Inventory Planning</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -1298,10 +1333,45 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item List Ext - Action GSOAdviseBulk - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 1960582583 - Action 432231433 - Method 1377591017 - NamedType 750120336" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1960582583">
+          <source>Advise on and apply reordering policies for %1 eligible item(s)?</source>
+          <note from="Developer" annotates="general" priority="2">%1 = number of eligible items</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item List Ext - Action GSOAdviseBulk - Method OnAction - NamedType ConfirmQst</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1960582583 - Action 432231433 - Method 1377591017 - NamedType 2088115905" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1960582583">
+          <source>Advise on and apply reordering policies for %1 eligible item(s) and log the recommendations?</source>
+          <note from="Developer" annotates="general" priority="2">%1 = number of eligible items</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item List Ext - Action GSOAdviseBulk - Method OnAction - NamedType ConfirmApplyAndLogQst</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1960582583 - Action 432231433 - Method 1377591017 - NamedType 53290040" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1960582583">
+          <source>Log reordering policy recommendations for %1 eligible item(s)?</source>
+          <note from="Developer" annotates="general" priority="2">%1 = number of eligible items</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item List Ext - Action GSOAdviseBulk - Method OnAction - NamedType ConfirmLogOnlyQst</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1960582583 - Action 432231433 - Method 1377591017 - NamedType 3469866390" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1960582583">
+          <source>Calculate reordering policy recommendations for %1 eligible item(s) in read-only mode?</source>
+          <note from="Developer" annotates="general" priority="2">%1 = number of eligible items</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item List Ext - Action GSOAdviseBulk - Method OnAction - NamedType ConfirmReadOnlyQst</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1960582583 - Action 432231433 - Method 1377591017 - NamedType 4288424883" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1960582583">
           <source>%1 item(s) advised. See the calculation log for recommendations.</source>
           <note from="Developer" annotates="general" priority="2">%1 = number of items processed</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item List Ext - Action GSOAdviseBulk - Method OnAction - NamedType DoneMsg</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1960582583 - Action 432231433 - Method 1377591017 - NamedType 2912258935" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1960582583">
+          <source>%1 item(s) advised. %2 item policy update(s) made.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = number of items processed, %2 = number of policies updated</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item List Ext - Action GSOAdviseBulk - Method OnAction - NamedType DoneApplyMsg</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1960582583 - Action 432231433 - Method 1377591017 - NamedType 1071104246" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1960582583">
+          <source>%1 item(s) advised. %2 item policy update(s) made. See the calculation log for recommendations.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = number of items processed, %2 = number of policies updated</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item List Ext - Action GSOAdviseBulk - Method OnAction - NamedType DoneApplyAndLogMsg</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1960582583 - Action 432231433 - Method 1377591017 - NamedType 3336231217" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1960582583">
+          <source>%1 item(s) advised in read-only mode.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = number of items processed</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item List Ext - Action GSOAdviseBulk - Method OnAction - NamedType DoneReadOnlyMsg</note>
         </trans-unit>
         <trans-unit id="PageExtension 1960582583 - Action 238193341 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4178721393">
           <source>Run policy advice, safety stock, reorder point and EOQ for the selected rows, or for every inventory item in the current filter when no multi-selection is made, and apply the results (subject to setup).</source>

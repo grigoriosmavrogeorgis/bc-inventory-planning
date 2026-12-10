@@ -27,6 +27,11 @@ table 73030577 "GSO Planning Proposal"
         {
             Caption = 'Selected';
         }
+        field(4; "Item SystemId"; Guid)
+        {
+            Caption = 'Item System ID', Locked = true;
+            Editable = false;
+        }
         // ---- Current values ----
         field(10; "Current Safety Stock"; Decimal)
         {

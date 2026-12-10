@@ -117,6 +117,31 @@ codeunit 50209 "GSO Lifecycle Tests"
     end;
 
     [Test]
+    procedure JobQueue_Advisor_LogsWhenAutoUpdateIsDisabled()
+    var
+        Item: Record Item;
+        Setup: Record "GSO Setup";
+        LogEntry: Record "GSO Calculation Log";
+        ItemVersion: BigInteger;
+    begin
+        PrepareScheduledItem(Item);
+        Setup.Get();
+        Setup."Auto-Update Policy" := false;
+        Setup.Modify(false);
+        Item.Get(Item."No.");
+        ItemVersion := Item.SystemRowVersion;
+
+        RunScheduledJob('ADVISOR');
+
+        Item.Get(Item."No.");
+        Assert.AreEqual(ItemVersion, Item.SystemRowVersion, 'The scheduled advisor did not modify the Item');
+        Assert.AreEqual(1, TestLib.CountLog(Item."No."), 'The unattended run created one log entry');
+        Assert.IsTrue(TestLib.FindLastLog(Item."No.", LogEntry."Calculation Type"::"Policy Advice", LogEntry), 'The scheduled recommendation was logged');
+        Assert.AreEqual(LogEntry."Recommended Policy"::"Fixed Reorder Qty.", LogEntry."Recommended Policy", 'The expected policy was recommended');
+        Assert.IsFalse(LogEntry.Applied, 'The scheduled recommendation was not applied');
+    end;
+
+    [Test]
     procedure JobQueue_BlankParameter_RunsAll()
     var
         Item: Record Item;
@@ -147,16 +172,47 @@ codeunit 50209 "GSO Lifecycle Tests"
     end;
 
     [Test]
+    procedure JobQueue_All_UsesEnabledUpdatesWithLoggingOff()
+    var
+        Item: Record Item;
+        Setup: Record "GSO Setup";
+    begin
+        PrepareScheduledItem(Item);
+        Setup.Get();
+        Setup."Apply Reorder Point" := false;
+        Setup."Apply EOQ" := false;
+        Setup."Apply Maximum Inventory" := false;
+        Setup."Auto-Update Policy" := false;
+        Setup."Log History" := false;
+        Setup.Modify(false);
+
+        RunScheduledJob('ALL');
+
+        Item.Get(Item."No.");
+        Assert.IsTrue(Item."Safety Stock Quantity" > 0, 'The enabled safety stock update still ran');
+        Assert.AreEqual(0, Item."Reorder Point", 'The reorder point update was disabled');
+        Assert.AreEqual(0, Item."Reorder Quantity", 'The EOQ update was disabled');
+        Assert.AreEqual(Item."Reordering Policy"::" ", Item."Reordering Policy", 'The advisor update was disabled');
+        Assert.AreEqual(0, TestLib.CountLog(Item."No."), 'The unattended run respected disabled logging');
+    end;
+
+    [Test]
+    [TransactionModel(TransactionModel::AutoCommit)]
     procedure JobQueue_UnknownParameter_ErrorsAndWritesNothing()
     var
         Item: Record Item;
+        FixtureId: Guid;
     begin
         PrepareScheduledItem(Item);
+        FixtureId := Item.SystemId;
+        // The expected error rolls back uncommitted writes. Function isolation cleans up this fixture.
+        Commit();
 
         asserterror RunScheduledJob('EOQQ');
 
         Assert.ExpectedError('"EOQQ" is not valid');
         Item.Get(Item."No.");
+        Assert.AreEqual(FixtureId, Item.SystemId, 'The original test fixture survived the expected error');
         Assert.AreEqual(0, Item."Safety Stock Quantity", 'A typo must not widen the job: no safety stock');
         Assert.AreEqual(0, Item."Reorder Point", 'No reorder point');
         Assert.AreEqual(0, Item."Reorder Quantity", 'No EOQ');

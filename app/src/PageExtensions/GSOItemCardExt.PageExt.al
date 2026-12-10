@@ -132,9 +132,10 @@ pageextension 73030575 "GSO Item Card Ext" extends "Item Card"
                         Note: Text[250];
                         AdviceMsg: Label 'Recommended policy: %1 (%2 demand). %3', Comment = '%1 = recommended policy, %2 = demand pattern, %3 = reasoning';
                     begin
-                        Recommendation := PolicyAdvisor.AdviseForItem(Rec."No.", true, Pattern, Note);
-                        CurrPage.Update(false);
-                        Message(AdviceMsg, Recommendation, Pattern, Note);
+                        if PolicyAdvisor.AdviseItemInteractively(Rec, Recommendation, Pattern, Note) then begin
+                            CurrPage.Update(false);
+                            Message(AdviceMsg, Recommendation, Pattern, Note);
+                        end;
                     end;
                 }
                 action(GSOViewLog)

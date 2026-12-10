@@ -8,5 +8,6 @@ permissionset 60200 "GSO Demo"
 {
     Assignable = true;
     Caption = 'Inventory Planning Demo Data';
-    Permissions = codeunit "GSO Demo Data" = X;
+    Permissions = codeunit "GSO Demo Data" = X,
+                  codeunit "GSO Test Data" = X;
 }

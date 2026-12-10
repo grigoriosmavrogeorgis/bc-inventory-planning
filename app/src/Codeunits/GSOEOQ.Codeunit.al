@@ -8,7 +8,7 @@ using Microsoft.Inventory.Item;
 /// and Maximum Order Quantity, Order Multiple) when writing Reorder Quantity.
 /// Port of the standalone BC EOQ Calculator onto the shared engine.
 /// </summary>
-codeunit 73030584 "GSO EOQ"
+codeunit 73030589 "GSO EOQ"
 {
     Permissions = tabledata Item = rm,
                   tabledata "GSO Setup" = ri,
@@ -207,38 +207,39 @@ codeunit 73030584 "GSO EOQ"
 
     /// <summary>
     /// Bulk calculation for the items filtered on the record passed in.
-    /// Commits every 100 items, so callers must tolerate intermediate commits.
+    /// Write-capable runs commit after every 100 visited identities, including skips.
     /// </summary>
     procedure CalculateBulk(var ItemFilter: Record Item; Apply: Boolean): Integer
     var
         Item: Record Item;
+        RunAll: Codeunit "GSO Run All";
         ResultCode: Enum "GSO Result Code";
         AppliedQty: Decimal;
         ProgressDialog: Dialog;
-        Total: Integer;
+        ItemIds: List of [Guid];
+        ItemId: Guid;
+        Visited: Integer;
         Done: Integer;
+        LogsPending: Boolean;
     begin
         EnsureSetup();
-        // Copy, not CopyFilters: a multi-selection on the Item List arrives as
-        // marks plus MarkedOnly, which CopyFilters drops.
-        Item.Copy(ItemFilter);
-        Item.SetRange(Type, Item.Type::Inventory);
-        Item.SetRange(Blocked, false);
-        Item.SetRange("GSO Exclude From Planning", false);
-        Total := Item.Count();
-        if Total = 0 then
+        ItemIds := RunAll.CollectBulkItemIds(ItemFilter);
+        if ItemIds.Count() = 0 then
             exit(0);
 
-        OpenProgress(ProgressDialog, Total);
+        Apply := Apply and Setup."Apply EOQ";
+        OpenProgress(ProgressDialog, ItemIds.Count());
 
-        if Item.FindSet() then
-            repeat
-                Done += 1;
-                UpdateProgress(ProgressDialog, Done);
+        foreach ItemId in ItemIds do begin
+            Visited += 1;
+            UpdateProgress(ProgressDialog, Visited);
+            if RunAll.GetEligibleBulkItem(ItemId, Item, Apply) then begin
                 Calculate(Item, Apply, ResultCode, AppliedQty);
-                if Done mod 100 = 0 then
-                    Commit();
-            until Item.Next() = 0;
+                Done += 1;
+                LogsPending := Setup."Log History";
+            end;
+            RunAll.CommitBulkCheckpoint(Visited, Apply, LogsPending);
+        end;
 
         CloseProgress(ProgressDialog);
         exit(Done);
@@ -366,6 +367,12 @@ codeunit 73030584 "GSO EOQ"
         LogEntry."Result Code" := ResultCode;
         LogEntry.Note := Notes;
         LogEntry.Insert(true);
+    end;
+
+    internal procedure UseSetup(RunSetup: Record "GSO Setup")
+    begin
+        Setup := RunSetup;
+        SetupLoaded := true;
     end;
 
     local procedure EnsureSetup()

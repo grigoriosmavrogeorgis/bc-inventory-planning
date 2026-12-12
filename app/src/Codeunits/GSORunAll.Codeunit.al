@@ -14,7 +14,7 @@ using Microsoft.Inventory.Item;
 /// applied, completing the min/max parameter pair the policy needs.
 /// Also builds and applies Planning Worksheet proposals.
 /// </summary>
-codeunit 73030586 "GSO Run All"
+codeunit 73569815 "GSO Run All"
 {
     Permissions = tabledata Item = rm,
                   tabledata "GSO Setup" = ri,
@@ -32,6 +32,13 @@ codeunit 73030586 "GSO Run All"
     procedure RunForItem(ItemNo: Code[20]; Apply: Boolean)
     var
         Item: Record Item;
+    begin
+        if Item.Get(ItemNo) then
+            RunItem(Item, Apply, false);
+    end;
+
+    local procedure RunItem(Item: Record Item; Apply: Boolean; UseBulkSetup: Boolean)
+    var
         SafetyStockCalc: Codeunit "GSO Safety Stock";
         ReorderPointCalc: Codeunit "GSO Reorder Point";
         EOQCalc: Codeunit "GSO EOQ";
@@ -49,32 +56,41 @@ codeunit 73030586 "GSO Run All"
         EOQOk: Boolean;
         AllowPolicyDefault: Boolean;
     begin
-        if not Item.Get(ItemNo) then
-            exit;
         EnsureSetup();
+        if UseBulkSetup then begin
+            // Use the same setup values that determine the bulk Item lock and checkpoint.
+            PolicyAdvisor.UseSetup(Setup);
+            SafetyStockCalc.UseSetup(Setup);
+            EOQCalc.UseSetup(Setup);
+            ReorderPointCalc.UseSetup(Setup);
+        end;
 
-        Recommendation := PolicyAdvisor.AdviseForItem(ItemNo, Apply, Pattern, Note);
+        Recommendation := PolicyAdvisor.AdviseItem(Item, Apply, true, Pattern, Note);
         // Only stamp Fixed Reorder Qty. on blank-policy items when the advisor
         // agrees (or could not classify); a Lot-for-Lot or Maximum Qty. advice
         // must not be contradicted by the ROP/EOQ apply path in the same run.
         AllowPolicyDefault := Recommendation in [Recommendation::"Fixed Reorder Qty.", Recommendation::"Insufficient Data"];
 
-        SafetyStock := SafetyStockCalc.CalculateForItem(ItemNo, 0, Apply, SSCode, Note);
+        if Apply then
+            Item.Get(Item."No."); // refresh after possible policy changes
+        SafetyStock := SafetyStockCalc.CalculateItem(Item, 0, Apply, true, SSCode, Note);
         if SSCode = SSCode::OK then
             SSOverride := SafetyStock
         else
             SSOverride := -1;
-        Item.Get(ItemNo); // refresh after possible writes
+        if Apply then
+            Item.Get(Item."No."); // refresh after a possible safety stock write
         EOQOk := EOQCalc.Calculate(Item, Apply, AllowPolicyDefault, EOQCode, EOQQty);
 
         // EOQ runs before the reorder point so the run knows whether it will
         // rewrite Maximum Inventory as ROP + EOQ. If so, capping the ROP at
         // the old Maximum Inventory would carry an obsolete ceiling forward.
         ReorderPointCalc.SetIgnoreMaxInventoryCap(WillRewriteMaxInventory(Item, Apply, EOQOk, EOQQty));
-        ROPValue := ReorderPointCalc.CalculateForItem(ItemNo, Apply, SSOverride, AllowPolicyDefault, ROPCode, Note);
-
-        if Apply then
-            TryApplyMaxInventory(ItemNo, ROPValue, ROPCode, EOQOk, EOQQty);
+        if Apply then begin
+            ROPValue := ReorderPointCalc.CalculateForItem(Item."No.", Apply, SSOverride, AllowPolicyDefault, ROPCode, Note);
+            TryApplyMaxInventory(Item."No.", ROPValue, ROPCode, EOQOk, EOQQty);
+        end else
+            ReorderPointCalc.CalculateItem(Item, Apply, true, SSOverride, AllowPolicyDefault, ROPCode, Note);
     end;
 
     /// <summary>
@@ -185,38 +201,101 @@ codeunit 73030586 "GSO Run All"
 
     /// <summary>
     /// Runs all four calculators for every item in the filter.
-    /// Commits every 100 items, so callers must tolerate intermediate commits.
+    /// Write-capable runs commit after every 100 visited identities, including skips.
     /// </summary>
     procedure RunBulk(var ItemFilter: Record Item; Apply: Boolean): Integer
+    begin
+        exit(RunBulkForItems(CollectBulkItemIds(ItemFilter), Apply));
+    end;
+
+    internal procedure RunBulkForItems(ItemIds: List of [Guid]; Apply: Boolean): Integer
     var
         Item: Record Item;
         ProgressDialog: Dialog;
-        Total: Integer;
+        ItemId: Guid;
+        Visited: Integer;
         Done: Integer;
+        LogsPending: Boolean;
     begin
-        // Copy, not CopyFilters: a multi-selection on the Item List arrives as
-        // marks plus MarkedOnly, which CopyFilters drops.
-        Item.Copy(ItemFilter);
-        Item.SetRange(Type, Item.Type::Inventory);
-        Item.SetRange(Blocked, false);
-        Item.SetRange("GSO Exclude From Planning", false);
-        Total := Item.Count();
-        if Total = 0 then
+        if ItemIds.Count() = 0 then
             exit(0);
 
-        OpenProgress(ProgressDialog, Total);
+        EnsureSetup();
+        Apply := Apply and CanUpdateItem();
+        OpenProgress(ProgressDialog, ItemIds.Count());
 
-        if Item.FindSet() then
-            repeat
+        foreach ItemId in ItemIds do begin
+            Visited += 1;
+            UpdateProgress(ProgressDialog, Visited);
+            if GetEligibleBulkItem(ItemId, Item, Apply) then begin
+                RunItem(Item, Apply, true);
                 Done += 1;
-                UpdateProgress(ProgressDialog, Done);
-                RunForItem(Item."No.", Apply);
-                if Done mod 100 = 0 then
-                    Commit();
-            until Item.Next() = 0;
+                LogsPending := Setup."Log History";
+            end;
+            CommitBulkCheckpoint(Visited, Apply, LogsPending);
+        end;
 
         CloseProgress(ProgressDialog);
         exit(Done);
+    end;
+
+    local procedure CanUpdateItem(): Boolean
+    begin
+        exit(Setup."Auto-Update Policy" or Setup."Apply Safety Stock" or Setup."Apply Reorder Point" or
+            Setup."Apply EOQ" or Setup."Apply Maximum Inventory");
+    end;
+
+    internal procedure CommitBulkCheckpoint(Visited: Integer; Apply: Boolean; var LogsPending: Boolean)
+    begin
+        // Apply batches may hold update locks even when a visited item was skipped.
+        if (Visited mod 100 = 0) and (Apply or LogsPending) then begin
+            Commit();
+            LogsPending := false;
+        end;
+    end;
+
+    internal procedure CollectBulkItemIds(var ItemFilter: Record Item): List of [Guid]
+    var
+        Item: Record Item;
+        ItemIds: List of [Guid];
+        FilterCompany: Text;
+    begin
+        // Calculators use persistent Item and planning data in the current company.
+        FilterCompany := ItemFilter.CurrentCompany();
+        if (FilterCompany <> '') and (FilterCompany <> CompanyName()) then
+            exit(ItemIds);
+
+        // Keep all caller filter groups, sort order and marks. Applying eligibility
+        // as a predicate also preserves the cross-column OR in filter group -1.
+        Item.Copy(ItemFilter);
+        Item.ReadIsolation := IsolationLevel::ReadCommitted;
+        Item.SetLoadFields(Type, Blocked, "GSO Exclude From Planning");
+        if Item.FindSet() then
+            repeat
+                if IsBulkEligible(Item) then
+                    ItemIds.Add(Item.SystemId);
+            until Item.Next() = 0;
+        exit(ItemIds);
+    end;
+
+    internal procedure GetEligibleBulkItem(ItemId: Guid; var Item: Record Item; ForUpdate: Boolean): Boolean
+    begin
+        Item.Reset();
+        if ForUpdate then
+            // Keep the approved identity and eligibility stable through calculation
+            // and logging, including when a calculator reloads the item by number.
+            Item.ReadIsolation := IsolationLevel::UpdLock
+        else
+            Item.ReadIsolation := IsolationLevel::ReadCommitted;
+
+        if not Item.GetBySystemId(ItemId) then
+            exit(false);
+        exit(IsBulkEligible(Item));
+    end;
+
+    local procedure IsBulkEligible(Item: Record Item): Boolean
+    begin
+        exit((Item.Type = Item.Type::Inventory) and not Item.Blocked and not Item."GSO Exclude From Planning");
     end;
 
     /// <summary>
@@ -238,54 +317,50 @@ codeunit 73030586 "GSO Run All"
         DummyNote: Text[250];
         EOQQty: Decimal;
         ProgressDialog: Dialog;
-        Total: Integer;
-        Done: Integer;
+        ItemIds: List of [Guid];
+        ItemId: Guid;
+        Visited: Integer;
     begin
         EnsureSetup();
         Proposal.Reset();
         Proposal.DeleteAll(false);
 
-        // Copy, not CopyFilters: a multi-selection on the Item List arrives as
-        // marks plus MarkedOnly, which CopyFilters drops.
-        Item.Copy(ItemFilter);
-        Item.SetRange(Type, Item.Type::Inventory);
-        Item.SetRange(Blocked, false);
-        Item.SetRange("GSO Exclude From Planning", false);
-        Total := Item.Count();
-        if Total = 0 then
+        ItemIds := CollectBulkItemIds(ItemFilter);
+        if ItemIds.Count() = 0 then
             exit;
 
-        OpenProgress(ProgressDialog, Total);
+        OpenProgress(ProgressDialog, ItemIds.Count());
 
-        if Item.FindSet() then
-            repeat
-                Done += 1;
-                UpdateProgress(ProgressDialog, Done);
+        foreach ItemId in ItemIds do begin
+            Visited += 1;
+            UpdateProgress(ProgressDialog, Visited);
+            if not GetEligibleBulkItem(ItemId, Item, false) then
+                continue;
 
-                InitProposal(Proposal, Item);
+            InitProposal(Proposal, Item);
 
-                Proposal."Recommended Policy" := PolicyAdvisor.AdvisePreview(Item."No.", Pattern, Note);
-                Proposal."Demand Pattern" := Pattern;
-                Proposal.Note := Note;
+            Proposal."Recommended Policy" := PolicyAdvisor.AdvisePreview(Item."No.", Pattern, Note);
+            Proposal."Demand Pattern" := Pattern;
+            Proposal.Note := Note;
 
-                Proposal."Proposed Safety Stock" := SafetyStockCalc.CalculatePreview(Item."No.", SSCode, DummyNote);
-                Proposal."SS Result Code" := SSCode;
+            Proposal."Proposed Safety Stock" := SafetyStockCalc.CalculatePreview(Item."No.", SSCode, DummyNote);
+            Proposal."SS Result Code" := SSCode;
 
-                if EOQCalc.CalculatePreview(Item, EOQCode, EOQQty) then
-                    Proposal."Proposed EOQ" := EOQQty;
-                Proposal."EOQ Result Code" := EOQCode;
+            if EOQCalc.CalculatePreview(Item, EOQCode, EOQQty) then
+                Proposal."Proposed EOQ" := EOQQty;
+            Proposal."EOQ Result Code" := EOQCode;
 
-                // Same order and inputs as RunForItem, so the preview shows
-                // what applying the proposal writes.
-                ReorderPointCalc.SetIgnoreMaxInventoryCap(PreviewRewritesMaxInventory(Proposal, Item));
-                Proposal."Proposed Reorder Point" := ReorderPointCalc.CalculatePreview(Item."No.", SafetyStockOverride(Proposal), ROPCode, DummyNote);
-                Proposal."ROP Result Code" := ROPCode;
+            // Same order and inputs as RunForItem, so the preview shows
+            // what applying the proposal writes.
+            ReorderPointCalc.SetIgnoreMaxInventoryCap(PreviewRewritesMaxInventory(Proposal, Item));
+            Proposal."Proposed Reorder Point" := ReorderPointCalc.CalculatePreview(Item."No.", SafetyStockOverride(Proposal), ROPCode, DummyNote);
+            Proposal."ROP Result Code" := ROPCode;
 
-                SetMaximumInventoryPreview(Proposal, Item);
+            SetMaximumInventoryPreview(Proposal, Item);
 
-                Proposal.Selected := IsUsableResult(SSCode) or IsUsableResult(ROPCode) or IsUsableResult(EOQCode);
-                Proposal.Insert(false);
-            until Item.Next() = 0;
+            Proposal.Selected := IsUsableResult(SSCode) or IsUsableResult(ROPCode) or IsUsableResult(EOQCode);
+            Proposal.Insert(false);
+        end;
 
         CloseProgress(ProgressDialog);
     end;
@@ -294,6 +369,7 @@ codeunit 73030586 "GSO Run All"
     begin
         Proposal.Init();
         Proposal."Item No." := Item."No.";
+        Proposal."Item SystemId" := Item.SystemId;
         Proposal.Description := Item.Description;
         Proposal."Current Safety Stock" := Item."Safety Stock Quantity";
         Proposal."Current Reorder Point" := Item."Reorder Point";
@@ -385,16 +461,50 @@ codeunit 73030586 "GSO Run All"
     /// direct run (never copied blindly from the preview).
     /// </summary>
     procedure ApplySelected(var Proposal: Record "GSO Planning Proposal"): Integer
+    begin
+        exit(ApplySelectedItems(CollectSelectedProposalItemIds(Proposal)));
+    end;
+
+    internal procedure CollectSelectedProposalItemIds(var Proposal: Record "GSO Planning Proposal"): List of [Guid]
     var
-        Applied: Integer;
+        Item: Record Item;
+        ItemIds: List of [Guid];
+        Included: Dictionary of [Guid, Boolean];
+        Found: Boolean;
     begin
         Proposal.Reset();
         Proposal.SetRange(Selected, true);
-        if Proposal.FindSet() then
-            repeat
-                RunForItem(Proposal."Item No.", true);
+        Item.ReadIsolation := IsolationLevel::ReadCommitted;
+        if not Proposal.FindSet() then
+            exit(ItemIds);
+
+        repeat
+            // Callers can still supply proposal rows created with only an Item No.
+            if IsNullGuid(Proposal."Item SystemId") then
+                Found := Item.Get(Proposal."Item No.")
+            else
+                Found := Item.GetBySystemId(Proposal."Item SystemId");
+
+            if not Found or not IsBulkEligible(Item) then
+                continue;
+
+            if Included.Add(Item.SystemId, true) then
+                ItemIds.Add(Item.SystemId);
+        until Proposal.Next() = 0;
+        exit(ItemIds);
+    end;
+
+    internal procedure ApplySelectedItems(ItemIds: List of [Guid]): Integer
+    var
+        Item: Record Item;
+        ItemId: Guid;
+        Applied: Integer;
+    begin
+        foreach ItemId in ItemIds do
+            if GetEligibleBulkItem(ItemId, Item, true) then begin
+                RunForItem(Item."No.", true);
                 Applied += 1;
-            until Proposal.Next() = 0;
+            end;
         exit(Applied);
     end;
 }

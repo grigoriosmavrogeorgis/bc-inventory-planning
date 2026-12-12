@@ -9,7 +9,7 @@ using System.Threading;
 /// ADVISOR, or ALL (also when empty). Any other value is an error, so a typo
 /// never widens a scheduled job into a full run. Results are applied and logged.
 /// </summary>
-codeunit 73030588 "GSO Job Queue"
+codeunit 73569817 "GSO Job Queue"
 {
     TableNo = "Job Queue Entry";
 

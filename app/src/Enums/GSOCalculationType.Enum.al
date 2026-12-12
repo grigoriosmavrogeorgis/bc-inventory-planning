@@ -3,7 +3,7 @@ namespace GMSoft.InventoryPlanning;
 /// <summary>
 /// Identifies which calculator produced a calculation-log entry.
 /// </summary>
-enum 73030575 "GSO Calculation Type"
+enum 73569805 "GSO Calculation Type"
 {
     Extensible = true;
     Caption = 'Inventory Planning Calculation Type';

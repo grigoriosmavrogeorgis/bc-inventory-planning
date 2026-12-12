@@ -35,10 +35,34 @@ pageextension 60200 "GSO Demo Setup Ext" extends "GSO Setup"
                     Page.Run(Page::"Item List", Item);
                 end;
             }
+            action(GSOCreateTestData)
+            {
+                ApplicationArea = All;
+                Caption = 'Create Test Data';
+                Image = TestFile;
+                ToolTip = 'Create the T-* items of the test manual (Track B), with exact sales history for the 90 days up to the work date. Use a demo or sandbox company: the history is posted to the item ledger.';
+
+                trigger OnAction()
+                var
+                    Item: Record Item;
+                    TestData: Codeunit "GSO Test Data";
+                    ConfirmQst: Label 'This posts 90 days of history, dated from the work date %1, for the test manual''s T-* items in company %2. Use a demo or sandbox company only. Continue?', Comment = '%1 = work date, %2 = company name';
+                    DoneMsg: Label '%1 test item(s) created. Set the baseline setup from section 3 of the test manual before running the Calculation cases, and sign out and in so the five-minute cache is clear.', Comment = '%1 = number of items created';
+                    Created: Integer;
+                begin
+                    if not Confirm(ConfirmQst, false, WorkDate(), CompanyName()) then
+                        exit;
+                    Created := TestData.CreateTestData();
+                    Message(DoneMsg, Created);
+                    Item.SetFilter("No.", 'T-*');
+                    Page.Run(Page::"Item List", Item);
+                end;
+            }
         }
         addlast(Category_Process)
         {
             actionref(GSOCreateDemoData_Promoted; GSOCreateDemoData) { }
+            actionref(GSOCreateTestData_Promoted; GSOCreateTestData) { }
         }
     }
 }

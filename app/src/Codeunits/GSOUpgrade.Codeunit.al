@@ -8,7 +8,7 @@ using System.Upgrade;
 /// the setup singleton after a company first created it do not receive their
 /// InitValue, so each new setup field gets a defaulting step here.
 /// </summary>
-codeunit 73030590 "GSO Upgrade"
+codeunit 73569819 "GSO Upgrade"
 {
     Subtype = Upgrade;
     Permissions = tabledata "GSO Setup" = rm,

@@ -11,10 +11,6 @@
         {
             "name": "Inventory Planning (Tests)",
             "path": "test"
-        },
-        {
-            "name": "repo (docs)",
-            "path": "."
         }
     ],
     "settings": {

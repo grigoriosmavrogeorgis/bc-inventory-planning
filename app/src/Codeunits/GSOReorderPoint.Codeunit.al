@@ -8,7 +8,7 @@ using Microsoft.Inventory.Item;
 /// the Maximum Qty. policy.
 /// Port of the standalone BC Reorder Point Calculator onto the shared engine.
 /// </summary>
-codeunit 73030583 "GSO Reorder Point"
+codeunit 73569812 "GSO Reorder Point"
 {
     Permissions = tabledata Item = rm,
                   tabledata "GSO Setup" = ri,
@@ -82,6 +82,15 @@ codeunit 73030583 "GSO Reorder Point"
     local procedure RunCalc(ItemNo: Code[20]; Apply: Boolean; DoLog: Boolean; SafetyStockOverride: Decimal; AllowPolicyDefault: Boolean; var ResultCode: Enum "GSO Result Code"; var Note: Text[250]): Decimal
     var
         Item: Record Item;
+    begin
+        EnsureSetup();
+        if not Item.Get(ItemNo) then
+            exit(0);
+        exit(CalculateItem(Item, Apply, DoLog, SafetyStockOverride, AllowPolicyDefault, ResultCode, Note));
+    end;
+
+    internal procedure CalculateItem(Item: Record Item; Apply: Boolean; DoLog: Boolean; SafetyStockOverride: Decimal; AllowPolicyDefault: Boolean; var ResultCode: Enum "GSO Result Code"; var Note: Text[250]): Decimal
+    var
         AvgDemand: Decimal;
         Observations: Integer;
         LeadTimeDays: Decimal;
@@ -93,10 +102,6 @@ codeunit 73030583 "GSO Reorder Point"
         CapNote: Text;
     begin
         EnsureSetup();
-
-        if not Item.Get(ItemNo) then
-            exit(0);
-
         if not CheckEligible(Item, ResultCode, Note) then begin
             LogResult(Item, 0, 0, 0, '', 0, 0, Item."Reorder Point", false, DoLog, ResultCode, Note);
             exit(0);
@@ -125,7 +130,7 @@ codeunit 73030583 "GSO Reorder Point"
                 Format(Round(AvgDemand, 0.01), 0, 9), Format(Round(LeadTimeDays, 0.01), 0, 9),
                 Format(Round(SafetyStock, 0.01), 0, 9), Format(ReorderPoint, 0, 9),
                 LeadTimeSource, Observations) + CapNote +
-            DemandStats.BuildAdvisoryText(ItemNo, Setup."History Window (Days)", Setup."Trend Warning Threshold %"),
+            DemandStats.BuildAdvisoryText(Item."No.", Setup."History Window (Days)", Setup."Trend Warning Threshold %"),
             1, MaxStrLen(Note));
 
         LogResult(Item, AvgDemand, Observations, LeadTimeDays, LeadTimeSource, SafetyStock, ReorderPoint, PreviousRP, Applied, DoLog, ResultCode, Note);
@@ -229,38 +234,39 @@ codeunit 73030583 "GSO Reorder Point"
 
     /// <summary>
     /// Bulk calculation for the items filtered on the record passed in.
-    /// Commits every 100 items, so callers must tolerate intermediate commits.
+    /// Write-capable runs commit after every 100 visited identities, including skips.
     /// </summary>
     procedure CalculateBulk(var ItemFilter: Record Item; Apply: Boolean): Integer
     var
         Item: Record Item;
+        RunAll: Codeunit "GSO Run All";
         ResultCode: Enum "GSO Result Code";
         Note: Text[250];
         ProgressDialog: Dialog;
-        Total: Integer;
+        ItemIds: List of [Guid];
+        ItemId: Guid;
+        Visited: Integer;
         Done: Integer;
+        LogsPending: Boolean;
     begin
         EnsureSetup();
-        // Copy, not CopyFilters: a multi-selection on the Item List arrives as
-        // marks plus MarkedOnly, which CopyFilters drops.
-        Item.Copy(ItemFilter);
-        Item.SetRange(Type, Item.Type::Inventory);
-        Item.SetRange(Blocked, false);
-        Item.SetRange("GSO Exclude From Planning", false);
-        Total := Item.Count();
-        if Total = 0 then
+        ItemIds := RunAll.CollectBulkItemIds(ItemFilter);
+        if ItemIds.Count() = 0 then
             exit(0);
 
-        OpenProgress(ProgressDialog, Total);
+        Apply := Apply and Setup."Apply Reorder Point";
+        OpenProgress(ProgressDialog, ItemIds.Count());
 
-        if Item.FindSet() then
-            repeat
+        foreach ItemId in ItemIds do begin
+            Visited += 1;
+            UpdateProgress(ProgressDialog, Visited);
+            if RunAll.GetEligibleBulkItem(ItemId, Item, Apply) then begin
+                CalculateItem(Item, Apply, true, -1, true, ResultCode, Note);
                 Done += 1;
-                UpdateProgress(ProgressDialog, Done);
-                CalculateForItem(Item."No.", Apply, -1, ResultCode, Note);
-                if Done mod 100 = 0 then
-                    Commit();
-            until Item.Next() = 0;
+                LogsPending := Setup."Log History";
+            end;
+            RunAll.CommitBulkCheckpoint(Visited, Apply, LogsPending);
+        end;
 
         CloseProgress(ProgressDialog);
         exit(Done);
@@ -319,6 +325,12 @@ codeunit 73030583 "GSO Reorder Point"
         LogEntry."Result Code" := ResultCode;
         LogEntry.Note := Note;
         LogEntry.Insert(true);
+    end;
+
+    internal procedure UseSetup(RunSetup: Record "GSO Setup")
+    begin
+        Setup := RunSetup;
+        SetupLoaded := true;
     end;
 
     local procedure EnsureSetup()

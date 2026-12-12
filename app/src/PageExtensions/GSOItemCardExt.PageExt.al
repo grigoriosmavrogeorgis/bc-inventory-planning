@@ -6,7 +6,7 @@ using Microsoft.Inventory.Item;
 /// Adds the per-item planning controls to the Planning tab, and the four
 /// calculators plus the run-all action to the Item Card.
 /// </summary>
-pageextension 73030575 "GSO Item Card Ext" extends "Item Card"
+pageextension 73569801 "GSO Item Card Ext" extends "Item Card"
 {
     // Applies only to the controls this extension adds, so the rest of the
     // Item Card keeps pointing at Microsoft's help.
@@ -132,9 +132,10 @@ pageextension 73030575 "GSO Item Card Ext" extends "Item Card"
                         Note: Text[250];
                         AdviceMsg: Label 'Recommended policy: %1 (%2 demand). %3', Comment = '%1 = recommended policy, %2 = demand pattern, %3 = reasoning';
                     begin
-                        Recommendation := PolicyAdvisor.AdviseForItem(Rec."No.", true, Pattern, Note);
-                        CurrPage.Update(false);
-                        Message(AdviceMsg, Recommendation, Pattern, Note);
+                        if PolicyAdvisor.AdviseItemInteractively(Rec, Recommendation, Pattern, Note) then begin
+                            CurrPage.Update(false);
+                            Message(AdviceMsg, Recommendation, Pattern, Note);
+                        end;
                     end;
                 }
                 action(GSOViewLog)

@@ -30,13 +30,17 @@ codeunit 60200 "GSO Demo Data"
     procedure CreateDemoData() Created: Integer
     begin
         FindSourceItem();
-        Created += CreateDemoItem('GSODEMO-SMOOTH', 'Demo: smooth demand', 25, 7, "Reordering Policy"::"Fixed Reorder Qty.", 75, 8, 14, 0, 365, 0, 11);
-        Created += CreateDemoItem('GSODEMO-ERRATIC', 'Demo: erratic demand', 40, 10, "Reordering Policy"::" ", 70, 1, 60, 0, 365, 0, 23);
-        Created += CreateDemoItem('GSODEMO-INTERMIT', 'Demo: intermittent demand', 120, 14, "Reordering Policy"::" ", 18, 4, 6, 0, 365, 0, 37);
-        Created += CreateDemoItem('GSODEMO-LUMPY', 'Demo: lumpy demand', 85, 21, "Reordering Policy"::" ", 15, 1, 90, 0, 365, 0, 41);
-        Created += CreateDemoItem('GSODEMO-PERISH', 'Demo: perishable, 30-day shelf life', 6, 3, "Reordering Policy"::"Maximum Qty.", 80, 20, 35, 0, 365, 30, 53);
-        Created += CreateDemoItem('GSODEMO-RAMP', 'Demo: demand ramping up', 15, 7, "Reordering Policy"::"Fixed Reorder Qty.", 65, 4, 8, 150, 365, 0, 67);
-        Created += CreateDemoItem('GSODEMO-NEW', 'Demo: new item, little history', 30, 7, "Reordering Policy"::" ", 60, 2, 5, 0, 20, 0, 79);
+        // Demand on 90%+ of days keeps the average demand interval well under
+        // the 1.32-day intermittent threshold; skewed sizes push the size
+        // variability (CV2) over the 0.49 erratic threshold, which evenly
+        // spread sizes can never reach.
+        Created += CreateDemoItem('GSODEMO-SMOOTH', 'Demo: smooth demand', 25, 7, "Reordering Policy"::"Fixed Reorder Qty.", 95, 8, 14, false, 0, 365, 0, 11);
+        Created += CreateDemoItem('GSODEMO-ERRATIC', 'Demo: erratic demand', 40, 10, "Reordering Policy"::" ", 92, 1, 60, true, 0, 365, 0, 23);
+        Created += CreateDemoItem('GSODEMO-INTERMIT', 'Demo: intermittent demand', 120, 14, "Reordering Policy"::" ", 18, 4, 6, false, 0, 365, 0, 37);
+        Created += CreateDemoItem('GSODEMO-LUMPY', 'Demo: lumpy demand', 85, 21, "Reordering Policy"::" ", 15, 1, 90, true, 0, 365, 0, 41);
+        Created += CreateDemoItem('GSODEMO-PERISH', 'Demo: perishable, 30-day shelf life', 6, 3, "Reordering Policy"::"Maximum Qty.", 92, 20, 35, false, 0, 365, 30, 53);
+        Created += CreateDemoItem('GSODEMO-RAMP', 'Demo: demand ramping up', 15, 7, "Reordering Policy"::"Fixed Reorder Qty.", 92, 4, 8, false, 150, 365, 0, 67);
+        Created += CreateDemoItem('GSODEMO-NEW', 'Demo: new item, little history', 30, 7, "Reordering Policy"::" ", 60, 2, 5, false, 0, 20, 0, 79);
     end;
 
     local procedure FindSourceItem()
@@ -51,10 +55,11 @@ codeunit 60200 "GSO Demo Data"
     end;
 
     /// <param name="DemandDayPct">Chance, in percent, that a day has demand.</param>
+    /// <param name="SkewedSizes">Mostly small orders with an occasional large one (size = Min + range x U^2) instead of evenly spread sizes.</param>
     /// <param name="RampPct">Growth of the daily quantity from the first to the last day.</param>
     /// <param name="HistoryDays">Days of history ending on the work date.</param>
     /// <param name="ShelfLifeDays">Expiration calculation in days; 0 for none.</param>
-    local procedure CreateDemoItem(ItemNo: Code[20]; Description: Text[100]; UnitCost: Decimal; LeadTimeDays: Integer; Policy: Enum "Reordering Policy"; DemandDayPct: Integer; MinQty: Integer; MaxQty: Integer; RampPct: Integer; HistoryDays: Integer; ShelfLifeDays: Integer; Seed: Integer): Integer
+    local procedure CreateDemoItem(ItemNo: Code[20]; Description: Text[100]; UnitCost: Decimal; LeadTimeDays: Integer; Policy: Enum "Reordering Policy"; DemandDayPct: Integer; MinQty: Integer; MaxQty: Integer; SkewedSizes: Boolean; RampPct: Integer; HistoryDays: Integer; ShelfLifeDays: Integer; Seed: Integer): Integer
     var
         Item: Record Item;
         DailyQty: List of [Decimal];
@@ -72,7 +77,7 @@ codeunit 60200 "GSO Demo Data"
         for Day := 1 to HistoryDays do begin
             Qty := 0;
             if Random(100) <= DemandDayPct then
-                Qty := Round((MinQty + Random(MaxQty - MinQty + 1) - 1) * (1 + RampPct / 100 * Day / HistoryDays), 1);
+                Qty := Round(DrawSize(MinQty, MaxQty, SkewedSizes) * (1 + RampPct / 100 * Day / HistoryDays), 1);
             DailyQty.Add(Qty);
             TotalQty += Qty;
         end;
@@ -85,6 +90,20 @@ codeunit 60200 "GSO Demo Data"
 
         Commit();
         exit(1);
+    end;
+
+    /// <summary>
+    /// One order size between MinQty and MaxQty. Evenly spread sizes have a
+    /// CV2 of at most about 0.33; squaring a uniform draw gives about 0.7.
+    /// </summary>
+    local procedure DrawSize(MinQty: Integer; MaxQty: Integer; Skewed: Boolean): Decimal
+    var
+        U: Decimal;
+    begin
+        if not Skewed then
+            exit(MinQty + Random(MaxQty - MinQty + 1) - 1);
+        U := Random(1000) / 1000;
+        exit(Round(MinQty + (MaxQty - MinQty) * U * U, 1));
     end;
 
     local procedure InsertItem(ItemNo: Code[20]; Description: Text[100]; UnitCost: Decimal; LeadTimeDays: Integer; Policy: Enum "Reordering Policy"; ShelfLifeDays: Integer)

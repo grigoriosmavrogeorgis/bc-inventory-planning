@@ -162,8 +162,9 @@ and compiles clean under CodeCop, UICop and AppSourceCop.
 Done:
 
 - [x] **Object ID range** — GMSOFT's assigned AppSource range
-      **73030575–73030604** (objects occupy 73030575–73030591; the rest is
-      headroom; narrowed on 28 Oct 2026 so it no longer covers Production Entry).
+      **73569801–73569825** (objects occupy 73569801–73569820 per object type;
+      Inventory Health Check uses the same block, so no ID is used twice per
+      object type; mapping in `app/OBJECT-IDS.md`).
 - [x] **Namespaces** on every object — `GMSoft.InventoryPlanning`.
 - [x] **Manifest links** all resolve: product page, documentation, privacy
       statement and licence. `contextSensitiveHelpUrl` points at the published

@@ -6,7 +6,7 @@ using Microsoft.Inventory.Item;
 /// Buffer for the Planning Worksheet page: current vs proposed planning values
 /// per item. Used with SourceTableTemporary only — never persisted.
 /// </summary>
-table 73030577 "GSO Planning Proposal"
+table 73569806 "GSO Planning Proposal"
 {
     Caption = 'Inventory Planning Proposal';
     DataClassification = CustomerContent;
@@ -26,6 +26,11 @@ table 73030577 "GSO Planning Proposal"
         field(3; Selected; Boolean)
         {
             Caption = 'Selected';
+        }
+        field(4; "Item SystemId"; Guid)
+        {
+            Caption = 'Item System ID', Locked = true;
+            Editable = false;
         }
         // ---- Current values ----
         field(10; "Current Safety Stock"; Decimal)

@@ -2,6 +2,7 @@ namespace GMSoft.InventoryPlanning.Test;
 
 using GMSoft.InventoryPlanning;
 using Microsoft.Inventory.Item;
+using System.Environment;
 using System.TestLibraries.Utilities;
 
 /// <summary>
@@ -386,6 +387,432 @@ codeunit 50207 "GSO Run All Tests"
     end;
 
     [Test]
+    procedure Bulk_TypeFilterDoesNotSelectInventory()
+    var
+        ItemFilter, ServiceItem, InventoryItem : Record Item;
+    begin
+        TestLib.InitSetup();
+        TestLib.CreateItem(ServiceItem);
+        ServiceItem.Type := ServiceItem.Type::Service;
+        ServiceItem.Modify(false);
+        CreateSmoothItem(InventoryItem);
+        ItemFilter.SetFilter("No.", '%1|%2', ServiceItem."No.", InventoryItem."No.");
+        ItemFilter.SetRange(Type, ItemFilter.Type::Service);
+
+        AssertBulkScopeIsEmpty(ItemFilter, InventoryItem);
+    end;
+
+    [Test]
+    procedure Bulk_BlockedFilterDoesNotSelectUnblocked()
+    var
+        ItemFilter, BlockedItem, UnblockedItem : Record Item;
+    begin
+        TestLib.InitSetup();
+        TestLib.CreateItem(BlockedItem);
+        BlockedItem.Blocked := true;
+        BlockedItem.Modify(false);
+        CreateSmoothItem(UnblockedItem);
+        ItemFilter.SetFilter("No.", '%1|%2', BlockedItem."No.", UnblockedItem."No.");
+        ItemFilter.SetRange(Blocked, true);
+
+        AssertBulkScopeIsEmpty(ItemFilter, UnblockedItem);
+    end;
+
+    [Test]
+    procedure Bulk_ExcludeFilterDoesNotSelectIncluded()
+    var
+        ItemFilter, ExcludedItem, IncludedItem : Record Item;
+    begin
+        TestLib.InitSetup();
+        TestLib.CreateItem(ExcludedItem);
+        ExcludedItem."GSO Exclude From Planning" := true;
+        ExcludedItem.Modify(false);
+        CreateSmoothItem(IncludedItem);
+        ItemFilter.SetFilter("No.", '%1|%2', ExcludedItem."No.", IncludedItem."No.");
+        ItemFilter.SetRange("GSO Exclude From Planning", true);
+
+        AssertBulkScopeIsEmpty(ItemFilter, IncludedItem);
+    end;
+
+    [Test]
+    procedure Bulk_ChangeCompanyScopeIsEmpty()
+    var
+        Item, ForeignItem: Record Item;
+        Company: Record Company;
+        ForeignLog: Record "GSO Calculation Log";
+        RunAll: Codeunit "GSO Run All";
+        ItemIds: List of [Guid];
+        ForeignVersion: BigInteger;
+    begin
+        TestLib.InitSetup();
+        CreateSmoothItem(Item);
+        Company.SetFilter(Name, '<>%1', CompanyName());
+        Assert.IsTrue(Company.FindFirst(), 'The isolated test environment needs a second company for this test');
+        Assert.IsTrue(ForeignItem.ChangeCompany(Company.Name), 'The fixture can access the second company');
+        ForeignItem.Init();
+        ForeignItem."No." := Item."No.";
+        ForeignItem.Type := ForeignItem.Type::Inventory;
+        ForeignItem.Insert(false);
+        ForeignItem.Get(Item."No.");
+        ForeignVersion := ForeignItem.SystemRowVersion;
+        ForeignItem.SetRange("No.", Item."No.");
+
+        ItemIds := RunAll.CollectBulkItemIds(ForeignItem);
+        Assert.AreEqual(0, ItemIds.Count(), 'No identities are collected from the other company');
+        AssertBulkScopeIsEmpty(ForeignItem, Item);
+
+        Assert.AreEqual(Company.Name, ForeignItem.CurrentCompany(), 'The caller remains bound to its company');
+        ForeignItem.Get(Item."No.");
+        Assert.AreEqual(ForeignVersion, ForeignItem.SystemRowVersion, 'The foreign Item was not modified');
+        ForeignLog.ChangeCompany(Company.Name);
+        ForeignLog.SetRange("Item No.", Item."No.");
+        Assert.IsTrue(ForeignLog.IsEmpty(), 'The foreign Item was not logged');
+    end;
+
+    [Test]
+    [TransactionModel(TransactionModel::AutoRollback)]
+    procedure Bulk_ApplyFalseWithLoggingOffDoesNotWriteOrCommit()
+    var
+        Setup: Record "GSO Setup";
+    begin
+        TestLib.InitSetup();
+        Setup.Get();
+        Setup."Log History" := false;
+        Setup."Auto-Update Policy" := true;
+        Setup.Modify(false);
+
+        AssertBulkOperationsAreReadOnly(false);
+    end;
+
+    [Test]
+    [TransactionModel(TransactionModel::AutoRollback)]
+    procedure Bulk_ApplyRequestedWithAllWritesDisabledDoesNotWriteOrCommit()
+    begin
+        TestLib.InitSetup();
+        DisableBulkUpdates(false);
+
+        AssertBulkOperationsAreReadOnly(true);
+    end;
+
+    local procedure AssertBulkOperationsAreReadOnly(Apply: Boolean)
+    var
+        ItemFilter: Record Item;
+        LogEntry: Record "GSO Calculation Log";
+        SafetyStock: Codeunit "GSO Safety Stock";
+        ReorderPoint: Codeunit "GSO Reorder Point";
+        EOQ: Codeunit "GSO EOQ";
+        Advisor: Codeunit "GSO Policy Advisor";
+        RunAll: Codeunit "GSO Run All";
+        ItemVersions: Dictionary of [Guid, BigInteger];
+        LogsBefore: Integer;
+    begin
+        CreateBulkScope(ItemFilter, 100);
+        ItemFilter.FindFirst();
+        ItemFilter."Last Direct Cost" := 20;
+        ItemFilter.Modify(false);
+        TestLib.AddSales(ItemFilter."No.", 0, 89, 1, 9, 11);
+        ItemFilter.FindSet();
+        repeat
+            ItemVersions.Add(ItemFilter.SystemId, ItemFilter.SystemRowVersion);
+        until ItemFilter.Next() = 0;
+        LogsBefore := LogEntry.Count();
+
+        Assert.AreEqual(100, SafetyStock.CalculateBulk(ItemFilter, 0, Apply), 'Safety Stock processes the full batch');
+        Assert.AreEqual(100, ReorderPoint.CalculateBulk(ItemFilter, Apply), 'Reorder Point processes the full batch');
+        Assert.AreEqual(100, EOQ.CalculateBulk(ItemFilter, Apply), 'EOQ processes the full batch');
+        Assert.AreEqual(100, Advisor.AdviseBulk(ItemFilter, Apply), 'Advisor processes the full batch');
+        Assert.AreEqual(100, RunAll.RunBulk(ItemFilter, Apply), 'Run All processes the full batch');
+
+        Assert.AreEqual(LogsBefore, LogEntry.Count(), 'Logging disabled produces no log entries');
+        ItemFilter.FindSet();
+        repeat
+            Assert.AreEqual(ItemVersions.Get(ItemFilter.SystemId), ItemFilter.SystemRowVersion, 'The Item was not modified');
+        until ItemFilter.Next() = 0;
+    end;
+
+    [Test]
+    procedure Bulk_ApplyRequestedWithUpdatesDisabledStillLogs()
+    var
+        Item, ItemFilter: Record Item;
+        LogEntry: Record "GSO Calculation Log";
+        SafetyStock: Codeunit "GSO Safety Stock";
+        ReorderPoint: Codeunit "GSO Reorder Point";
+        EOQ: Codeunit "GSO EOQ";
+        Advisor: Codeunit "GSO Policy Advisor";
+        RunAll: Codeunit "GSO Run All";
+        ItemVersion: BigInteger;
+    begin
+        TestLib.InitSetup();
+        DisableBulkUpdates(true);
+        CreateSmoothItem(Item);
+        Item.Get(Item."No.");
+        ItemVersion := Item.SystemRowVersion;
+        ItemFilter.SetRange("No.", Item."No.");
+
+        Assert.AreEqual(1, SafetyStock.CalculateBulk(ItemFilter, 0, true), 'Safety Stock processed the Item');
+        Assert.AreEqual(1, TestLib.CountLog(Item."No."), 'Safety Stock logged once');
+        Assert.AreEqual(1, ReorderPoint.CalculateBulk(ItemFilter, true), 'Reorder Point processed the Item');
+        Assert.AreEqual(2, TestLib.CountLog(Item."No."), 'Reorder Point logged once');
+        Assert.AreEqual(1, EOQ.CalculateBulk(ItemFilter, true), 'EOQ processed the Item');
+        Assert.AreEqual(3, TestLib.CountLog(Item."No."), 'EOQ logged once');
+        Assert.AreEqual(1, Advisor.AdviseBulk(ItemFilter, true), 'Advisor processed the Item');
+        Assert.AreEqual(4, TestLib.CountLog(Item."No."), 'Advisor logged once');
+        Assert.AreEqual(1, RunAll.RunBulk(ItemFilter, true), 'Run All processed the Item');
+        Assert.AreEqual(8, TestLib.CountLog(Item."No."), 'Run All logged one result per calculator');
+
+        Item.Get(Item."No.");
+        Assert.AreEqual(ItemVersion, Item.SystemRowVersion, 'No Item writes were enabled');
+        LogEntry.SetRange("Item No.", Item."No.");
+        LogEntry.SetRange(Applied, true);
+        Assert.IsTrue(LogEntry.IsEmpty(), 'No log entry is marked as applied');
+    end;
+
+    [Test]
+    procedure RunBulk_MaximumInventoryCanBeOnlyItemWrite()
+    var
+        Item, ItemFilter: Record Item;
+        Setup: Record "GSO Setup";
+        EOQCalc: Codeunit "GSO EOQ";
+        RunAll: Codeunit "GSO Run All";
+        ResultCode: Enum "GSO Result Code";
+        ExpectedEOQ: Decimal;
+    begin
+        TestLib.InitSetup();
+        DisableBulkUpdates(false);
+        Setup.Get();
+        Setup."Apply Maximum Inventory" := true;
+        Setup.Modify(false);
+        CreateSmoothItem(Item);
+        SetMaximumQtyPolicy(Item, 0);
+        Item."Reorder Point" := 500;
+        Item.Modify(false);
+        Assert.IsTrue(EOQCalc.CalculatePreview(Item, ResultCode, ExpectedEOQ), 'EOQ can be calculated for the order-up-to level');
+        ItemFilter.SetRange("No.", Item."No.");
+
+        Assert.AreEqual(1, RunAll.RunBulk(ItemFilter, true), 'The Item was processed');
+
+        Item.Get(Item."No.");
+        Assert.AreEqual(500 + ExpectedEOQ, Item."Maximum Inventory", 'The maximum used stored reorder point and calculated EOQ');
+        Assert.AreEqual(500, Item."Reorder Point", 'The reorder point stayed at its stored value');
+        Assert.AreEqual(0, Item."Reorder Quantity", 'The EOQ was not applied');
+        Assert.AreEqual(0, Item."Safety Stock Quantity", 'The safety stock was not applied');
+        Assert.AreEqual(Item."Reordering Policy"::"Maximum Qty.", Item."Reordering Policy", 'The policy stayed at its stored value');
+        Assert.AreEqual(0, TestLib.CountLog(Item."No."), 'Logging was disabled');
+    end;
+
+    [Test]
+    [TransactionModel(TransactionModel::AutoRollback)]
+    [CommitBehavior(CommitBehavior::Error)]
+    procedure RunBulkForItems_LogOnlyReachesCheckpoint()
+    var
+        ItemFilter: Record Item;
+        RunAll: Codeunit "GSO Run All";
+        ItemIds: List of [Guid];
+        LastId: Guid;
+    begin
+        TestLib.InitSetup();
+        DisableBulkUpdates(true);
+        CreateBulkScope(ItemFilter, 100);
+        ItemIds := RunAll.CollectBulkItemIds(ItemFilter);
+        LastId := ItemIds.Get(100);
+        ItemIds.RemoveAt(100);
+        Assert.AreEqual(99, RunAll.RunBulkForItems(ItemIds, true), 'Log-only advice processes 99 identities before its first checkpoint');
+
+        ItemIds.Add(LastId);
+        asserterror RunAll.RunBulkForItems(ItemIds, true);
+
+        Assert.IsTrue(StrPos(LowerCase(GetLastErrorText()), 'commit') > 0, 'Logging still reaches the checkpoint on the hundredth visit');
+    end;
+
+    [Test]
+    [TransactionModel(TransactionModel::AutoRollback)]
+    procedure RunBulkForItems_LogOnlyAllSkippedDoesNotWriteOrCommit()
+    var
+        ItemFilter: Record Item;
+        LogEntry: Record "GSO Calculation Log";
+        RunAll: Codeunit "GSO Run All";
+        ItemIds: List of [Guid];
+        LogsBefore: Integer;
+    begin
+        TestLib.InitSetup();
+        DisableBulkUpdates(true);
+        CreateBulkScope(ItemFilter, 100);
+        ItemIds := RunAll.CollectBulkItemIds(ItemFilter);
+        Assert.AreEqual(100, ItemIds.Count(), 'The approval includes a full checkpoint span');
+        ItemFilter.ModifyAll(Blocked, true, false);
+        LogsBefore := LogEntry.Count();
+
+        Assert.AreEqual(0, RunAll.RunBulkForItems(ItemIds, true), 'All approved Items became ineligible');
+
+        Assert.AreEqual(LogsBefore, LogEntry.Count(), 'The empty batch produced no log entries');
+    end;
+
+    local procedure DisableBulkUpdates(LogHistory: Boolean)
+    var
+        Setup: Record "GSO Setup";
+    begin
+        Setup.Get();
+        Setup."Apply Safety Stock" := false;
+        Setup."Apply Reorder Point" := false;
+        Setup."Apply EOQ" := false;
+        Setup."Apply Maximum Inventory" := false;
+        Setup."Auto-Update Policy" := false;
+        Setup."Log History" := LogHistory;
+        Setup.Modify(false);
+    end;
+
+    [Test]
+    [TransactionModel(TransactionModel::AutoRollback)]
+    [CommitBehavior(CommitBehavior::Error)]
+    procedure RunBulkForItems_CheckpointIncludesIneligibleHundredthIdentity()
+    var
+        Item, ItemFilter: Record Item;
+        RunAll: Codeunit "GSO Run All";
+        ItemIds: List of [Guid];
+        LastId: Guid;
+    begin
+        TestLib.InitSetup();
+        CreateBulkScope(ItemFilter, 100);
+        ItemIds := RunAll.CollectBulkItemIds(ItemFilter);
+        Assert.AreEqual(100, ItemIds.Count(), 'All Item identities were initially eligible');
+        LastId := ItemIds.Get(100);
+        Item.GetBySystemId(LastId);
+        Item.Blocked := true;
+        Item.Modify(false);
+        ItemIds.RemoveAt(100);
+        Assert.AreEqual(99, RunAll.RunBulkForItems(ItemIds, true), 'The batch processes 99 identities before its first checkpoint');
+
+        ItemIds.Add(LastId);
+        asserterror RunAll.RunBulkForItems(ItemIds, true);
+
+        Assert.IsTrue(StrPos(LowerCase(GetLastErrorText()), 'commit') > 0, 'The visit to the now-ineligible hundredth identity reached the checkpoint');
+    end;
+
+    local procedure CreateBulkScope(var ItemFilter: Record Item; ItemCount: Integer)
+    var
+        Item: Record Item;
+        Prefix: Code[14];
+        Index: Integer;
+    begin
+        Prefix := CopyStr('M01' + DelChr(Format(CreateGuid()), '=', '{}-'), 1, MaxStrLen(Prefix));
+        for Index := 1 to ItemCount do begin
+            Item.Init();
+            Item."No." := CopyStr(Prefix + Format(Index), 1, MaxStrLen(Item."No."));
+            Item.Type := Item.Type::Inventory;
+            Item.Insert(false);
+        end;
+        ItemFilter.SetFilter("No.", Prefix + '*');
+    end;
+
+    local procedure AssertBulkScopeIsEmpty(var ItemFilter: Record Item; OutsideItem: Record Item)
+    var
+        TempProposal: Record "GSO Planning Proposal" temporary;
+        LogEntry: Record "GSO Calculation Log";
+        SafetyStock: Codeunit "GSO Safety Stock";
+        ReorderPoint: Codeunit "GSO Reorder Point";
+        EOQ: Codeunit "GSO EOQ";
+        Advisor: Codeunit "GSO Policy Advisor";
+        RunAll: Codeunit "GSO Run All";
+        OutsideVersion: BigInteger;
+        LogsBefore: Integer;
+        CallerView: Text;
+    begin
+        OutsideItem.Get(OutsideItem."No.");
+        OutsideVersion := OutsideItem.SystemRowVersion;
+        LogsBefore := LogEntry.Count();
+        CallerView := ItemFilter.GetView(false);
+        Assert.AreEqual(1, ItemFilter.Count(), 'The caller filter matches one record');
+
+        Assert.AreEqual(0, SafetyStock.CalculateBulk(ItemFilter, 0, true), 'Safety Stock scope is empty');
+        Assert.AreEqual(0, ReorderPoint.CalculateBulk(ItemFilter, true), 'Reorder Point scope is empty');
+        Assert.AreEqual(0, EOQ.CalculateBulk(ItemFilter, true), 'EOQ scope is empty');
+        Assert.AreEqual(0, Advisor.AdviseBulk(ItemFilter, true), 'Advisor scope is empty');
+        Assert.AreEqual(0, RunAll.RunBulk(ItemFilter, true), 'Run All scope is empty');
+        RunAll.BuildProposals(TempProposal, ItemFilter);
+
+        Assert.AreEqual(0, TempProposal.Count(), 'The proposal scope is empty');
+        Assert.AreEqual(CallerView, ItemFilter.GetView(false), 'The caller filter was kept');
+        Assert.AreEqual(LogsBefore, LogEntry.Count(), 'No calculation logs were written');
+        OutsideItem.Get(OutsideItem."No.");
+        Assert.AreEqual(OutsideVersion, OutsideItem.SystemRowVersion, 'The eligible item outside the filter was not modified');
+    end;
+
+    [Test]
+    procedure Bulk_PreservesCrossColumnOrAndOtherFilterGroups()
+    var
+        ItemFilter, MatchingItem, OutsideItem, ServiceItem : Record Item;
+        RunAll: Codeunit "GSO Run All";
+        ItemIds: List of [Guid];
+        CallerView: Text;
+    begin
+        TestLib.InitSetup();
+        CreateSmoothItem(MatchingItem);
+        MatchingItem.Description := CopyStr(Format(CreateGuid()), 1, MaxStrLen(MatchingItem.Description));
+        MatchingItem.Modify(false);
+        CreateSmoothItem(OutsideItem);
+        TestLib.CreateItem(ServiceItem);
+        ServiceItem.Type := ServiceItem.Type::Service;
+        ServiceItem.Modify(false);
+        ItemFilter.SetFilter("No.", '%1|%2|%3', MatchingItem."No.", OutsideItem."No.", ServiceItem."No.");
+        ItemFilter.FilterGroup(-1);
+        ItemFilter.SetRange(Description, MatchingItem.Description);
+        ItemFilter.SetRange(Type, ItemFilter.Type::Service);
+        CallerView := ItemFilter.GetView(false);
+
+        ItemIds := RunAll.CollectBulkItemIds(ItemFilter);
+        Assert.AreEqual(1, ItemIds.Count(), 'One item satisfies both the caller view and eligibility');
+        Assert.IsTrue(ItemIds.Contains(MatchingItem.SystemId), 'The snapshot contains the matching inventory identity');
+        Assert.AreEqual(1, RunAll.RunBulk(ItemFilter, true), 'The supported filtered batch processes the matching item');
+        Assert.AreEqual(-1, ItemFilter.FilterGroup(), 'The caller filter group was kept');
+        Assert.AreEqual(CallerView, ItemFilter.GetView(false), 'The cross-column OR was kept');
+        Assert.AreEqual(0, TestLib.CountLog(OutsideItem."No."), 'The other inventory item was not logged');
+        Assert.AreEqual(0, TestLib.CountLog(ServiceItem."No."), 'The visible service item was not logged');
+    end;
+
+    [Test]
+    procedure Bulk_TemporaryRecordCanSupplyTheCallerFilter()
+    var
+        Item, OutsideItem : Record Item;
+        TempItemFilter: Record Item temporary;
+        RunAll: Codeunit "GSO Run All";
+    begin
+        TestLib.InitSetup();
+        CreateSmoothItem(Item);
+        CreateSmoothItem(OutsideItem);
+        TempItemFilter.SetRange("No.", Item."No.");
+
+        Assert.AreEqual(1, RunAll.RunBulk(TempItemFilter, true), 'The batch accepts a temporary record carrying a real Item filter');
+
+        Item.Get(Item."No.");
+        Assert.IsTrue(Item."Reorder Point" > 0, 'The filter was applied to the company Item table');
+        Assert.AreEqual(0, TestLib.CountLog(OutsideItem."No."), 'The other item was outside the filter');
+    end;
+
+    [Test]
+    procedure Bulk_MarkedScopeWithOnlyOneEligibleItem()
+    var
+        Item1, Item2, Item3, ItemFilter : Record Item;
+        TempProposal: Record "GSO Planning Proposal" temporary;
+        RunAll: Codeunit "GSO Run All";
+    begin
+        TestLib.InitSetup();
+        SelectFirstAndLast(ItemFilter, Item1, Item2, Item3);
+        Item3.Blocked := true;
+        Item3.Modify(false);
+
+        RunAll.BuildProposals(TempProposal, ItemFilter);
+        Assert.AreEqual(1, TempProposal.Count(), 'The proposal scope contains the eligible marked item');
+        TempProposal.FindFirst();
+        Assert.AreEqual(Item1.SystemId, TempProposal."Item SystemId", 'The proposal retains the approved identity');
+        Assert.AreEqual(1, RunAll.RunBulk(ItemFilter, true), 'The batch processes the eligible marked item');
+
+        Assert.IsTrue(ItemFilter.MarkedOnly(), 'The caller marks still define the selection');
+        Assert.AreEqual(2, ItemFilter.Count(), 'Both original marks were kept');
+        Assert.AreEqual(0, TestLib.CountLog(Item2."No."), 'The unmarked item was not logged');
+        Assert.AreEqual(0, TestLib.CountLog(Item3."No."), 'The ineligible marked item was not logged');
+    end;
+
+    [Test]
     procedure Proposals_CarryCurrentAndProposedValues()
     var
         Item: Record Item;
@@ -617,5 +1044,86 @@ codeunit 50207 "GSO Run All Tests"
         Item2.Get(Item2."No.");
         Assert.IsTrue(Item1."Reorder Point" > 0, 'Selected item written');
         Assert.AreEqual(0, Item2."Reorder Point", 'Unselected item untouched');
+    end;
+
+    [Test]
+    procedure ApplySelected_ReusedItemNumberDoesNotApproveReplacement()
+    var
+        OriginalItem, ReplacementItem, ItemFilter : Record Item;
+        TempProposal: Record "GSO Planning Proposal" temporary;
+        RunAll: Codeunit "GSO Run All";
+        OriginalId: Guid;
+        ReplacementVersion: BigInteger;
+    begin
+        TestLib.InitSetup();
+        CreateSmoothItem(OriginalItem);
+        OriginalId := OriginalItem.SystemId;
+        ItemFilter.SetRange("No.", OriginalItem."No.");
+        RunAll.BuildProposals(TempProposal, ItemFilter);
+        TempProposal.Get(OriginalItem."No.");
+        Assert.AreEqual(OriginalId, TempProposal."Item SystemId", 'The proposal is bound to the original item');
+        Assert.IsTrue(TempProposal.Selected, 'The original item was selected');
+        ReplacementItem := OriginalItem;
+        OriginalItem.Delete(false);
+        ReplacementItem.SystemId := CreateGuid();
+        ReplacementItem.Insert(false, true);
+        ReplacementItem.Get(ReplacementItem."No.");
+        ReplacementVersion := ReplacementItem.SystemRowVersion;
+
+        Assert.AreEqual(0, RunAll.ApplySelected(TempProposal), 'A second item with the same number was not approved');
+
+        ReplacementItem.Get(ReplacementItem."No.");
+        Assert.AreEqual(ReplacementVersion, ReplacementItem.SystemRowVersion, 'The replacement item was not modified');
+        Assert.AreEqual(0, TestLib.CountLog(ReplacementItem."No."), 'The replacement item was not logged');
+    end;
+
+    [Test]
+    procedure ApplySelected_DuplicateIdentitiesCountAndApplyOnce()
+    var
+        Item: Record Item;
+        TempProposal: Record "GSO Planning Proposal" temporary;
+        LogEntry: Record "GSO Calculation Log";
+        RunAll: Codeunit "GSO Run All";
+    begin
+        TestLib.InitSetup();
+        TestLib.CreateItem(Item);
+        // The SystemId row represents a proposal created under an earlier Item number.
+        TempProposal."Item No." := CopyStr('M01-OLD-' + DelChr(Format(CreateGuid()), '=', '{}-'), 1, MaxStrLen(Item."No."));
+        TempProposal."Item SystemId" := Item.SystemId;
+        TempProposal.Selected := true;
+        TempProposal.Insert(false);
+
+        TestLib.AddSales(Item."No.", 0, 89, 1, 9, 11);
+        TempProposal.Init();
+        TempProposal."Item No." := Item."No.";
+        TempProposal.Selected := true;
+        TempProposal.Insert(false);
+
+        Assert.AreEqual(1, RunAll.ApplySelected(TempProposal), 'Both selected proposal rows resolve to one Item');
+        Item.Get(Item."No.");
+        Assert.IsTrue(Item."Reorder Point" > 0, 'The duplicate selection still applies the calculation');
+        LogEntry.SetRange("Item No.", Item."No.");
+        LogEntry.SetRange("Calculation Type", LogEntry."Calculation Type"::"Policy Advice");
+        Assert.AreEqual(1, LogEntry.Count(), 'The common identity was advised only once');
+    end;
+
+    [Test]
+    procedure ApplySelected_NumberOnlyProposalIsSupported()
+    var
+        Item: Record Item;
+        TempProposal: Record "GSO Planning Proposal" temporary;
+        RunAll: Codeunit "GSO Run All";
+    begin
+        TestLib.InitSetup();
+        CreateSmoothItem(Item);
+        TempProposal.Init();
+        TempProposal."Item No." := Item."No.";
+        TempProposal.Selected := true;
+        TempProposal.Insert(false);
+
+        Assert.AreEqual(1, RunAll.ApplySelected(TempProposal), 'A caller-created proposal with only Item No. was applied');
+
+        Item.Get(Item."No.");
+        Assert.IsTrue(Item."Reorder Point" > 0, 'The resolved item was written');
     end;
 }

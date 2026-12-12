@@ -1,5 +1,5 @@
 {
-  "id": "1847f862-8f8f-41bf-9bc1-e3093dc9c5b5",
+  "id": "96f4c43f-99dc-4728-9595-b316806bd05d",
   "name": "Inventory Planning",
   "publisher": "GMSOFT Limited",
   "version": "2.0.0.0",
@@ -27,8 +27,8 @@
   "applicationInsightsConnectionString": "InstrumentationKey=a46c32ec-b1ff-4165-a3c0-c422b3baf32c;IngestionEndpoint=https://uksouth-1.in.applicationinsights.azure.com/;LiveEndpoint=https://uksouth.livediagnostics.monitor.azure.com/;ApplicationId=9349f3ff-11ab-4e86-95f5-b4e9383be443",
   "idRanges": [
     {
-      "from": 73030575,
-      "to": 73030604
+      "from": 73569801,
+      "to": 73569825
     }
   ],
   "internalsVisibleTo": [

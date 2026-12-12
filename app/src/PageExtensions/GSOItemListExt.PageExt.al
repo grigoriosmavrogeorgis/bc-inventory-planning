@@ -4,11 +4,9 @@ using Microsoft.Inventory.Item;
 
 /// <summary>
 /// Adds bulk calculation actions and the Planning Worksheet to the Item List.
-/// Bulk actions run on the rows the user selected when more than one row is
-/// selected; otherwise they honour the filters applied to the list — matching
-/// what the captions promise.
+/// Bulk actions use the marked rows or the current list view with its filters.
 /// </summary>
-pageextension 73030576 "GSO Item List Ext" extends "Item List"
+pageextension 73569802 "GSO Item List Ext" extends "Item List"
 {
     ContextSensitiveHelpPage = 'running-the-calculators';
 
@@ -43,14 +41,20 @@ pageextension 73030576 "GSO Item List Ext" extends "Item List"
                         Telemetry: Codeunit "GSO Telemetry";
                         ConfirmQst: Label 'Calculate and apply planning values for %1 item(s)?', Comment = '%1 = number of items in scope';
                         DoneMsg: Label '%1 item(s) processed. See the calculation log for details.', Comment = '%1 = number of items processed';
+                        ItemIds: List of [Guid];
                         Processed: Integer;
                         InScope: Integer;
                     begin
                         GetScope(Item);
-                        InScope := Item.Count();
-                        if not Confirm(ConfirmQst, false, InScope) then
+                        ItemIds := RunAll.CollectBulkItemIds(Item);
+                        InScope := ItemIds.Count();
+                        if InScope = 0 then begin
+                            Message(NoEligibleItemsMsg);
                             exit;
-                        Processed := RunAll.RunBulk(Item, true);
+                        end;
+                        if not Confirm(StrSubstNo(ConfirmQst, InScope), false) then
+                            exit;
+                        Processed := RunAll.RunBulkForItems(ItemIds, true);
                         Telemetry.LogBulkRun('ALL', InScope, Processed);
                         Message(DoneMsg, Processed);
                     end;
@@ -66,16 +70,62 @@ pageextension 73030576 "GSO Item List Ext" extends "Item List"
                     var
                         Item: Record Item;
                         PolicyAdvisor: Codeunit "GSO Policy Advisor";
+                        RunAll: Codeunit "GSO Run All";
                         Telemetry: Codeunit "GSO Telemetry";
+                        ConfirmQst: Label 'Advise on and apply reordering policies for %1 eligible item(s)?', Comment = '%1 = number of eligible items';
+                        ConfirmApplyAndLogQst: Label 'Advise on and apply reordering policies for %1 eligible item(s) and log the recommendations?', Comment = '%1 = number of eligible items';
+                        ConfirmLogOnlyQst: Label 'Log reordering policy recommendations for %1 eligible item(s)?', Comment = '%1 = number of eligible items';
+                        ConfirmReadOnlyQst: Label 'Calculate reordering policy recommendations for %1 eligible item(s) in read-only mode?', Comment = '%1 = number of eligible items';
                         DoneMsg: Label '%1 item(s) advised. See the calculation log for recommendations.', Comment = '%1 = number of items processed';
+                        DoneApplyMsg: Label '%1 item(s) advised. %2 item policy update(s) made.', Comment = '%1 = number of items processed, %2 = number of policies updated';
+                        DoneApplyAndLogMsg: Label '%1 item(s) advised. %2 item policy update(s) made. See the calculation log for recommendations.', Comment = '%1 = number of items processed, %2 = number of policies updated';
+                        DoneReadOnlyMsg: Label '%1 item(s) advised in read-only mode.', Comment = '%1 = number of items processed';
+                        ItemIds: List of [Guid];
                         Processed: Integer;
                         InScope: Integer;
+                        PoliciesApplied: Integer;
+                        Apply: Boolean;
+                        LogHistory: Boolean;
+                        Question: Text;
+                        Completion: Text;
                     begin
                         GetScope(Item);
-                        InScope := Item.Count();
-                        Processed := PolicyAdvisor.AdviseBulk(Item, true);
+                        ItemIds := RunAll.CollectBulkItemIds(Item);
+                        InScope := ItemIds.Count();
+                        if InScope = 0 then begin
+                            Message(NoEligibleItemsMsg);
+                            exit;
+                        end;
+
+                        PolicyAdvisor.GetWriteSettings(Apply, LogHistory);
+                        case true of
+                            Apply and LogHistory:
+                                begin
+                                    Question := ConfirmApplyAndLogQst;
+                                    Completion := DoneApplyAndLogMsg;
+                                end;
+                            Apply:
+                                begin
+                                    Question := ConfirmQst;
+                                    Completion := DoneApplyMsg;
+                                end;
+                            LogHistory:
+                                begin
+                                    Question := ConfirmLogOnlyQst;
+                                    Completion := DoneMsg;
+                                end;
+                            else
+                                begin
+                                    Question := ConfirmReadOnlyQst;
+                                    Completion := DoneReadOnlyMsg;
+                                end;
+                        end;
+                        if not Confirm(StrSubstNo(Question, InScope), false) then
+                            exit;
+
+                        Processed := PolicyAdvisor.AdviseBulkForItems(ItemIds, Apply, PoliciesApplied);
                         Telemetry.LogBulkRun('ADVISOR', InScope, Processed);
-                        Message(DoneMsg, Processed);
+                        ShowAdviceResult(Completion, Processed, PoliciesApplied, Apply);
                     end;
                 }
             }
@@ -92,17 +142,29 @@ pageextension 73030576 "GSO Item List Ext" extends "Item List"
         }
     }
 
-    /// <summary>
-    /// A deliberate multi-selection wins; otherwise the list's filters define
-    /// the scope. SetSelectionFilter alone returns just the cursor row, which
-    /// silently ignored the filter the captions promise to honour.
-    /// </summary>
+    var
+        NoEligibleItemsMsg: Label 'There are no eligible items in the current selection or filter.';
+
+    local procedure ShowAdviceResult(Completion: Text; Processed: Integer; PoliciesApplied: Integer; Apply: Boolean)
+    var
+        NoApprovedItemsMsg: Label 'The approved items are unavailable or ineligible for policy advice.';
+    begin
+        if Processed = 0 then begin
+            Message(NoApprovedItemsMsg);
+            exit;
+        end;
+        if Apply then
+            Message(Completion, Processed, PoliciesApplied)
+        else
+            Message(Completion, Processed);
+    end;
+
     local procedure GetScope(var Item: Record Item)
     begin
         CurrPage.SetSelectionFilter(Item);
-        if Item.Count() <= 1 then begin
-            Item.Reset();
-            Item.CopyFilters(Rec);
-        end;
+        // The actions use the complete filtered view when there is only a
+        // cursor or the client selects all visible rows without using marks.
+        if not Item.MarkedOnly() then
+            Item.Copy(Rec);
     end;
 }

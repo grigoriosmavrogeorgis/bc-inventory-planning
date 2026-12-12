@@ -4,7 +4,7 @@ namespace GMSoft.InventoryPlanning;
 /// Outcome of a single calculation. OK and Cap Applied carry a usable result;
 /// everything else explains why the item was skipped and no value was produced.
 /// </summary>
-enum 73030576 "GSO Result Code"
+enum 73569806 "GSO Result Code"
 {
     Extensible = true;
     Caption = 'Inventory Planning Result Code';

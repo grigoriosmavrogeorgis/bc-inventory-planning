@@ -35,13 +35,14 @@ using Microsoft.Purchases.History;
 ///   date: enough
 ///   samples for stability without scanning unbounded history.
 /// </summary>
-codeunit 73030580 "GSO Demand Statistics"
+codeunit 73569809 "GSO Demand Statistics"
 {
     SingleInstance = true;
     Permissions = tabledata "GSO Setup" = ri,
                   tabledata "Stockkeeping Unit" = r;
 
     var
+        CachedItemIds: Dictionary of [Code[20], Guid];
         CachedRecentAvg: Dictionary of [Code[20], Decimal];
         CachedSKUCount: Dictionary of [Code[20], Integer];
         CachedAvg: Dictionary of [Code[20], Decimal];
@@ -56,8 +57,8 @@ codeunit 73030580 "GSO Demand Statistics"
         CacheWorkDate: Date;
         CacheCreatedAt: DateTime;
         BackDaysFormulaLbl: Label '<-%1D>', Locked = true, Comment = '%1 = number of days; language-independent date formula';
-        TrendUpLbl: Label 'Warning: trailing %1-day demand runs %2%% above the full-window average — history-based values lag an upward trend.', Comment = '%1 = recent window days, %2 = deviation percent';
-        TrendDownLbl: Label 'Warning: trailing %1-day demand runs %2%% below the full-window average — history may overstate future demand (phase-out?).', Comment = '%1 = recent window days, %2 = deviation percent';
+        TrendUpLbl: Label 'Warning: trailing %1-day demand runs %2% above the full-window average — history-based values lag an upward trend.', Comment = '%1 = recent window days, %2 = deviation percent';
+        TrendDownLbl: Label 'Warning: trailing %1-day demand runs %2% below the full-window average — history may overstate future demand (phase-out?).', Comment = '%1 = recent window days, %2 = deviation percent';
         SKUNoteLbl: Label 'Note: %1 stockkeeping unit(s) exist for this item; standard planning reads SKU values at those locations, not these item-card values.', Comment = '%1 = number of stockkeeping units';
 
     /// <summary>
@@ -92,6 +93,7 @@ codeunit 73030580 "GSO Demand Statistics"
 
         Setup.GetSetup();
         EnsureCacheValid(WindowDays, Setup."Include Consumption Demand");
+        EnsureItemCacheIdentity(ItemNo);
 
         if TryGetCachedDemandStats(ItemNo, AvgDemand, StdDev, Observations, ADI, CV2) then
             exit;
@@ -195,6 +197,7 @@ codeunit 73030580 "GSO Demand Statistics"
 
         if CacheWorkDate <> WorkDate() then
             ClearCache();
+        EnsureItemCacheIdentity(ItemNo);
         if CachedLTAvg.ContainsKey(ItemNo) then begin
             AvgLeadTime := CachedLTAvg.Get(ItemNo);
             StdDev := CachedLTStd.Get(ItemNo);
@@ -259,6 +262,7 @@ codeunit 73030580 "GSO Demand Statistics"
     /// </summary>
     procedure ClearCache()
     begin
+        Clear(CachedItemIds);
         Clear(CachedAvg);
         Clear(CachedStdDev);
         Clear(CachedObs);
@@ -319,6 +323,7 @@ codeunit 73030580 "GSO Demand Statistics"
         StockkeepingUnit: Record "Stockkeeping Unit";
         SKUCount: Integer;
     begin
+        EnsureItemCacheIdentity(ItemNo);
         if CachedSKUCount.ContainsKey(ItemNo) then
             exit(CachedSKUCount.Get(ItemNo));
         StockkeepingUnit.SetRange("Item No.", ItemNo);
@@ -483,6 +488,22 @@ codeunit 73030580 "GSO Demand Statistics"
         LeadTimeDays := DaysFromDateFormula(Item."Lead Time Calculation");
         if LeadTimeDays > 0 then
             LeadTimeSource := Source;
+    end;
+
+    local procedure EnsureItemCacheIdentity(ItemNo: Code[20])
+    var
+        Item: Record Item;
+        CurrentItemId: Guid;
+        CachedItemId: Guid;
+    begin
+        Item.SetLoadFields("No.");
+        if Item.Get(ItemNo) then
+            CurrentItemId := Item.SystemId;
+        // A rename or rollback can free a number while its old values are still cached.
+        if CachedItemIds.Get(ItemNo, CachedItemId) then
+            if CachedItemId <> CurrentItemId then
+                ClearCache();
+        CachedItemIds.Set(ItemNo, CurrentItemId);
     end;
 
     /// <summary>

@@ -10,7 +10,7 @@ using Microsoft.Inventory.Item;
 /// items are recommended Order and never auto-flipped.
 /// Port of the standalone BC Replenishment Policy Advisor onto the shared engine.
 /// </summary>
-codeunit 73030585 "GSO Policy Advisor"
+codeunit 73569814 "GSO Policy Advisor"
 {
     Permissions = tabledata Item = rm,
                   tabledata "GSO Setup" = ri,
@@ -36,6 +36,11 @@ codeunit 73030585 "GSO Policy Advisor"
         LumpyTxt: Label 'Lumpy';
         UnknownTxt: Label 'Unknown';
         ProgressLbl: Label 'Advising replenishment policy...\#1######### / #2#########', Comment = '#1 = current item counter, #2 = total items';
+        ConfirmItemApplyQst: Label 'Advise on and apply the reordering policy for item %1?', Comment = '%1 = item number';
+        ConfirmItemApplyAndLogQst: Label 'Advise on and apply the reordering policy for item %1 and log the recommendation?', Comment = '%1 = item number';
+        ConfirmItemLogOnlyQst: Label 'Log the reordering policy recommendation for item %1?', Comment = '%1 = item number';
+        ConfirmItemReadOnlyQst: Label 'Calculate the reordering policy recommendation for item %1 in read-only mode?', Comment = '%1 = item number';
+        ItemUnavailableMsg: Label 'The approved item is unavailable or ineligible for policy advice.';
 
     /// <summary>
     /// Advises a policy for one item; optionally writes it back (subject to setup).
@@ -56,30 +61,44 @@ codeunit 73030585 "GSO Policy Advisor"
     local procedure RunAdvice(ItemNo: Code[20]; Apply: Boolean; DoLog: Boolean; var Pattern: Text[30]; var Note: Text[250]): Enum "GSO Policy Recommendation"
     var
         Item: Record Item;
+    begin
+        EnsureSetup();
+        if not Item.Get(ItemNo) then begin
+            Pattern := '';
+            Note := ItemNotFoundLbl;
+            exit(Enum::"GSO Policy Recommendation"::"Insufficient Data");
+        end;
+        exit(AdviseItem(Item, Apply, DoLog, Pattern, Note));
+    end;
+
+    internal procedure AdviseItem(Item: Record Item; Apply: Boolean; DoLog: Boolean; var Pattern: Text[30]; var Note: Text[250]): Enum "GSO Policy Recommendation"
+    var
+        Applied: Boolean;
+    begin
+        exit(AdviseItem(Item, Apply, DoLog, Pattern, Note, Applied));
+    end;
+
+    local procedure AdviseItem(Item: Record Item; Apply: Boolean; DoLog: Boolean; var Pattern: Text[30]; var Note: Text[250]; var Applied: Boolean): Enum "GSO Policy Recommendation"
+    var
         Recommendation: Enum "GSO Policy Recommendation";
         AvgDemand: Decimal;
         StdDev: Decimal;
         Observations: Integer;
         ADI: Decimal;
         CV2: Decimal;
-        Applied: Boolean;
         ResultCode: Enum "GSO Result Code";
     begin
         EnsureSetup();
+        Applied := false;
         Pattern := '';
         Note := '';
-
-        if not Item.Get(ItemNo) then begin
-            Note := ItemNotFoundLbl;
-            exit(Recommendation::"Insufficient Data");
-        end;
 
         if not CheckEligible(Item, Recommendation, ResultCode, Note) then begin
             LogAdvice(Item, 0, 0, 0, 0, 0, Pattern, Recommendation, false, DoLog, ResultCode, Note);
             exit(Recommendation);
         end;
 
-        DemandStats.ComputeDemandStats(ItemNo, Setup."History Window (Days)", AvgDemand, StdDev, Observations, ADI, CV2);
+        DemandStats.ComputeDemandStats(Item."No.", Setup."History Window (Days)", AvgDemand, StdDev, Observations, ADI, CV2);
 
         if Observations < Setup."Min Demand Observations" then begin
             Recommendation := Recommendation::"Insufficient Data";
@@ -156,40 +175,89 @@ codeunit 73030585 "GSO Policy Advisor"
         exit(true);
     end;
 
+    internal procedure GetWriteSettings(var Apply: Boolean; var LogHistory: Boolean)
+    begin
+        EnsureSetup();
+        Apply := Setup."Auto-Update Policy";
+        LogHistory := Setup."Log History";
+    end;
+
+    internal procedure AdviseItemInteractively(ItemToAdvise: Record Item; var Recommendation: Enum "GSO Policy Recommendation"; var Pattern: Text[30]; var Note: Text[250]): Boolean
+    var
+        Item: Record Item;
+        RunAll: Codeunit "GSO Run All";
+        Apply: Boolean;
+        LogHistory: Boolean;
+        Question: Text;
+    begin
+        GetWriteSettings(Apply, LogHistory);
+        case true of
+            Apply and LogHistory:
+                Question := ConfirmItemApplyAndLogQst;
+            Apply:
+                Question := ConfirmItemApplyQst;
+            LogHistory:
+                Question := ConfirmItemLogOnlyQst;
+            else
+                Question := ConfirmItemReadOnlyQst;
+        end;
+        if not Confirm(StrSubstNo(Question, ItemToAdvise."No."), false) then
+            exit(false);
+
+        if not RunAll.GetEligibleBulkItem(ItemToAdvise.SystemId, Item, Apply) then begin
+            Message(ItemUnavailableMsg);
+            exit(false);
+        end;
+
+        Recommendation := AdviseItem(Item, Apply, LogHistory, Pattern, Note);
+        exit(true);
+    end;
+
     /// <summary>
     /// Bulk advice for the items filtered on the record passed in.
-    /// Commits every 100 items, so callers must tolerate intermediate commits.
+    /// Write-capable runs commit after every 100 visited identities, including skips.
     /// </summary>
     procedure AdviseBulk(var ItemFilter: Record Item; Apply: Boolean): Integer
     var
+        RunAll: Codeunit "GSO Run All";
+        PoliciesApplied: Integer;
+    begin
+        exit(AdviseBulkForItems(RunAll.CollectBulkItemIds(ItemFilter), Apply, PoliciesApplied));
+    end;
+
+    internal procedure AdviseBulkForItems(ItemIds: List of [Guid]; Apply: Boolean; var PoliciesApplied: Integer): Integer
+    var
         Item: Record Item;
+        RunAll: Codeunit "GSO Run All";
         Pattern: Text[30];
         Note: Text[250];
         ProgressDialog: Dialog;
-        Total: Integer;
+        ItemId: Guid;
+        Visited: Integer;
         Done: Integer;
+        Applied: Boolean;
+        LogsPending: Boolean;
     begin
         EnsureSetup();
-        // Copy, not CopyFilters: a multi-selection on the Item List arrives as
-        // marks plus MarkedOnly, which CopyFilters drops.
-        Item.Copy(ItemFilter);
-        Item.SetRange(Type, Item.Type::Inventory);
-        Item.SetRange(Blocked, false);
-        Item.SetRange("GSO Exclude From Planning", false);
-        Total := Item.Count();
-        if Total = 0 then
+        PoliciesApplied := 0;
+        if ItemIds.Count() = 0 then
             exit(0);
 
-        OpenProgress(ProgressDialog, Total);
+        Apply := Apply and Setup."Auto-Update Policy";
+        OpenProgress(ProgressDialog, ItemIds.Count());
 
-        if Item.FindSet() then
-            repeat
+        foreach ItemId in ItemIds do begin
+            Visited += 1;
+            UpdateProgress(ProgressDialog, Visited);
+            if RunAll.GetEligibleBulkItem(ItemId, Item, Apply) then begin
+                AdviseItem(Item, Apply, true, Pattern, Note, Applied);
+                if Applied then
+                    PoliciesApplied += 1;
                 Done += 1;
-                UpdateProgress(ProgressDialog, Done);
-                AdviseForItem(Item."No.", Apply, Pattern, Note);
-                if Done mod 100 = 0 then
-                    Commit();
-            until Item.Next() = 0;
+                LogsPending := Setup."Log History";
+            end;
+            RunAll.CommitBulkCheckpoint(Visited, Apply, LogsPending);
+        end;
 
         CloseProgress(ProgressDialog);
         exit(Done);
@@ -280,6 +348,12 @@ codeunit 73030585 "GSO Policy Advisor"
         LogEntry."Result Code" := ResultCode;
         LogEntry.Note := Note;
         LogEntry.Insert(true);
+    end;
+
+    internal procedure UseSetup(RunSetup: Record "GSO Setup")
+    begin
+        Setup := RunSetup;
+        SetupLoaded := true;
     end;
 
     local procedure EnsureSetup()

@@ -6,7 +6,7 @@ using Microsoft.Inventory.Item;
 /// Adds bulk calculation actions and the Planning Worksheet to the Item List.
 /// Bulk actions use the marked rows or the current list view with its filters.
 /// </summary>
-pageextension 73030576 "GSO Item List Ext" extends "Item List"
+pageextension 73569802 "GSO Item List Ext" extends "Item List"
 {
     ContextSensitiveHelpPage = 'running-the-calculators';
 

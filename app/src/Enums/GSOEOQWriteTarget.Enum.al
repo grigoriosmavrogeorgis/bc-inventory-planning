@@ -3,7 +3,7 @@ namespace GMSoft.InventoryPlanning;
 /// <summary>
 /// Which item field the EOQ calculator writes its result to.
 /// </summary>
-enum 73030578 "GSO EOQ Write Target"
+enum 73569808 "GSO EOQ Write Target"
 {
     Extensible = false;
     Caption = 'Inventory Planning EOQ Write Target';

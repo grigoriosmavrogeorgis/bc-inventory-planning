@@ -3,7 +3,7 @@ namespace GMSoft.InventoryPlanning;
 /// <summary>
 /// Which item cost field feeds the EOQ holding-cost calculation.
 /// </summary>
-enum 73030579 "GSO Cost Source"
+enum 73569809 "GSO Cost Source"
 {
     Extensible = false;
     Caption = 'Inventory Planning Cost Source';

@@ -3,7 +3,7 @@ namespace GMSoft.InventoryPlanning;
 /// <summary>
 /// Read-only list of every calculation attempt across all four calculators.
 /// </summary>
-page 73030576 "GSO Calculation Log"
+page 73569805 "GSO Calculation Log"
 {
     PageType = List;
     SourceTable = "GSO Calculation Log";

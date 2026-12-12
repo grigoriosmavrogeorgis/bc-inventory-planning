@@ -8,7 +8,7 @@ namespace GMSoft.InventoryPlanning;
 /// creates the record when it is missing). Direct writes stay with the admin
 /// set. Item writes rely on the user's standard Business Central permissions.
 /// </summary>
-permissionset 73030576 "GSO - User"
+permissionset 73569804 "GSO - User"
 {
     Caption = 'Inventory Planning - User';
     Assignable = true;

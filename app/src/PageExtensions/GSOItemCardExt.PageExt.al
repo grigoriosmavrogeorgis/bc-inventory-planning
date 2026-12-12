@@ -6,7 +6,7 @@ using Microsoft.Inventory.Item;
 /// Adds the per-item planning controls to the Planning tab, and the four
 /// calculators plus the run-all action to the Item Card.
 /// </summary>
-pageextension 73030575 "GSO Item Card Ext" extends "Item Card"
+pageextension 73569801 "GSO Item Card Ext" extends "Item Card"
 {
     // Applies only to the controls this extension adds, so the rest of the
     // Item Card keeps pointing at Microsoft's help.

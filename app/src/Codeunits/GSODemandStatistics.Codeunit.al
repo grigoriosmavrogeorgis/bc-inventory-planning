@@ -35,7 +35,7 @@ using Microsoft.Purchases.History;
 ///   date: enough
 ///   samples for stability without scanning unbounded history.
 /// </summary>
-codeunit 73030585 "GSO Demand Statistics"
+codeunit 73569809 "GSO Demand Statistics"
 {
     SingleInstance = true;
     Permissions = tabledata "GSO Setup" = ri,

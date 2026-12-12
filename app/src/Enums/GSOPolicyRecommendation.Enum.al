@@ -3,7 +3,7 @@ namespace GMSoft.InventoryPlanning;
 /// <summary>
 /// The reordering policy the advisor recommends for an item.
 /// </summary>
-enum 73030577 "GSO Policy Recommendation"
+enum 73569807 "GSO Policy Recommendation"
 {
     Extensible = true;
     Caption = 'Inventory Planning Policy Recommendation';

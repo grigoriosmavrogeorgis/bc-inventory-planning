@@ -2,12 +2,7 @@
   "mandatoryAffixes": [
     "GSO"
   ],
-  "supportedCountries": [
-    "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE",
-    "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE",
-    "GB", "CH", "NO", "IS", "US", "CA", "AU", "NZ",
-    "LI", "MC", "BH", "OM", "SA", "AE", "MY", "PH", "SG", "ZA", "CL", "CO"
-  ],
+  "supportedCountries": ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "GB", "CH", "NO", "IS", "US", "CA", "AU", "NZ", "LI", "MC", "BH", "OM", "SA", "AE", "MY", "PH", "SG", "ZA", "CL", "CO", "MX", "IN", "QA", "KW", "IL", "TR", "RS", "BA", "MK", "TH", "ID", "VN", "HK", "PE", "PA", "CR", "DO", "EC", "KR", "TW", "EG", "JO", "KE", "NG", "UA", "AR", "UY", "PR"],
   "name": "Inventory Planning",
   "publisher": "GMSOFT Limited",
   "baselinePackageCachePath": "./.appSourceCopPackages"

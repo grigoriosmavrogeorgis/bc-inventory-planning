@@ -425,11 +425,11 @@ codeunit 50207 "GSO Run All Tests"
     begin
         TestLib.InitSetup();
         TestLib.CreateItem(ExcludedItem);
-        ExcludedItem."GSO Exclude From Planning" := true;
+        ExcludedItem."GSO IP Exclude From Planning" := true;
         ExcludedItem.Modify(false);
         CreateSmoothItem(IncludedItem);
         ItemFilter.SetFilter("No.", '%1|%2', ExcludedItem."No.", IncludedItem."No.");
-        ItemFilter.SetRange("GSO Exclude From Planning", true);
+        ItemFilter.SetRange("GSO IP Exclude From Planning", true);
 
         AssertBulkScopeIsEmpty(ItemFilter, IncludedItem);
     end;
@@ -990,7 +990,7 @@ codeunit 50207 "GSO Run All Tests"
         Blocked.Blocked := true;
         Blocked.Modify(false);
         CreateSmoothItem(Excluded);
-        Excluded."GSO Exclude From Planning" := true;
+        Excluded."GSO IP Exclude From Planning" := true;
         Excluded.Modify(false);
         ItemFilter.SetFilter("No.", '%1|%2|%3', Item."No.", Blocked."No.", Excluded."No.");
 

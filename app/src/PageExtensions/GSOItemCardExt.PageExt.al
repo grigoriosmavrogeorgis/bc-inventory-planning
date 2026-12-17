@@ -16,7 +16,7 @@ pageextension 73569801 "GSO Item Card Ext" extends "Item Card"
     {
         addlast(Planning)
         {
-            field("GSO Exclude From Planning"; Rec."GSO Exclude From Planning")
+            field("GSO IP Exclude From Planning"; Rec."GSO IP Exclude From Planning")
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies whether this item is skipped by all Inventory Planning calculators, so manually maintained planning values are never overwritten.';

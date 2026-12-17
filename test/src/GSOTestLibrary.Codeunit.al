@@ -190,7 +190,7 @@ codeunit 50202 "GSO Test Library"
         Item: Record Item;
     begin
         Item.SetFilter("No.", '<>%1&<>%2', ItemNo1, ItemNo2);
-        Item.ModifyAll("GSO Exclude From Planning", true, false);
+        Item.ModifyAll("GSO IP Exclude From Planning", true, false);
     end;
 
     /// <summary>

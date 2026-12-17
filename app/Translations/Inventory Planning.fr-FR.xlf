@@ -1557,11 +1557,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item Card Ext - Action GSOViewLog - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 275358717 - Control 1503299250 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
+        <trans-unit id="PageExtension 275358717 - Control 745704217 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
           <source>Specifies whether this item is skipped by all Inventory Planning calculators, so manually maintained planning values are never overwritten.</source>
           <target state="translated">Spécifie si cet article est ignoré par tous les modules de calcul de Planification des stocks, afin que les valeurs de planification gérées manuellement ne soient jamais écrasées.</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item Card Ext - Control GSO Exclude From Planning - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item Card Ext - Control GSO IP Exclude From Planning - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 275358717 - Control 2219390807 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
           <source>Specifies a service level for this item's safety stock calculation, overriding the default in Inventory Planning Setup. 0 means use the default.</source>
@@ -1689,11 +1689,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item List Ext - Action Category_GSO - Property Caption</note>
         </trans-unit>
-        <trans-unit id="TableExtension 2593780857 - Field 1503299250 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
+        <trans-unit id="TableExtension 2593780857 - Field 745704217 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
           <source>Exclude from Inventory Planning</source>
           <target state="translated">Exclure de la planification des stocks</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">TableExtension GSO Item Ext - Field GSO Exclude From Planning - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension GSO Item Ext - Field GSO IP Exclude From Planning - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2593780857 - Field 2219390807 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
           <source>Planning Service Level % (0 = default)</source>

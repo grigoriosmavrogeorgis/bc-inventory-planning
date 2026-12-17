@@ -276,7 +276,7 @@ codeunit 50201 "GSO Calculator Tests"
         CreateItemWithSalesHistory(Item, 20, 10);
         Item.Get(Item."No.");
         Item."Safety Stock Quantity" := 42; // planner-maintained value
-        Item."GSO Exclude From Planning" := true;
+        Item."GSO IP Exclude From Planning" := true;
         Item.Modify(false);
 
         Result := SafetyStockCalc.CalculateForItem(Item."No.", 95, true, ResultCode, Note);
@@ -777,7 +777,7 @@ codeunit 50201 "GSO Calculator Tests"
         Assert.IsTrue(Provider.TryGetPlanningValues(Item."No.", SS, ROP, RQ), 'Provider must serve values for a calculable item');
 
         Item.Get(Item."No.");
-        Item."GSO Exclude From Planning" := true;
+        Item."GSO IP Exclude From Planning" := true;
         Item.Modify(false);
 
         // No ClearCache: the exclusion must count at once, not after the TTL.
@@ -800,7 +800,7 @@ codeunit 50201 "GSO Calculator Tests"
         Initialize();
         CreateItemWithSalesHistory(Item, 30, 10);
         Item.Get(Item."No.");
-        Item."GSO Exclude From Planning" := true;
+        Item."GSO IP Exclude From Planning" := true;
         Item.Modify(false);
         Setup.GetSetup();
         Setup."Dynamic Provider Enabled" := true;

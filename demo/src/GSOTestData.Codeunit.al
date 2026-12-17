@@ -77,7 +77,7 @@ codeunit 60201 "GSO Test Data"
             Item."Safety Stock Quantity" := 5;
             Item."Reorder Point" := 5;
             Item."Reorder Quantity" := 5;
-            Item.Validate("GSO Exclude From Planning", true);
+            Item.Validate("GSO IP Exclude From Planning", true);
             Created += FinishItem(Item, Profile::Alt);
         end;
         if StartItem('T-MTO', 'Test: Order policy', Item) then begin

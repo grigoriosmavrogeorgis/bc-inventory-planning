@@ -417,7 +417,7 @@ codeunit 50204 "GSO Safety Stock ROP Tests"
         TestLib.CreateItemWithDailySales(Item1);
         TestLib.CreateItemWithDailySales(Item2);
         TestLib.CreateItemWithDailySales(Excluded);
-        Excluded."GSO Exclude From Planning" := true;
+        Excluded."GSO IP Exclude From Planning" := true;
         Excluded.Modify(false);
         ItemFilter.SetFilter("No.", '%1|%2|%3', Item1."No.", Item2."No.", Excluded."No.");
 
@@ -666,7 +666,7 @@ codeunit 50204 "GSO Safety Stock ROP Tests"
         TestLib.InitSetup();
         TestLib.CreateItemWithDailySales(Item);
         Item."Reorder Point" := 42;
-        Item."GSO Exclude From Planning" := true;
+        Item."GSO IP Exclude From Planning" := true;
         Item.Modify(false);
 
         ReorderPointCalc.CalculateForItem(Item."No.", true, -1, ResultCode, Note);

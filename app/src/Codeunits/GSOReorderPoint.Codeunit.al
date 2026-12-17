@@ -148,7 +148,7 @@ codeunit 73569812 "GSO Reorder Point"
                 SetResult(ResultCode::"Not an Inventory Item", NotInventoryLbl, ResultCode, Note);
             Item.Blocked:
                 SetResult(ResultCode::"Item Blocked", ItemBlockedLbl, ResultCode, Note);
-            Item."GSO Exclude From Planning":
+            Item."GSO IP Exclude From Planning":
                 SetResult(ResultCode::Excluded, ExcludedLbl, ResultCode, Note);
             Setup."Skip Make-to-Order" and DemandStats.IsMakeToOrder(Item):
                 SetResult(ResultCode::"Make-to-Order Skipped", MTOSkippedLbl, ResultCode, Note);

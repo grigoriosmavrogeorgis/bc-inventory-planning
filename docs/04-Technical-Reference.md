@@ -74,7 +74,7 @@ All calculators read demand and lead time through `GSO Demand Statistics`, so th
 
 ## 4. Business rules enforced in code
 
-- Items that are not of type Inventory, are blocked, or have `GSO Exclude From Planning` are skipped by every calculator, bulk run and the provider; the log records the result code.
+- Items that are not of type Inventory, are blocked, or have `GSO IP Exclude From Planning` are skipped by every calculator, bulk run and the provider; the log records the result code.
 - With `Skip Make-to-Order`, items with Manufacturing Policy Make-to-Order or Reordering Policy Order are skipped by safety stock, reorder point and the advisor (the advisor recommends Order). EOQ does not check this.
 - Demand is `-Quantity` of Item Ledger Entries with Entry Type Sale (plus Consumption and Assembly Consumption when `Include Consumption Demand`), netted per posting date. A day with net demand of zero or less is not a demand day.
 - Mean and sample variance (n-1) are taken over all calendar days of the window; ADI is calendar days / demand days; CV2 is the squared coefficient of variation of the per-day demand sizes.
@@ -105,7 +105,7 @@ All calculators read demand and lead time through `GSO Demand Statistics`, so th
 
 **GSO Planning Proposal**: Item No., Description, Selected, Item SystemId, current values (Safety Stock, Reorder Point, Reorder Quantity, Policy, Maximum Inventory), proposed values (Safety Stock, Reorder Point, EOQ, Maximum Inventory), Recommended Policy, Demand Pattern, SS / ROP / EOQ Result Code, Note.
 
-**Item (table extension)**: field 73569801 `GSO Exclude From Planning` (Boolean), field 73569802 `GSO Service Level %` (Decimal 0-99.99, 0 = use setup).
+**Item (table extension)**: field 73569801 `GSO IP Exclude From Planning` (Boolean), field 73569802 `GSO Service Level %` (Decimal 0-99.99, 0 = use setup).
 
 ## 6. Enums
 

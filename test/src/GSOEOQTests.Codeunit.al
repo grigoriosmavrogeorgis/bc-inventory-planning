@@ -292,7 +292,7 @@ codeunit 50205 "GSO EOQ Tests"
     begin
         TestLib.InitSetup();
         TestLib.CreateItemWithDailySales(Item);
-        Item."GSO Exclude From Planning" := true;
+        Item."GSO IP Exclude From Planning" := true;
         Item.Modify(false);
 
         Assert.IsFalse(EOQCalc.Calculate(Item, true, ResultCode, Qty), 'Excluded must fail');

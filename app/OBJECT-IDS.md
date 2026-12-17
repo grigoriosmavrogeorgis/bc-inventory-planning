@@ -17,7 +17,7 @@ historical, not an object of this app.
 | Table | GSO Calculation Log | 73030576 | 73569805 |
 | Table | GSO Planning Proposal | 73030577 | 73569806 |
 | Table extension | GSO Item Ext (Item) | 73030575 | 73569801 |
-| Field (Item) | GSO Exclude From Planning | 73030575 | 73569801 |
+| Field (Item) | GSO IP Exclude From Planning | 73030575 | 73569801 |
 | Field (Item) | GSO Service Level % | 73030576 | 73569802 |
 | Page | GSO Setup | 73030575 | 73569804 |
 | Page | GSO Calculation Log | 73030576 | 73569805 |

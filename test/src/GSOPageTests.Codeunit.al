@@ -337,12 +337,12 @@ codeunit 50210 "GSO Page Tests"
         TestLib.CreateItem(Item);
 
         Item.Validate("GSO Service Level %", 99);
-        Item.Validate("GSO Exclude From Planning", true);
+        Item.Validate("GSO IP Exclude From Planning", true);
         Item.Modify(true);
 
         Item.Get(Item."No.");
         Assert.AreEqual(99, Item."GSO Service Level %", 'Service level saved');
-        Assert.IsTrue(Item."GSO Exclude From Planning", 'Exclusion saved');
+        Assert.IsTrue(Item."GSO IP Exclude From Planning", 'Exclusion saved');
     end;
 
     [Test]
@@ -785,7 +785,7 @@ codeunit 50210 "GSO Page Tests"
         Assert.AreEqual(ServiceItem.Type::Service, ServiceItem.Type, 'The Item became non-inventory');
         Assert.AreEqual(ServiceVersion, ServiceItem.SystemRowVersion, 'The Service Item was not written by advice');
         ExcludedItem.Get(ExcludedItem."No.");
-        Assert.IsTrue(ExcludedItem."GSO Exclude From Planning", 'The Item was excluded during confirmation');
+        Assert.IsTrue(ExcludedItem."GSO IP Exclude From Planning", 'The Item was excluded during confirmation');
         Assert.AreEqual(ExcludedVersion, ExcludedItem.SystemRowVersion, 'The excluded Item was not written by advice');
         OutsideItem.Get(OutsideItem."No.");
         Assert.AreEqual(OutsideVersion, OutsideItem.SystemRowVersion, 'The Item outside the approved scope was not written');
@@ -1145,7 +1145,7 @@ codeunit 50210 "GSO Page Tests"
         ServiceVersion := Item.SystemRowVersion;
 
         Item.Get(ExcludeOnAdviceConfirmation);
-        Item."GSO Exclude From Planning" := true;
+        Item."GSO IP Exclude From Planning" := true;
         Item.Modify(false);
         Item.Get(ExcludeOnAdviceConfirmation);
         ExcludedVersion := Item.SystemRowVersion;

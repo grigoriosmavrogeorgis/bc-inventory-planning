@@ -269,7 +269,7 @@ codeunit 73569815 "GSO Run All"
         // as a predicate also preserves the cross-column OR in filter group -1.
         Item.Copy(ItemFilter);
         Item.ReadIsolation := IsolationLevel::ReadCommitted;
-        Item.SetLoadFields(Type, Blocked, "GSO Exclude From Planning");
+        Item.SetLoadFields(Type, Blocked, "GSO IP Exclude From Planning");
         if Item.FindSet() then
             repeat
                 if IsBulkEligible(Item) then
@@ -295,7 +295,7 @@ codeunit 73569815 "GSO Run All"
 
     local procedure IsBulkEligible(Item: Record Item): Boolean
     begin
-        exit((Item.Type = Item.Type::Inventory) and not Item.Blocked and not Item."GSO Exclude From Planning");
+        exit((Item.Type = Item.Type::Inventory) and not Item.Blocked and not Item."GSO IP Exclude From Planning");
     end;
 
     /// <summary>

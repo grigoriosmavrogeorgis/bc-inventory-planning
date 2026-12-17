@@ -129,7 +129,7 @@ codeunit 73569813 "GSO EOQ"
                     ResultCode := ResultCode::"Item Blocked";
                     Notes := ItemBlockedLbl;
                 end;
-            Item."GSO Exclude From Planning":
+            Item."GSO IP Exclude From Planning":
                 begin
                     ResultCode := ResultCode::Excluded;
                     Notes := ExcludedLbl;

@@ -11,7 +11,7 @@ tableextension 73569801 "GSO Item Ext" extends Item
 {
     fields
     {
-        field(73569801; "GSO Exclude From Planning"; Boolean)
+        field(73569801; "GSO IP Exclude From Planning"; Boolean)
         {
             Caption = 'Exclude from Inventory Planning';
             DataClassification = CustomerContent;

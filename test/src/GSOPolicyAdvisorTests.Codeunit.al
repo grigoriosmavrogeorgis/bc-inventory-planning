@@ -245,7 +245,7 @@ codeunit 50206 "GSO Policy Advisor Tests"
         Blocked.Blocked := true;
         Blocked.Modify(false);
         CreateSmoothItem(Excluded);
-        Excluded."GSO Exclude From Planning" := true;
+        Excluded."GSO IP Exclude From Planning" := true;
         Excluded.Modify(false);
         CreateSmoothItem(Service);
         Service.Type := Service.Type::Service;
@@ -449,7 +449,7 @@ codeunit 50206 "GSO Policy Advisor Tests"
         TestLib.CreateItem(ShortHistory);
         TestLib.AddSales(ShortHistory."No.", 1, 3, 1, 10, 10);
         CreateSmoothItem(Excluded);
-        Excluded."GSO Exclude From Planning" := true;
+        Excluded."GSO IP Exclude From Planning" := true;
         Excluded.Modify(false);
         CreateSmoothItem(Blocked);
         Blocked.Blocked := true;

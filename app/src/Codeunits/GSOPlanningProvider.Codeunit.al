@@ -212,7 +212,7 @@ codeunit 73569816 "GSO Planning Provider"
     begin
         if not Item.Get(ItemNo) then
             exit(false);
-        if Item.Blocked or (Item.Type <> Item.Type::Inventory) or Item."GSO Exclude From Planning" then
+        if Item.Blocked or (Item.Type <> Item.Type::Inventory) or Item."GSO IP Exclude From Planning" then
             exit(false);
         if Setup."Skip Make-to-Order" then
             exit(not DemandStats.IsMakeToOrder(Item));

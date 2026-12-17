@@ -249,12 +249,12 @@ codeunit 50208 "GSO Planning Provider Tests"
         TestLib.InitSetup();
         EnableProvider();
         CreatePlannedItem(Item);
-        Item."GSO Exclude From Planning" := true;
+        Item."GSO IP Exclude From Planning" := true;
         Item.Modify(false);
         Assert.IsFalse(Provider.TryGetPlanningValues(Item."No.", SS, ROP, RQ), 'Excluded items are not supplied');
 
         Item.Get(Item."No.");
-        Item."GSO Exclude From Planning" := false;
+        Item."GSO IP Exclude From Planning" := false;
         Item.Modify(false);
 
         Assert.IsTrue(Provider.TryGetPlanningValues(Item."No.", SS, ROP, RQ), 'Including the item again takes effect at once');

@@ -1,0 +1,1929 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
+  <file datatype="xml" source-language="en-US" target-language="nl-NL" original="Inventory Planning">
+    <body>
+      <group id="body">
+        <trans-unit id="Table 432900834 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Inventory Planning Calculation Log</source>
+          <target state="translated">Berekeningslogboek Inventory Planning</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Calculation Log - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 432900834 - Field 2681905906 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Annual Demand</source>
+          <target state="translated">Jaarvraag</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Calculation Log - Field Annual Demand - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 432900834 - Field 508884519 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Applied</source>
+          <target state="translated">Toegepast</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Calculation Log - Field Applied - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 432900834 - Field 482287890 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Avg. Daily Demand</source>
+          <target state="translated">Gem. dagvraag</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Calculation Log - Field Avg Daily Demand - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 432900834 - Field 4277238639 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Avg. Demand Interval (ADI)</source>
+          <target state="translated">Gem. vraaginterval (ADI)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Calculation Log - Field Avg Demand Interval (ADI) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 432900834 - Field 2316251556 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculation Date/Time</source>
+          <target state="translated">Berekeningsdatum/-tijd</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Calculation Log - Field Calculation DateTime - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 432900834 - Field 772194043 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculation Type</source>
+          <target state="translated">Berekeningssoort</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Calculation Log - Field Calculation Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 432900834 - Field 162571681 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Demand CV²</source>
+          <target state="translated">CV² van vraag</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Calculation Log - Field Demand CV Squared - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 432900834 - Field 1904292362 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Demand Observations</source>
+          <target state="translated">Vraagwaarnemingen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Calculation Log - Field Demand Observations - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 432900834 - Field 2785693217 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Demand Pattern</source>
+          <target state="translated">Vraagpatroon</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Calculation Log - Field Demand Pattern - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 432900834 - Field 3060945597 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Demand Std. Deviation</source>
+          <target state="translated">Standaardafwijking van vraag</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Calculation Log - Field Demand Std Dev - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 432900834 - Field 883711285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Entry No.</source>
+          <target state="translated">Volgnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Calculation Log - Field Entry No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 432900834 - Field 2619750096 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Holding Cost</source>
+          <target state="translated">Voorraadkosten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Calculation Log - Field Holding Cost - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 432900834 - Field 568743302 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item No.</source>
+          <target state="translated">Artikelnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Calculation Log - Field Item No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 432900834 - Field 4122288609 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Lead Time (Days)</source>
+          <target state="translated">Levertijd (dagen)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Calculation Log - Field Lead Time (Days) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 432900834 - Field 1226191712 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Lead Time Source</source>
+          <target state="translated">Bron levertijd</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Calculation Log - Field Lead Time Source - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 432900834 - Field 1142282943 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Lead Time Std. Deviation</source>
+          <target state="translated">Standaardafwijking van levertijd</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Calculation Log - Field Lead Time Std Dev - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 432900834 - Field 2898143332 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Note</source>
+          <target state="translated">Opmerking</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Calculation Log - Field Note - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 432900834 - Field 1321691815 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ordering Cost</source>
+          <target state="translated">Bestelkosten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Calculation Log - Field Ordering Cost - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 432900834 - Field 2033857254 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Previous Value</source>
+          <target state="translated">Vorige waarde</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Calculation Log - Field Previous Value - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 432900834 - Field 2318591743 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Raw Result</source>
+          <target state="translated">Onbewerkt resultaat</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Calculation Log - Field Raw Result - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 432900834 - Field 681395287 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Recommended Policy</source>
+          <target state="translated">Aanbevolen bestelbeleid</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Calculation Log - Field Recommended Policy - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 432900834 - Field 472338107 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Result</source>
+          <target state="translated">Resultaat</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Calculation Log - Field Result - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 432900834 - Field 2893504 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Result Code</source>
+          <target state="translated">Resultaatcode</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Calculation Log - Field Result Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 432900834 - Field 1269799554 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Service Level %</source>
+          <target state="translated">Serviceniveau %</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Calculation Log - Field Service Level % - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 432900834 - Field 381961415 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit Cost</source>
+          <target state="translated">Kostprijs</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Calculation Log - Field Unit Cost - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 432900834 - Field 2708250016 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>User ID</source>
+          <target state="translated">Gebruikers-ID</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Calculation Log - Field User ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 432900834 - Field 3650359382 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Z-Score</source>
+          <target state="translated">Z-score</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Calculation Log - Field Z Score - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1050566998 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Inventory Planning Proposal</source>
+          <target state="translated">Voorstel Inventory Planning</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Planning Proposal - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1050566998 - Field 4233181637 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Current Maximum Inventory</source>
+          <target state="translated">Huidige maximale voorraad</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Planning Proposal - Field Current Maximum Inventory - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1050566998 - Field 3414567291 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Current Reordering Policy</source>
+          <target state="translated">Huidig bestelbeleid</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Planning Proposal - Field Current Policy - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1050566998 - Field 3176444128 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Current Reorder Point</source>
+          <target state="translated">Huidig bestelpunt</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Planning Proposal - Field Current Reorder Point - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1050566998 - Field 341230349 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Current Reorder Quantity</source>
+          <target state="translated">Huidig bestelaantal</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Planning Proposal - Field Current Reorder Quantity - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1050566998 - Field 2679405511 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Current Safety Stock</source>
+          <target state="translated">Huidige veiligheidsvoorraad</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Planning Proposal - Field Current Safety Stock - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1050566998 - Field 2785693217 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Demand Pattern</source>
+          <target state="translated">Vraagpatroon</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Planning Proposal - Field Demand Pattern - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1050566998 - Field 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <target state="translated">Omschrijving</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Planning Proposal - Field Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1050566998 - Field 1361363641 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EOQ Result</source>
+          <target state="translated">EOQ-resultaat</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Planning Proposal - Field EOQ Result Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1050566998 - Field 568743302 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item No.</source>
+          <target state="translated">Artikelnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Planning Proposal - Field Item No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1050566998 - Field 2898143332 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Note</source>
+          <target state="translated">Opmerking</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Planning Proposal - Field Note - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1050566998 - Field 2649799797 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Proposed EOQ</source>
+          <target state="translated">Voorgestelde EOQ</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Planning Proposal - Field Proposed EOQ - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1050566998 - Field 1935442638 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Proposed Maximum Inventory</source>
+          <target state="translated">Voorgestelde maximale voorraad</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Planning Proposal - Field Proposed Maximum Inventory - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1050566998 - Field 3483907111 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Proposed Reorder Point</source>
+          <target state="translated">Voorgesteld bestelpunt</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Planning Proposal - Field Proposed Reorder Point - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1050566998 - Field 4178540216 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Proposed Safety Stock</source>
+          <target state="translated">Voorgestelde veiligheidsvoorraad</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Planning Proposal - Field Proposed Safety Stock - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1050566998 - Field 681395287 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Recommended Policy</source>
+          <target state="translated">Aanbevolen bestelbeleid</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Planning Proposal - Field Recommended Policy - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1050566998 - Field 806068139 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reorder Point Result</source>
+          <target state="translated">Resultaat bestelpunt</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Planning Proposal - Field ROP Result Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1050566998 - Field 90423963 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Selected</source>
+          <target state="translated">Geselecteerd</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Planning Proposal - Field Selected - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1050566998 - Field 1373223232 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Safety Stock Result</source>
+          <target state="translated">Resultaat veiligheidsvoorraad</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Planning Proposal - Field SS Result Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 331901240 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Inventory Planning Setup</source>
+          <target state="translated">Instellingen voor Inventory Planning</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 331901240 - Field 3576601697 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Write EOQ to Item</source>
+          <target state="translated">EOQ naar artikel schrijven</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Setup - Field Apply EOQ - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 331901240 - Field 929867162 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Write Maximum Inventory (ROP + EOQ) for Maximum Qty. Items</source>
+          <target state="translated">Maximale voorraad (ROP + EOQ) schrijven voor Max. aantal-artikelen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Setup - Field Apply Maximum Inventory - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 331901240 - Field 1696263963 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Write Reorder Point to Item</source>
+          <target state="translated">Bestelpunt naar artikel schrijven</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Setup - Field Apply Reorder Point - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 331901240 - Field 2194643276 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Write Safety Stock to Item</source>
+          <target state="translated">Veiligheidsvoorraad naar artikel schrijven</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Setup - Field Apply Safety Stock - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 331901240 - Field 545084853 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Auto-Update Item Reordering Policy</source>
+          <target state="translated">Bestelbeleid van artikel automatisch bijwerken</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Setup - Field Auto-Update Policy - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 331901240 - Field 1340177402 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit Cost Source</source>
+          <target state="translated">Bron kostprijs</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Setup - Field Cost Source - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 331901240 - Field 314481736 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fallback Lead Time (Days)</source>
+          <target state="translated">Vervangende levertijd (dagen)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Setup - Field Default Lead Time (Days) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 331901240 - Field 3168170047 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Default Service Level %</source>
+          <target state="translated">Standaardserviceniveau %</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Setup - Field Default Service Level % - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 331901240 - Field 4099559675 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Supply Values at Planning Time (Dynamic)</source>
+          <target state="translated">Aanbodwaarden tijdens planning (dynamisch)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Setup - Field Dynamic Provider Enabled - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 331901240 - Field 3036267241 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EOQ Write Target</source>
+          <target state="translated">Doelveld voor EOQ</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Setup - Field EOQ Write Target - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 331901240 - Field 1758183902 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Erratic CV-Squared Threshold</source>
+          <target state="translated">Drempelwaarde grillig (CV²)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Setup - Field Erratic CV2 Threshold - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 331901240 - Field 658164308 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Demand History Window (Days)</source>
+          <target state="translated">Periode vraaghistorie (dagen)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Setup - Field History Window (Days) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 331901240 - Field 2026703871 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Holding Rate (fraction of unit cost/year)</source>
+          <target state="translated">Voorraadkostenpercentage (deel kostprijs/jaar)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Setup - Field Holding Rate - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 331901240 - Field 3413076906 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Count Consumption as Demand</source>
+          <target state="translated">Verbruik als vraag meetellen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Setup - Field Include Consumption Demand - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 331901240 - Field 2944416884 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Add Safety Stock to Reorder Point</source>
+          <target state="translated">Veiligheidsvoorraad bij bestelpunt optellen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Setup - Field Include Safety Stock - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 331901240 - Field 2877734794 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Log Calculation History</source>
+          <target state="translated">Berekeningshistorie vastleggen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Setup - Field Log History - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 331901240 - Field 2303263114 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Intermittent ADI Threshold</source>
+          <target state="translated">ADI-drempelwaarde (intermitterend)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Setup - Field Lumpy ADI Threshold - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 331901240 - Field 1987516760 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Maximum EOQ (Months of Demand)</source>
+          <target state="translated">Maximale EOQ (maanden vraag)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Setup - Field Max EOQ Months - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 331901240 - Field 3573055592 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Min Demand Observations</source>
+          <target state="translated">Min. vraagwaarnemingen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Setup - Field Min Demand Observations - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 331901240 - Field 1321691815 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ordering Cost (S)</source>
+          <target state="translated">Bestelkosten (S)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Setup - Field Ordering Cost - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 331901240 - Field 2665507231 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Treat Shelf Life as Maximum Qty.</source>
+          <target state="translated">Houdbaarheid als maximumaantal hanteren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Setup - Field Perishable Means Max Qty. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 331901240 - Field 1663593181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Primary Key</source>
+          <target state="translated">Primaire sleutel</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Setup - Field Primary Key - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 331901240 - Field 1552810735 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Round Up Results to Whole Units</source>
+          <target state="translated">Resultaten naar boven afronden op hele eenheden</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Setup - Field Round Up Results - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 331901240 - Field 2546652520 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Set Policy to Fixed Reorder Qty. when None</source>
+          <target state="translated">Beleid op Vast bestelaantal zetten bij geen beleid</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Setup - Field Set Policy When None - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 331901240 - Field 1589467346 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Skip Make-to-Order Items</source>
+          <target state="translated">Artikelen op-order-produceren overslaan</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Setup - Field Skip Make-to-Order - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 331901240 - Field 3584598915 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Trend Warning Threshold % (0 = off)</source>
+          <target state="translated">Drempel trendwaarschuwing % (0 = uit)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table GSO Setup - Field Trend Warning Threshold % - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3207458723 - NamedType 2181750929" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Note: %1 stockkeeping unit(s) exist for this item; standard planning reads SKU values at those locations, not these item-card values.</source>
+          <target state="translated">Let op: er bestaan %1 SKU('s) voor dit artikel; de standaardplanning leest op die vestigingen de SKU-waarden, niet deze waarden van de artikelkaart.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = number of stockkeeping units</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Demand Statistics - NamedType SKUNoteLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3207458723 - NamedType 1031707219" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Warning: trailing %1-day demand runs %2% below the full-window average — history may overstate future demand (phase-out?).</source>
+          <target state="translated">Waarschuwing: de vraag van de laatste %1 dagen ligt %2% onder het gemiddelde van de hele periode. De historie kan de toekomstige vraag overschatten (uitfasering?).</target>
+          <note from="Developer" annotates="general" priority="2">%1 = recent window days, %2 = deviation percent</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Demand Statistics - NamedType TrendDownLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3207458723 - NamedType 2976511010" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Warning: trailing %1-day demand runs %2% above the full-window average — history-based values lag an upward trend.</source>
+          <target state="translated">Waarschuwing: de vraag van de laatste %1 dagen ligt %2% boven het gemiddelde van de hele periode. Op historie gebaseerde waarden lopen achter op een stijgende trend.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = recent window days, %2 = deviation percent</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Demand Statistics - NamedType TrendUpLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3207458723 - Method 1754870424 - NamedType 1224066885" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase receipt history</source>
+          <target state="translated">Historie van inkoopontvangsten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Demand Statistics - Method ComputeLeadTime - NamedType PurchaseHistoryLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3207458723 - Method 1754870424 - NamedType 3428281682" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Lead Time Calculation</source>
+          <target state="translated">Levertijdberekening van artikel</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Demand Statistics - Method ComputeLeadTime - NamedType ItemLeadTimeLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3207458723 - Method 1754870424 - NamedType 1221404638" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Lead Time Calculation (manufacturing)</source>
+          <target state="translated">Levertijdberekening van artikel (productie)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Demand Statistics - Method ComputeLeadTime - NamedType ManufacturingLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3207458723 - Method 1754870424 - NamedType 1211671992" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Lead Time Calculation (assembly)</source>
+          <target state="translated">Levertijdberekening van artikel (assemblage)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Demand Statistics - Method ComputeLeadTime - NamedType AssemblyLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3207458723 - Method 1754870424 - NamedType 2151851155" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Setup fallback</source>
+          <target state="translated">Vervangwaarde uit instellingen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Demand Statistics - Method ComputeLeadTime - NamedType SetupFallbackLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3754884908 - NamedType 668283511" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Raw EOQ %1 capped to %2 (%3 months of demand).</source>
+          <target state="translated">Ruwe EOQ %1 begrensd tot %2 (%3 maanden vraag).</target>
+          <note from="Developer" annotates="general" priority="2">%1 = raw EOQ, %2 = capped EOQ, %3 = months cap</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO EOQ - NamedType CapAppliedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3754884908 - NamedType 804748028" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item is excluded from inventory planning.</source>
+          <target state="translated">Het artikel is uitgesloten van de voorraadplanning.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO EOQ - NamedType ExcludedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3754884908 - NamedType 3052465211" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Found %1 observations, need %2.</source>
+          <target state="translated">%1 waarnemingen gevonden, %2 nodig.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = observations found, %2 = minimum required</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO EOQ - NamedType InsufficientObsLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3754884908 - NamedType 407252945" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item is blocked.</source>
+          <target state="translated">Artikel is geblokkeerd.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO EOQ - NamedType ItemBlockedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3754884908 - NamedType 404221584" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reduced to Maximum Order Quantity %1.</source>
+          <target state="translated">Verlaagd tot maximaal bestelaantal %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = maximum order quantity</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO EOQ - NamedType MaxOrderQtyLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3754884908 - NamedType 2087848654" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Raised to Minimum Order Quantity %1.</source>
+          <target state="translated">Verhoogd tot minimaal bestelaantal %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = minimum order quantity</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO EOQ - NamedType MinOrderQtyLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3754884908 - NamedType 3482827127" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Not an inventory item: an order quantity does not apply.</source>
+          <target state="translated">Geen voorraadartikel: een bestelaantal is niet van toepassing.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO EOQ - NamedType NotInventoryLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3754884908 - NamedType 3950098385" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculating EOQ...\#1######### / #2#########</source>
+          <target state="translated">EOQ berekenen...\#1######### / #2#########</target>
+          <note from="Developer" annotates="general" priority="2">#1 = current item counter, #2 = total items</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO EOQ - NamedType ProgressLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3754884908 - NamedType 3129907217" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Annual demand is zero or negative.</source>
+          <target state="translated">De jaarvraag is nul of negatief.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO EOQ - NamedType ZeroDemandLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3754884908 - NamedType 507202943" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Holding rate is zero in Setup. Cannot compute holding cost.</source>
+          <target state="translated">Het voorraadkostenpercentage is nul in de instellingen. De voorraadkosten kunnen niet worden berekend.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO EOQ - NamedType ZeroHoldingRateLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3754884908 - NamedType 898210847" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ordering cost is zero in Setup.</source>
+          <target state="translated">De bestelkosten zijn nul in de instellingen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO EOQ - NamedType ZeroOrderingCostLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3754884908 - NamedType 3019020571" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculated EOQ is zero after capping and rounding. Nothing was written.</source>
+          <target state="translated">De berekende EOQ is nul na begrenzing en afronding. Er is niets weggeschreven.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO EOQ - NamedType ZeroResultLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3754884908 - NamedType 2194820063" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit cost is zero. Cannot compute holding cost.</source>
+          <target state="translated">De kostprijs is nul. De voorraadkosten kunnen niet worden berekend.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO EOQ - NamedType ZeroUnitCostLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1280872558 - NamedType 858110245" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Configure the safety stock, reorder point, EOQ and policy advisor calculators: history window, service level, ordering cost, holding rate, and how results are applied.</source>
+          <target state="translated">Configureer de berekeningen voor veiligheidsvoorraad, bestelpunt, EOQ en beleidsadvies: historieperiode, serviceniveau, bestelkosten, voorraadkostenpercentage en hoe resultaten worden toegepast.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Install - NamedType SetupDescriptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1280872558 - NamedType 3802263609" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Inventory Planning</source>
+          <target state="translated">Inventory Planning</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Install - NamedType SetupShortTitleLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1280872558 - NamedType 701938711" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Inventory Planning Setup</source>
+          <target state="translated">Instellingen voor Inventory Planning</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Install - NamedType SetupTitleLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 141275559 - NamedType 3788215960" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The Parameter String "%1" is not valid for the Inventory Planning job. Use SAFETYSTOCK, REORDERPOINT, EOQ, ADVISOR or ALL (or leave it empty for ALL).</source>
+          <target state="translated">De parametertekenreeks "%1" is niet geldig voor de taak van Inventory Planning. Gebruik SAFETYSTOCK, REORDERPOINT, EOQ, ADVISOR of ALL (of laat leeg voor ALL).</target>
+          <note from="Developer" annotates="general" priority="2">%1 = the parameter string on the job queue entry</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Job Queue - NamedType UnknownParameterErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2691105617 - NamedType 1634871408" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Supplied at planning time: SS=%1, ROP=%2, RQ=%3.</source>
+          <target state="translated">Tijdens planning aangeleverd: SS=%1, ROP=%2, RQ=%3.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = safety stock, %2 = reorder point, %3 = reorder quantity (0 = not supplied)</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Planning Provider - NamedType DynamicSupplyLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4147089433 - NamedType 4153421438" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Advise on and apply the reordering policy for item %1 and log the recommendation?</source>
+          <target state="translated">Advies geven over het bestelbeleid voor artikel %1, dit toepassen en de aanbeveling vastleggen?</target>
+          <note from="Developer" annotates="general" priority="2">%1 = item number</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Policy Advisor - NamedType ConfirmItemApplyAndLogQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4147089433 - NamedType 4114484639" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Advise on and apply the reordering policy for item %1?</source>
+          <target state="translated">Advies geven over het bestelbeleid voor artikel %1 en dit toepassen?</target>
+          <note from="Developer" annotates="general" priority="2">%1 = item number</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Policy Advisor - NamedType ConfirmItemApplyQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4147089433 - NamedType 3072239859" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Log the reordering policy recommendation for item %1?</source>
+          <target state="translated">De aanbeveling voor het bestelbeleid van artikel %1 vastleggen?</target>
+          <note from="Developer" annotates="general" priority="2">%1 = item number</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Policy Advisor - NamedType ConfirmItemLogOnlyQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4147089433 - NamedType 187490129" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculate the reordering policy recommendation for item %1 in read-only mode?</source>
+          <target state="translated">De aanbeveling voor het bestelbeleid van artikel %1 berekenen in alleen-lezenmodus?</target>
+          <note from="Developer" annotates="general" priority="2">%1 = item number</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Policy Advisor - NamedType ConfirmItemReadOnlyQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4147089433 - NamedType 776512038" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Erratic</source>
+          <target state="translated">Grillig</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Policy Advisor - NamedType ErraticTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4147089433 - NamedType 804748028" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item is excluded from inventory planning.</source>
+          <target state="translated">Het artikel is uitgesloten van de voorraadplanning.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Policy Advisor - NamedType ExcludedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4147089433 - NamedType 2735714560" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 demand, no inventory cap. Fixed Reorder Qty. orders a fixed economic quantity (EOQ) at the reorder point. Set Reorder Point and Reorder Quantity.</source>
+          <target state="translated">%1 vraag, geen voorraadgrens. Vast bestelaantal bestelt een vaste economische hoeveelheid (EOQ) op het bestelpunt. Stel Bestelpunt en Bestelaantal in.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = pattern</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Policy Advisor - NamedType FixedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4147089433 - NamedType 4082552577" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Only %1 day(s) with demand (minimum %2). Not enough sales history to classify the demand pattern.</source>
+          <target state="translated">Slechts %1 dag(en) met vraag (minimaal %2). Onvoldoende verkoophistorie om het vraagpatroon te classificeren.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = demand days found, %2 = minimum required</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Policy Advisor - NamedType InsufficientLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4147089433 - NamedType 2665664329" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Intermittent</source>
+          <target state="translated">Intermitterend</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Policy Advisor - NamedType IntermittentTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4147089433 - NamedType 407252945" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item is blocked.</source>
+          <target state="translated">Artikel is geblokkeerd.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Policy Advisor - NamedType ItemBlockedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4147089433 - NamedType 1121648" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item not found.</source>
+          <target state="translated">Artikel niet gevonden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Policy Advisor - NamedType ItemNotFoundLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4147089433 - NamedType 3316138274" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The approved item is unavailable or ineligible for policy advice.</source>
+          <target state="translated">Het goedgekeurde artikel is niet beschikbaar of komt niet in aanmerking voor beleidsadvies.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Policy Advisor - NamedType ItemUnavailableMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4147089433 - NamedType 164200945" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 demand: stock turns over infrequently (ADI %2 &gt;= %3). Lot-for-Lot orders to each demand and holds no standing stock.</source>
+          <target state="translated">%1 vraag: de voorraad wordt niet vaak omgezet (ADI %2 &gt;= %3). Lot-voor-lot bestelt voor elke vraag en houdt geen vaste voorraad aan.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = pattern, %2 = ADI, %3 = threshold</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Policy Advisor - NamedType LumpyLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4147089433 - NamedType 2888957319" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Lumpy</source>
+          <target state="translated">Onregelmatig</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Policy Advisor - NamedType LumpyTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4147089433 - NamedType 226457201" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 demand with a Maximum Inventory cap already set. Maximum Qty. refills up to that ceiling at the reorder point.</source>
+          <target state="translated">%1 vraag met al een ingestelde grens voor Maximale voorraad. Max. aantal vult op het bestelpunt aan tot dat plafond.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = pattern</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Policy Advisor - NamedType MaxInvLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4147089433 - NamedType 3238184624" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Make-to-order: keep Reordering Policy = Order so each supply pegs to one demand. Its components are make-to-stock and should be advised individually.</source>
+          <target state="translated">Productie op order: houd Bestelbeleid = Order aan, zodat elk aanbod aan één vraag wordt gekoppeld. De componenten worden op voorraad gemaakt en moeten afzonderlijk advies krijgen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Policy Advisor - NamedType MTOLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4147089433 - NamedType 3482827127" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Not an inventory item: a reordering policy does not apply.</source>
+          <target state="translated">Geen voorraadartikel: een bestelbeleid is niet van toepassing.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Policy Advisor - NamedType NotInventoryLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4147089433 - NamedType 4277486991" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 demand with a shelf life set. Maximum Qty. caps standing stock so nothing expires. Set Reorder Point and Maximum Inventory.</source>
+          <target state="translated">%1 vraag met een ingestelde houdbaarheid. Max. aantal begrenst de vaste voorraad zodat niets vervalt. Stel Bestelpunt en Maximale voorraad in.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = pattern</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Policy Advisor - NamedType PerishableLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4147089433 - NamedType 3950098385" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Advising replenishment policy...\#1######### / #2#########</source>
+          <target state="translated">Bestelbeleid adviseren...\#1######### / #2#########</target>
+          <note from="Developer" annotates="general" priority="2">#1 = current item counter, #2 = total items</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Policy Advisor - NamedType ProgressLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4147089433 - NamedType 1269321878" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Smooth</source>
+          <target state="translated">Gelijkmatig</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Policy Advisor - NamedType SmoothTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4147089433 - NamedType 1808847724" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unknown</source>
+          <target state="translated">Onbekend</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Policy Advisor - NamedType UnknownTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1151350914 - NamedType 804748028" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item is excluded from inventory planning.</source>
+          <target state="translated">Het artikel is uitgesloten van de voorraadplanning.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Reorder Point - NamedType ExcludedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1151350914 - NamedType 2116224744" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ROP = (D %1/day x LT %2 d) + SS %3 = %4. Lead time from %5; n=%6 obs.</source>
+          <target state="translated">ROP = (D %1/dag x LT %2 d) + SS %3 = %4. Levertijd uit %5; n=%6 waarn.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = avg daily demand, %2 = lead time days, %3 = safety stock, %4 = reorder point, %5 = lead time source, %6 = observations</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Reorder Point - NamedType FormulaLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1151350914 - NamedType 184241153" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Only %1 demand observations found (minimum %2). No reliable demand rate.</source>
+          <target state="translated">Slechts %1 vraagwaarnemingen gevonden (minimaal %2). Geen betrouwbare vraagsnelheid.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = observations found, %2 = minimum required</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Reorder Point - NamedType InsufficientDataLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1151350914 - NamedType 407252945" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item is blocked.</source>
+          <target state="translated">Artikel is geblokkeerd.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Reorder Point - NamedType ItemBlockedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1151350914 - NamedType 1974996647" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Capped at Maximum Inventory (%1): the uncapped reorder point %2 would make the Maximum Qty. parameter pair invalid.</source>
+          <target state="translated">Begrensd op Maximale voorraad (%1): het onbegrensde bestelpunt %2 zou het parameterpaar voor Max. aantal ongeldig maken.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = maximum inventory, %2 = uncapped reorder point</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Reorder Point - NamedType MaxInvCapLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1151350914 - NamedType 3742739144" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Make-to-order item. Reorder point does not apply: supply is created per demand.</source>
+          <target state="translated">Artikel voor productie op order. Een bestelpunt is niet van toepassing: aanbod wordt per vraag gemaakt.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Reorder Point - NamedType MTOSkippedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1151350914 - NamedType 2246190550" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No lead time available: no receipt history, no Lead Time Calculation, and the setup fallback is 0.</source>
+          <target state="translated">Geen levertijd beschikbaar: geen ontvangsthistorie, geen levertijdberekening en de terugvalwaarde in de instellingen is 0.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Reorder Point - NamedType NoLeadTimeLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1151350914 - NamedType 3482827127" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Not an inventory item: a reorder point does not apply.</source>
+          <target state="translated">Geen voorraadartikel: een bestelpunt is niet van toepassing.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Reorder Point - NamedType NotInventoryLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1151350914 - NamedType 3950098385" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculating Reorder Point...\#1######### / #2#########</source>
+          <target state="translated">Bestelpunt berekenen...\#1######### / #2#########</target>
+          <note from="Developer" annotates="general" priority="2">#1 = current item counter, #2 = total items</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Reorder Point - NamedType ProgressLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1151350914 - NamedType 3376554930" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Covers expected demand during lead time (no safety stock buffer).</source>
+          <target state="translated">Dekt de verwachte vraag tijdens de levertijd (geen veiligheidsvoorraadbuffer).</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Reorder Point - NamedType WithoutSSLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1151350914 - NamedType 3008349020" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Covers expected demand during lead time, on top of the safety stock buffer.</source>
+          <target state="translated">Dekt de verwachte vraag tijdens de levertijd, bovenop de veiligheidsvoorraadbuffer.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Reorder Point - NamedType WithSSLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1506535077 - NamedType 1879987899" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Maximum Inventory = ROP %1 + EOQ %2 = %3. Order-up-to level for the Maximum Qty. policy.</source>
+          <target state="translated">Maximale voorraad = ROP %1 + EOQ %2 = %3. Aanvulniveau voor het beleid Max. aantal.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = reorder point, %2 = EOQ, %3 = maximum inventory</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Run All - NamedType MaxInvFormulaLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1506535077 - NamedType 3950098385" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculating planning parameters...\#1######### / #2#########</source>
+          <target state="translated">Planningsparameters berekenen...\#1######### / #2#########</target>
+          <note from="Developer" annotates="general" priority="2">#1 = current item counter, #2 = total items</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Run All - NamedType ProgressLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1439516025 - NamedType 3712530721" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buffer covers demand and lead-time variability at %1% service level.</source>
+          <target state="translated">De buffer dekt de variatie in vraag en levertijd bij een serviceniveau van %1%.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = service level percent</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Safety Stock - NamedType BothVaryLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1439516025 - NamedType 186580641" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buffer covers demand variability over a stable lead time at %1% service level.</source>
+          <target state="translated">De buffer dekt de variatie in vraag bij een stabiele levertijd en een serviceniveau van %1%.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = service level percent</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Safety Stock - NamedType DemandVariesLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1439516025 - NamedType 804748028" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item is excluded from inventory planning.</source>
+          <target state="translated">Het artikel is uitgesloten van de voorraadplanning.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Safety Stock - NamedType ExcludedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1439516025 - NamedType 184241153" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Only %1 demand observations found (minimum %2).</source>
+          <target state="translated">Slechts %1 vraagwaarnemingen gevonden (minimaal %2).</target>
+          <note from="Developer" annotates="general" priority="2">%1 = observations found, %2 = minimum required</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Safety Stock - NamedType InsufficientDataLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1439516025 - NamedType 3372613361" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Warning: intermittent demand (ADI %1) — the Z-score method assumes roughly normal demand and may be unreliable here.</source>
+          <target state="translated">Waarschuwing: intermitterende vraag (ADI %1). De Z-scoremethode gaat uit van een ongeveer normale vraag en kan hier onbetrouwbaar zijn.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = average demand interval</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Safety Stock - NamedType IntermittentWarnLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1439516025 - NamedType 407252945" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item is blocked.</source>
+          <target state="translated">Artikel is geblokkeerd.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Safety Stock - NamedType ItemBlockedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1439516025 - NamedType 1497909880" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Buffer covers lead-time variability over stable demand at %1% service level.</source>
+          <target state="translated">De buffer dekt de variatie in levertijd bij een stabiele vraag en een serviceniveau van %1%.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = service level percent</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Safety Stock - NamedType LeadVariesLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1439516025 - NamedType 3742739144" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Make-to-order item. Safety stock does not apply: supply is created per demand.</source>
+          <target state="translated">Artikel voor productie op order. Veiligheidsvoorraad is niet van toepassing: aanbod wordt per vraag gemaakt.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Safety Stock - NamedType MTOSkippedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1439516025 - NamedType 2267599237" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No buffer needed: demand and lead time are perfectly stable over the history window.</source>
+          <target state="translated">Geen buffer nodig: vraag en levertijd zijn volkomen stabiel over de historieperiode.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Safety Stock - NamedType NoBufferLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1439516025 - NamedType 2246190550" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No lead time available: no receipt history, no Lead Time Calculation, and the setup fallback is 0.</source>
+          <target state="translated">Geen levertijd beschikbaar: geen ontvangsthistorie, geen levertijdberekening en de terugvalwaarde in de instellingen is 0.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Safety Stock - NamedType NoLeadTimeLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1439516025 - NamedType 3482827127" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Not an inventory item: stock-level planning does not apply.</source>
+          <target state="translated">Geen voorraadartikel: planning op voorraadniveau is niet van toepassing.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Safety Stock - NamedType NotInventoryLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1439516025 - NamedType 3950098385" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculating Safety Stock...\#1######### / #2#########</source>
+          <target state="translated">Veiligheidsvoorraad berekenen...\#1######### / #2#########</target>
+          <note from="Developer" annotates="general" priority="2">#1 = current item counter, #2 = total items</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Safety Stock - NamedType ProgressLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1439516025 - NamedType 4161323925" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Z=%1; LT=%2 d (s=%3); D=%4/d (s=%5); n=%6 obs.</source>
+          <target state="translated">Z=%1; LT=%2 d (s=%3); D=%4/d (s=%5); n=%6 waarn.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Z-score, %2 = lead time days, %3 = lead time std dev, %4 = avg daily demand, %5 = demand std dev, %6 = observations</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit GSO Safety Stock - NamedType StatsLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 432900834 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Inventory Planning Calculation Log</source>
+          <target state="translated">Berekeningslogboek Inventory Planning</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Calculation Log - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 432900834 - Control 508884519 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether the result was written to the item.</source>
+          <target state="translated">Geeft aan of het resultaat naar het artikel is weggeschreven.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Calculation Log - Control Applied - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 432900834 - Control 482287890 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the mean daily demand over the history window.</source>
+          <target state="translated">Geeft de gemiddelde dagelijkse vraag over de historieperiode aan.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Calculation Log - Control Avg Daily Demand - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 432900834 - Control 2316251556 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies when the calculation ran.</source>
+          <target state="translated">Geeft aan wanneer de berekening is uitgevoerd.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Calculation Log - Control Calculation DateTime - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 432900834 - Control 772194043 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies which calculator produced this entry.</source>
+          <target state="translated">Geeft aan welke berekening deze post heeft gemaakt.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Calculation Log - Control Calculation Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 432900834 - Control 1904292362 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the number of days with demand in the history window.</source>
+          <target state="translated">Geeft het aantal dagen met vraag in de historieperiode aan.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Calculation Log - Control Demand Observations - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 432900834 - Control 2785693217 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the demand classification: Smooth, Erratic, Intermittent or Lumpy.</source>
+          <target state="translated">Geeft de vraagclassificatie aan: Smooth, Erratic, Intermittent of Lumpy.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Calculation Log - Control Demand Pattern - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 432900834 - Control 883711285 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the sequential number of the log entry.</source>
+          <target state="translated">Geeft het volgnummer van de logboekpost aan.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Calculation Log - Control Entry No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 432900834 - Control 568743302 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the item the calculation ran for.</source>
+          <target state="translated">Geeft het artikel aan waarvoor de berekening is uitgevoerd.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Calculation Log - Control Item No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 432900834 - Control 4122288609 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the lead time used, in days.</source>
+          <target state="translated">Geeft de gebruikte levertijd in dagen aan.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Calculation Log - Control Lead Time (Days) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 432900834 - Control 1226191712 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies where the lead time came from: receipt history, the item, or the setup fallback.</source>
+          <target state="translated">Geeft aan waar de levertijd vandaan komt: ontvangsthistorie, het artikel of de terugvalwaarde in de instellingen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Calculation Log - Control Lead Time Source - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 432900834 - Control 2898143332 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the explanation of the result — the formula inputs, or why the item was skipped.</source>
+          <target state="translated">Geeft de toelichting op het resultaat aan: de invoer van de formule of waarom het artikel is overgeslagen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Calculation Log - Control Note - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 432900834 - Control 2033857254 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value on the item before this calculation.</source>
+          <target state="translated">Geeft de waarde op het artikel vóór deze berekening aan.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Calculation Log - Control Previous Value - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 432900834 - Control 681395287 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the recommended reordering policy (policy advice entries only).</source>
+          <target state="translated">Geeft het aanbevolen bestelbeleid aan (alleen posten voor beleidsadvies).</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Calculation Log - Control Recommended Policy - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 432900834 - Control 472338107 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the calculated value.</source>
+          <target state="translated">Geeft de berekende waarde aan.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Calculation Log - Control Result - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 432900834 - Control 2893504 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the outcome: OK, or the reason the item was skipped.</source>
+          <target state="translated">Geeft de uitkomst aan: OK of de reden waarom het artikel is overgeslagen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Calculation Log - Control Result Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 432900834 - Control 1269799554 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the service level used (safety stock entries only).</source>
+          <target state="translated">Geeft het gebruikte serviceniveau aan (alleen posten voor veiligheidsvoorraad).</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Calculation Log - Control Service Level % - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 432900834 - Control 2708250016 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the user who ran the calculation.</source>
+          <target state="translated">Geeft de gebruiker aan die de berekening heeft uitgevoerd.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Calculation Log - Control User ID - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3498212716 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Inventory Planning Worksheet</source>
+          <target state="translated">Werkblad Inventory Planning</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Planning Worksheet - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3498212716 - Method 568138502 - NamedType 39884288" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 of %2 line(s) change the reorder point by more than 25%.</source>
+          <target state="translated">%1 van %2 regel(s) wijzigen het bestelpunt met meer dan 25%.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = lines with significant variance, %2 = total lines</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Planning Worksheet - Method ShowVarianceSummary - NamedType VarianceMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 3498212716 - Control 4233181637 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the maximum inventory currently on the item.</source>
+          <target state="translated">Geeft de maximale voorraad aan die nu op het artikel staat.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Planning Worksheet - Control Current Maximum Inventory - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3498212716 - Control 3414567291 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the item's current reordering policy.</source>
+          <target state="translated">Geeft het huidige bestelbeleid van het artikel aan.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Planning Worksheet - Control Current Policy - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3498212716 - Control 3176444128 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the reorder point currently on the item.</source>
+          <target state="translated">Geeft het bestelpunt aan dat nu op het artikel staat.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Planning Worksheet - Control Current Reorder Point - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3498212716 - Control 341230349 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the reorder quantity currently on the item.</source>
+          <target state="translated">Geeft het bestelaantal aan dat nu op het artikel staat.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Planning Worksheet - Control Current Reorder Quantity - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3498212716 - Control 2679405511 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the safety stock currently on the item.</source>
+          <target state="translated">Geeft de veiligheidsvoorraad aan die nu op het artikel staat.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Planning Worksheet - Control Current Safety Stock - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3498212716 - Control 2785693217 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the demand classification: Smooth, Erratic, Intermittent or Lumpy.</source>
+          <target state="translated">Geeft de vraagclassificatie aan: Smooth, Erratic, Intermittent of Lumpy.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Planning Worksheet - Control Demand Pattern - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3498212716 - Control 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the item description.</source>
+          <target state="translated">Geeft de artikelomschrijving aan.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Planning Worksheet - Control Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3498212716 - Control 1361363641 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the EOQ calculation outcome.</source>
+          <target state="translated">Geeft het resultaat van de EOQ-berekening aan.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Planning Worksheet - Control EOQ Result Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3498212716 - Control 568743302 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the item number.</source>
+          <target state="translated">Geeft het artikelnummer aan.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Planning Worksheet - Control Item No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3498212716 - Control 2898143332 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the advisor's reasoning for this item.</source>
+          <target state="translated">Geeft de onderbouwing van het advies voor dit artikel aan.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Planning Worksheet - Control Note - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3498212716 - Control 2649799797 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the calculated economic order quantity proposal.</source>
+          <target state="translated">Geeft het berekende voorstel voor de economische bestelhoeveelheid aan.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Planning Worksheet - Control Proposed EOQ - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3498212716 - Control 1935442638 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the proposed order-up-to level (reorder point + EOQ) for items on the Maximum Qty. policy.</source>
+          <target state="translated">Geeft het voorgestelde aanvulniveau (bestelpunt + EOQ) aan voor artikelen met het beleid Max. aantal.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Planning Worksheet - Control Proposed Maximum Inventory - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3498212716 - Control 3483907111 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the calculated reorder point proposal.</source>
+          <target state="translated">Geeft het berekende voorstel voor het bestelpunt aan.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Planning Worksheet - Control Proposed Reorder Point - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3498212716 - Control 4178540216 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the calculated safety stock proposal.</source>
+          <target state="translated">Geeft het berekende voorstel voor de veiligheidsvoorraad aan.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Planning Worksheet - Control Proposed Safety Stock - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3498212716 - Control 681395287 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the reordering policy the advisor recommends.</source>
+          <target state="translated">Geeft het bestelbeleid aan dat het advies aanbeveelt.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Planning Worksheet - Control Recommended Policy - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3498212716 - Control 806068139 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the reorder point calculation outcome.</source>
+          <target state="translated">Geeft de uitkomst van de bestelpuntberekening aan.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Planning Worksheet - Control ROP Result Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3498212716 - Control 90423963 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether this item is included when you choose Apply Selected.</source>
+          <target state="translated">Geeft aan of dit artikel wordt meegenomen wanneer u Geselecteerde toepassen kiest.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Planning Worksheet - Control Selected - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3498212716 - Control 1373223232 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the safety stock calculation outcome.</source>
+          <target state="translated">Geeft de uitkomst van de veiligheidsvoorraadberekening aan.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Planning Worksheet - Control SS Result Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3498212716 - Action 3673560479 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Run the calculators with apply for every selected line. Values are recalculated, validated and logged — not copied from the preview.</source>
+          <target state="translated">Voert de berekeningen met toepassen uit voor elke geselecteerde regel. Waarden worden opnieuw berekend, gevalideerd en vastgelegd, niet uit het voorbeeld overgenomen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Planning Worksheet - Action ApplySelected - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3498212716 - Action 3673560479 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Apply Selected</source>
+          <target state="translated">Geselecteerde toepassen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Planning Worksheet - Action ApplySelected - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3498212716 - Action 3673560479 - Method 1377591017 - NamedType 750120336" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Apply calculated planning values to %1 selected item(s)?</source>
+          <target state="translated">Berekende planningswaarden toepassen op %1 geselecteerd(e) artikel(en)?</target>
+          <note from="Developer" annotates="general" priority="2">%1 = number of selected items</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Planning Worksheet - Action ApplySelected - Method OnAction - NamedType ConfirmQst</note>
+        </trans-unit>
+        <trans-unit id="Page 3498212716 - Action 3673560479 - Method 1377591017 - NamedType 2045047760" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 item(s) updated.</source>
+          <target state="translated">%1 artikel(en) bijgewerkt.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = number of items applied</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Planning Worksheet - Action ApplySelected - Method OnAction - NamedType AppliedMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 3498212716 - Action 698062523 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deselect every loaded line.</source>
+          <target state="translated">Heft de selectie van alle geladen regels op.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Planning Worksheet - Action ClearSelection - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3498212716 - Action 698062523 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Clear Selection</source>
+          <target state="translated">Selectie wissen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Planning Worksheet - Action ClearSelection - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3498212716 - Action 3669109468 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Choose an item filter and compute a proposal preview for every matching inventory item. Nothing is written to items.</source>
+          <target state="translated">Kies een artikelfilter en bereken een voorbeeldvoorstel voor elk overeenkomend voorraadartikel. Er wordt niets naar artikelen geschreven.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Planning Worksheet - Action LoadItems - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3498212716 - Action 3669109468 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Load Items</source>
+          <target state="translated">Artikelen laden</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Planning Worksheet - Action LoadItems - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3498212716 - Action 455269300 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open the calculation log.</source>
+          <target state="translated">Opent het berekeningslogboek.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Planning Worksheet - Action OpenLog - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3498212716 - Action 455269300 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculation Log</source>
+          <target state="translated">Berekeningslogboek</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Planning Worksheet - Action OpenLog - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3498212716 - Action 4007289061 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open Inventory Planning Setup.</source>
+          <target state="translated">Opent de instellingen voor Inventory Planning.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Planning Worksheet - Action OpenSetup - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3498212716 - Action 4007289061 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Setup</source>
+          <target state="translated">Instellingen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Planning Worksheet - Action OpenSetup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3498212716 - Action 2223207931 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Select every loaded line.</source>
+          <target state="translated">Selecteert alle geladen regels.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Planning Worksheet - Action SelectAll - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3498212716 - Action 2223207931 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Select All</source>
+          <target state="translated">Alles selecteren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Planning Worksheet - Action SelectAll - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Inventory Planning Setup</source>
+          <target state="translated">Instellingen voor Inventory Planning</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - NamedType 2290365638" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Inventory Planning: recalculate planning parameters</source>
+          <target state="translated">Inventory Planning: planningsparameters herberekenen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - NamedType JobQueueDescriptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Control 1937357221 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EOQ</source>
+          <target state="translated">EOQ</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Control EOQ - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Control 3576601697 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether an applied calculation writes the result to the configured EOQ target field.</source>
+          <target state="translated">Geeft aan of een toegepaste berekening het resultaat naar het ingestelde doelveld voor EOQ schrijft.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Control Apply EOQ - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Control 1340177402 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies which item cost field feeds the holding-cost calculation.</source>
+          <target state="translated">Geeft aan welk kostenveld van het artikel wordt gebruikt voor de berekening van de voorraadkosten.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Control Cost Source - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Control 3036267241 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies which item field an applied EOQ is written to: Reorder Quantity or Order Multiple.</source>
+          <target state="translated">Geeft aan naar welk artikelveld een toegepaste EOQ wordt geschreven: Bestelaantal of Veelvoud van orderaantal.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Control EOQ Write Target - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Control 2026703871 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the annual holding cost as a fraction of unit cost. 0.25 means holding one unit for a year costs 25% of its unit cost.</source>
+          <target state="translated">Geeft de jaarlijkse voorraadkosten aan als deel van de kostprijs. 0,25 betekent dat één eenheid een jaar op voorraad houden 25% van de kostprijs kost.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Control Holding Rate - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Control 1987516760 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies a cap on the calculated EOQ, expressed as months of demand, to stop erratic history producing an extreme order quantity.</source>
+          <target state="translated">Geeft een bovengrens voor de berekende EOQ aan, in maanden vraag, zodat een grillige historie geen extreem bestelaantal oplevert.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Control Max EOQ Months - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Control 1321691815 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the fixed cost of placing one order (S in the Wilson formula) in local currency.</source>
+          <target state="translated">Geeft de vaste kosten van het plaatsen van één order aan (S in de formule van Wilson) in lokale valuta.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Control Ordering Cost - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>General</source>
+          <target state="translated">Algemeen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Control General - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Control 314481736 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the fallback lead time in days, used when an item has no receipt history and no Lead Time Calculation.</source>
+          <target state="translated">Geeft de terugvallevertijd in dagen aan, die wordt gebruikt als een artikel geen ontvangsthistorie en geen levertijdberekening heeft.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Control Default Lead Time (Days) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Control 658164308 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the number of calendar days of demand history, ending on the work date, that every calculator analyses.</source>
+          <target state="translated">Geeft het aantal kalenderdagen vraaghistorie, eindigend op de werkdatum, aan dat elke berekening analyseert.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Control History Window (Days) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Control 3413076906 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether production and assembly consumption count as demand alongside sales. Enable this in manufacturing companies so purchased components are planned from their real usage.</source>
+          <target state="translated">Geeft aan of productie- en assemblageverbruik naast verkopen als vraag tellen. Schakel dit in bij productiebedrijven, zodat ingekochte componenten op basis van hun werkelijke verbruik worden gepland.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Control Include Consumption Demand - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Control 2877734794 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether every calculation attempt, including skips and dynamic planning-time supplies, is written to the calculation log.</source>
+          <target state="translated">Geeft aan of elke berekeningspoging, inclusief overgeslagen artikelen en dynamische aanbodwaarden tijdens planning, in het berekeningslogboek wordt vastgelegd.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Control Log History - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Control 3573055592 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the minimum number of days with demand required before a calculation is trusted. Items below this are skipped rather than given an unreliable number.</source>
+          <target state="translated">Geeft aan hoeveel dagen met vraag minimaal nodig zijn voordat een berekening wordt vertrouwd. Artikelen daaronder worden overgeslagen in plaats van een onbetrouwbaar getal te krijgen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Control Min Demand Observations - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Control 1552810735 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether calculated quantities are rounded up to whole units.</source>
+          <target state="translated">Geeft aan of berekende hoeveelheden naar boven worden afgerond op hele eenheden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Control Round Up Results - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Control 1589467346 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether make-to-order items (Make-to-Order manufacturing policy or Order reordering policy) are skipped. Their supply pegs to demand, so stock-level parameters do not apply.</source>
+          <target state="translated">Geeft aan of artikelen voor productie op order (productiebeleid Productie op order of bestelbeleid Order) worden overgeslagen. Hun aanbod is aan de vraag gekoppeld, dus voorraadparameters zijn niet van toepassing.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Control Skip Make-to-Order - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Control 3584598915 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the deviation between recent demand and the full-window average above which calculations carry a trend warning in their notes, because history-based values lag ramps and phase-outs. 0 disables the warning.</source>
+          <target state="translated">Geeft de afwijking tussen recente vraag en het gemiddelde van de hele periode aan waarboven berekeningen een trendwaarschuwing krijgen, omdat historiewaarden achterlopen bij op- en uitfasering. 0 schakelt dit uit.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Control Trend Warning Threshold % - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Control 2782249122 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Planning Engine Integration</source>
+          <target state="translated">Integratie met planningsengine</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Control Integration - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Control 4099559675 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether calculated values are supplied directly to the planning engine at planning time via the Planning-Get Parameters events, instead of relying on values stored on the item. Items with a Stockkeeping Unit or that cannot be calculated fall back to their stored values.</source>
+          <target state="translated">Geeft aan of berekende waarden tijdens planning via de Planning-Get Parameters-events rechtstreeks aan de planning worden geleverd, in plaats van opgeslagen artikelwaarden. Artikelen met een SKU of zonder berekening houden hun opgeslagen waarden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Control Dynamic Provider Enabled - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Control 2120414752 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Policy Advisor</source>
+          <target state="translated">Bestelbeleidadviseur</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Control PolicyAdvisor - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Control 545084853 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether an applied advice run writes the recommended Reordering Policy to the item. Off by default; recommendations are logged either way.</source>
+          <target state="translated">Geeft aan of een toegepaste adviesrun het aanbevolen bestelbeleid naar het artikel schrijft. Standaard uit; aanbevelingen worden in beide gevallen vastgelegd.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Control Auto-Update Policy - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Control 1758183902 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the squared coefficient of variation above which demand sizes count as erratic or lumpy (Syntetos-Boylan default 0.49).</source>
+          <target state="translated">Geeft de kwadratische variatiecoëfficiënt aan waarboven vraaghoeveelheden als erratisch of klonterig tellen (standaard volgens Syntetos-Boylan: 0,49).</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Control Erratic CV2 Threshold - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Control 2303263114 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Average Demand Interval above which demand counts as intermittent or lumpy (Syntetos-Boylan default 1.32).</source>
+          <target state="translated">Geeft het gemiddelde vraaginterval (ADI) aan waarboven de vraag als intermitterend of klonterig telt (standaard volgens Syntetos-Boylan: 1,32).</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Control Lumpy ADI Threshold - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Control 2665507231 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether items with an Expiration Calculation are steered to the Maximum Qty. policy so standing stock is capped.</source>
+          <target state="translated">Geeft aan of artikelen met een vervalberekening naar het beleid Max. aantal worden gestuurd, zodat de vaste voorraad wordt begrensd.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Control Perishable Means Max Qty. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Control 26218711 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reorder Point</source>
+          <target state="translated">Bestelpunt</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Control ReorderPoint - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Control 929867162 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether a Run All writes Maximum Inventory (reorder point + EOQ, the order-up-to level) for items on the Maximum Qty. policy, completing the min/max parameter pair.</source>
+          <target state="translated">Geeft aan of Alles uitvoeren voor artikelen met het beleid Max. aantal de Maximale voorraad (bestelpunt + EOQ, het aanvulniveau) schrijft en zo het min/max-parameterpaar aanvult.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Control Apply Maximum Inventory - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Control 1696263963 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether an applied calculation writes the result to the item's Reorder Point field.</source>
+          <target state="translated">Geeft aan of een toegepaste berekening het resultaat naar het veld Bestelpunt van het artikel schrijft.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Control Apply Reorder Point - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Control 2944416884 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether the safety stock quantity is added on top of demand-during-lead-time when calculating the reorder point.</source>
+          <target state="translated">Geeft aan of de veiligheidsvoorraad bij de berekening van het bestelpunt bovenop de vraag tijdens de levertijd wordt opgeteld.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Control Include Safety Stock - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Control 2546652520 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether the Reordering Policy is set to Fixed Reorder Qty. when a value is applied to an item that has no policy. In a Run All, this is suppressed when the policy advisor recommends a different policy.</source>
+          <target state="translated">Geeft aan of Bestelbeleid op Vast bestelaantal wordt gezet als een waarde wordt toegepast op een artikel zonder beleid. Bij Alles uitvoeren gebeurt dit niet als het beleidsadvies een ander beleid aanbeveelt.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Control Set Policy When None - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Control 3977797248 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Safety Stock</source>
+          <target state="translated">Veiligheidsvoorraad</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Control SafetyStock - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Control 2194643276 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether an applied calculation writes the result to the item's Safety Stock Quantity field.</source>
+          <target state="translated">Geeft aan of een toegepaste berekening het resultaat naar het veld Veiligheidsvoorraad van het artikel schrijft.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Control Apply Safety Stock - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Control 3168170047 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the target cycle service level used to derive the Z-score. 95% means accepting a stockout on roughly one replenishment cycle in twenty. Items can override this individually on the item card.</source>
+          <target state="translated">Geeft het beoogde serviceniveau per cyclus voor de Z-score aan. 95% betekent dat u een voorraadtekort accepteert in ongeveer één op de twintig aanvulcycli. Per artikel kunt u dit op de artikelkaart overschrijven.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Control Default Service Level % - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Action 2296796142 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>This free app calculates at item level. Learn about per-location (SKU) planning, ABC service levels and the exception workbench in the GMSoft manufacturing suite.</source>
+          <target state="translated">Deze gratis app rekent op artikelniveau. Ontdek planning per vestiging (SKU), ABC-serviceniveaus en de uitzonderingenwerkbank in de GMSoft-productiesuite.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Action GMSoftSuite - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Action 2296796142 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>About SKU-Level Planning</source>
+          <target state="translated">Over planning op SKU-niveau</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Action GMSoftSuite - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Action 3994974970 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create a recurring Job Queue Entry that runs all calculators nightly. The entry is created on hold so you can review the schedule before setting it to Ready.</source>
+          <target state="translated">Maakt een terugkerende taakwachtrijpost die elke nacht alle berekeningen uitvoert. De post wordt in de wacht gezet, zodat u de planning kunt controleren voordat u deze op Gereed zet.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Action CreateJobQueueEntry - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Action 3994974970 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Job Queue Entry</source>
+          <target state="translated">Taakwachtrijpost maken</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Action CreateJobQueueEntry - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Action 455269300 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open the calculation log.</source>
+          <target state="translated">Opent het berekeningslogboek.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Action OpenLog - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Action 455269300 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculation Log</source>
+          <target state="translated">Berekeningslogboek</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Action OpenLog - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Action 3746883742 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open the planning worksheet to preview and selectively apply calculated values.</source>
+          <target state="translated">Opent het planningsvoorstel om berekende waarden te bekijken en selectief toe te passen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Action OpenWorksheet - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 331901240 - Action 3746883742 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Planning Worksheet</source>
+          <target state="translated">Planningsvoorstel</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page GSO Setup - Action OpenWorksheet - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 275358717 - Action 2680382170 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
+          <source>Inventory Planning</source>
+          <target state="translated">Inventory Planning</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item Card Ext - Action GSOPlanning - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 275358717 - Action 43168785 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
+          <source>Classify this item's demand pattern and recommend a reordering policy. Writes the policy only if auto-update is enabled in setup.</source>
+          <target state="translated">Classificeert het vraagpatroon van dit artikel en beveelt een bestelbeleid aan. Schrijft het beleid alleen weg als automatisch bijwerken in de instellingen is ingeschakeld.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item Card Ext - Action GSOAdvisePolicy - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 275358717 - Action 43168785 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
+          <source>Advise Reordering Policy</source>
+          <target state="translated">Bestelbeleid adviseren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item Card Ext - Action GSOAdvisePolicy - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 275358717 - Action 43168785 - Method 1377591017 - NamedType 3664906983" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 275358717">
+          <source>Recommended policy: %1 (%2 demand). %3</source>
+          <target state="translated">Aanbevolen beleid: %1 (%2 vraag). %3</target>
+          <note from="Developer" annotates="general" priority="2">%1 = recommended policy, %2 = demand pattern, %3 = reasoning</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item Card Ext - Action GSOAdvisePolicy - Method OnAction - NamedType AdviceMsg</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 275358717 - Action 2431483580 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
+          <source>Calculate the economic order quantity via the Wilson formula and apply it to the configured target field (subject to setup).</source>
+          <target state="translated">Berekent de economische bestelhoeveelheid met de formule van Wilson en past deze toe op het ingestelde doelveld (afhankelijk van de instellingen).</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item Card Ext - Action GSOEOQ - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 275358717 - Action 2431483580 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
+          <source>Calculate EOQ</source>
+          <target state="translated">EOQ berekenen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item Card Ext - Action GSOEOQ - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 275358717 - Action 2431483580 - Method 1377591017 - NamedType 1007908279" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 275358717">
+          <source>EOQ: %1.</source>
+          <target state="translated">EOQ: %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = calculated quantity</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item Card Ext - Action GSOEOQ - Method OnAction - NamedType OkMsg</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 275358717 - Action 2431483580 - Method 1377591017 - NamedType 4032607691" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 275358717">
+          <source>EOQ not calculated: %1.</source>
+          <target state="translated">EOQ niet berekend: %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = result code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item Card Ext - Action GSOEOQ - Method OnAction - NamedType SkippedMsg</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 275358717 - Action 3311128394 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
+          <source>Calculate the reorder point from demand during lead time plus safety stock, and apply it (subject to setup).</source>
+          <target state="translated">Berekent het bestelpunt uit de vraag tijdens de levertijd plus de veiligheidsvoorraad en past het toe (afhankelijk van de instellingen).</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item Card Ext - Action GSOReorderPoint - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 275358717 - Action 3311128394 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
+          <source>Calculate Reorder Point</source>
+          <target state="translated">Bestelpunt berekenen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item Card Ext - Action GSOReorderPoint - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 275358717 - Action 3311128394 - Method 1377591017 - NamedType 1000503204" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 275358717">
+          <source>Reorder point: %1. %2</source>
+          <target state="translated">Bestelpunt: %1. %2</target>
+          <note from="Developer" annotates="general" priority="2">%1 = calculated value, %2 = explanation</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item Card Ext - Action GSOReorderPoint - Method OnAction - NamedType ResultMsg</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 275358717 - Action 46775965 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
+          <source>Run policy advice, safety stock, reorder point and EOQ for this item in dependency order, and apply the results (subject to setup).</source>
+          <target state="translated">Voert beleidsadvies, veiligheidsvoorraad, bestelpunt en EOQ voor dit artikel uit in volgorde van afhankelijkheid en past de resultaten toe (afhankelijk van de instellingen).</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item Card Ext - Action GSORunAll - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 275358717 - Action 46775965 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
+          <source>Calculate All Planning Values</source>
+          <target state="translated">Alle planningswaarden berekenen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item Card Ext - Action GSORunAll - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 275358717 - Action 46775965 - Method 1377591017 - NamedType 4288424883" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 275358717">
+          <source>Planning values calculated. See the calculation log for details.</source>
+          <target state="translated">Planningswaarden berekend. Zie het berekeningslogboek voor details.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item Card Ext - Action GSORunAll - Method OnAction - NamedType DoneMsg</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 275358717 - Action 2666810329 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
+          <source>Calculate safety stock from demand and lead-time variability and apply it (subject to setup).</source>
+          <target state="translated">Berekent de veiligheidsvoorraad uit de variatie in vraag en levertijd en past deze toe (afhankelijk van de instellingen).</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item Card Ext - Action GSOSafetyStock - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 275358717 - Action 2666810329 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
+          <source>Calculate Safety Stock</source>
+          <target state="translated">Veiligheidsvoorraad berekenen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item Card Ext - Action GSOSafetyStock - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 275358717 - Action 2666810329 - Method 1377591017 - NamedType 1000503204" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 275358717">
+          <source>Safety stock: %1. %2</source>
+          <target state="translated">Veiligheidsvoorraad: %1. %2</target>
+          <note from="Developer" annotates="general" priority="2">%1 = calculated value, %2 = explanation</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item Card Ext - Action GSOSafetyStock - Method OnAction - NamedType ResultMsg</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 275358717 - Action 766617662 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
+          <source>Open the calculation log filtered to this item.</source>
+          <target state="translated">Opent het berekeningslogboek, gefilterd op dit artikel.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item Card Ext - Action GSOViewLog - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 275358717 - Action 766617662 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
+          <source>Calculation Log</source>
+          <target state="translated">Berekeningslogboek</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item Card Ext - Action GSOViewLog - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 275358717 - Control 745704217 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
+          <source>Specifies whether this item is skipped by all Inventory Planning calculators, so manually maintained planning values are never overwritten.</source>
+          <target state="translated">Geeft aan of dit artikel door alle berekeningen van Inventory Planning wordt overgeslagen, zodat handmatig onderhouden planningswaarden nooit worden overschreven.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item Card Ext - Control GSO IP Exclude From Planning - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 275358717 - Control 2219390807 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
+          <source>Specifies a service level for this item's safety stock calculation, overriding the default in Inventory Planning Setup. 0 means use the default.</source>
+          <target state="translated">Geeft een serviceniveau aan voor de veiligheidsvoorraad van dit artikel dat de standaard in Instellingen voor Inventory Planning overschrijft. 0 betekent de standaard gebruiken.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item Card Ext - Control GSO Service Level % - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1960582583 - NamedType 2875616477" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1960582583">
+          <source>There are no eligible items in the current selection or filter.</source>
+          <target state="translated">Er zijn geen in aanmerking komende artikelen in de huidige selectie of het huidige filter.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item List Ext - NamedType NoEligibleItemsMsg</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1960582583 - Method 1485874266 - NamedType 3252036287" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1960582583">
+          <source>The approved items are unavailable or ineligible for policy advice.</source>
+          <target state="translated">De goedgekeurde artikelen zijn niet beschikbaar of komen niet in aanmerking voor beleidsadvies.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item List Ext - Method ShowAdviceResult - NamedType NoApprovedItemsMsg</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1960582583 - Action 2680382170 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4178721393">
+          <source>Inventory Planning</source>
+          <target state="translated">Inventory Planning</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item List Ext - Action GSOPlanning - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1960582583 - Action 432231433 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4178721393">
+          <source>Classify demand and log a policy recommendation for the selected rows, or for every inventory item in the current filter when no multi-selection is made. Policies are written only if auto-update is enabled in setup.</source>
+          <target state="translated">Classificeert de vraag en legt een beleidsaanbeveling vast voor de geselecteerde regels, of zonder meervoudige selectie voor elk voorraadartikel in het huidige filter. Beleid wordt alleen weggeschreven als automatisch bijwerken is ingeschakeld.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item List Ext - Action GSOAdviseBulk - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1960582583 - Action 432231433 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4178721393">
+          <source>Advise Policy (Selected/Filtered Items)</source>
+          <target state="translated">Beleid adviseren (geselecteerde/gefilterde artikelen)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item List Ext - Action GSOAdviseBulk - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1960582583 - Action 432231433 - Method 1377591017 - NamedType 750120336" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1960582583">
+          <source>Advise on and apply reordering policies for %1 eligible item(s)?</source>
+          <target state="translated">Advies geven over bestelbeleid voor %1 in aanmerking komend(e) artikel(en) en dit toepassen?</target>
+          <note from="Developer" annotates="general" priority="2">%1 = number of eligible items</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item List Ext - Action GSOAdviseBulk - Method OnAction - NamedType ConfirmQst</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1960582583 - Action 432231433 - Method 1377591017 - NamedType 2088115905" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1960582583">
+          <source>Advise on and apply reordering policies for %1 eligible item(s) and log the recommendations?</source>
+          <target state="translated">Advies geven over bestelbeleid voor %1 in aanmerking komend(e) artikel(en), dit toepassen en de aanbevelingen vastleggen?</target>
+          <note from="Developer" annotates="general" priority="2">%1 = number of eligible items</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item List Ext - Action GSOAdviseBulk - Method OnAction - NamedType ConfirmApplyAndLogQst</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1960582583 - Action 432231433 - Method 1377591017 - NamedType 53290040" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1960582583">
+          <source>Log reordering policy recommendations for %1 eligible item(s)?</source>
+          <target state="translated">Aanbevelingen voor bestelbeleid vastleggen voor %1 in aanmerking komend(e) artikel(en)?</target>
+          <note from="Developer" annotates="general" priority="2">%1 = number of eligible items</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item List Ext - Action GSOAdviseBulk - Method OnAction - NamedType ConfirmLogOnlyQst</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1960582583 - Action 432231433 - Method 1377591017 - NamedType 3469866390" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1960582583">
+          <source>Calculate reordering policy recommendations for %1 eligible item(s) in read-only mode?</source>
+          <target state="translated">Aanbevelingen voor bestelbeleid berekenen voor %1 in aanmerking komend(e) artikel(en) in alleen-lezenmodus?</target>
+          <note from="Developer" annotates="general" priority="2">%1 = number of eligible items</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item List Ext - Action GSOAdviseBulk - Method OnAction - NamedType ConfirmReadOnlyQst</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1960582583 - Action 432231433 - Method 1377591017 - NamedType 4288424883" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1960582583">
+          <source>%1 item(s) advised. See the calculation log for recommendations.</source>
+          <target state="translated">Advies gegeven voor %1 artikel(en). Zie het berekeningslogboek voor aanbevelingen.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = number of items processed</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item List Ext - Action GSOAdviseBulk - Method OnAction - NamedType DoneMsg</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1960582583 - Action 432231433 - Method 1377591017 - NamedType 2912258935" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1960582583">
+          <source>%1 item(s) advised. %2 item policy update(s) made.</source>
+          <target state="translated">Advies gegeven voor %1 artikel(en). %2 beleidsupdate(s) op artikelen uitgevoerd.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = number of items processed, %2 = number of policies updated</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item List Ext - Action GSOAdviseBulk - Method OnAction - NamedType DoneApplyMsg</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1960582583 - Action 432231433 - Method 1377591017 - NamedType 1071104246" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1960582583">
+          <source>%1 item(s) advised. %2 item policy update(s) made. See the calculation log for recommendations.</source>
+          <target state="translated">Advies gegeven voor %1 artikel(en). %2 beleidsupdate(s) op artikelen uitgevoerd. Zie het berekeningslogboek voor aanbevelingen.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = number of items processed, %2 = number of policies updated</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item List Ext - Action GSOAdviseBulk - Method OnAction - NamedType DoneApplyAndLogMsg</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1960582583 - Action 432231433 - Method 1377591017 - NamedType 3336231217" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1960582583">
+          <source>%1 item(s) advised in read-only mode.</source>
+          <target state="translated">Advies gegeven voor %1 artikel(en) in alleen-lezenmodus.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = number of items processed</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item List Ext - Action GSOAdviseBulk - Method OnAction - NamedType DoneReadOnlyMsg</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1960582583 - Action 238193341 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4178721393">
+          <source>Run policy advice, safety stock, reorder point and EOQ for the selected rows, or for every inventory item in the current filter when no multi-selection is made, and apply the results (subject to setup).</source>
+          <target state="translated">Voert beleidsadvies, veiligheidsvoorraad, bestelpunt en EOQ uit voor de geselecteerde regels, of zonder meervoudige selectie voor elk voorraadartikel in het huidige filter, en past de resultaten toe (afhankelijk van de instellingen).</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item List Ext - Action GSORunAllBulk - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1960582583 - Action 238193341 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4178721393">
+          <source>Calculate All (Selected/Filtered Items)</source>
+          <target state="translated">Alles berekenen (geselecteerde/gefilterde artikelen)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item List Ext - Action GSORunAllBulk - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1960582583 - Action 238193341 - Method 1377591017 - NamedType 750120336" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1960582583">
+          <source>Calculate and apply planning values for %1 item(s)?</source>
+          <target state="translated">Planningswaarden berekenen en toepassen voor %1 artikel(en)?</target>
+          <note from="Developer" annotates="general" priority="2">%1 = number of items in scope</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item List Ext - Action GSORunAllBulk - Method OnAction - NamedType ConfirmQst</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1960582583 - Action 238193341 - Method 1377591017 - NamedType 4288424883" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1960582583">
+          <source>%1 item(s) processed. See the calculation log for details.</source>
+          <target state="translated">%1 artikel(en) verwerkt. Zie het berekeningslogboek voor details.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = number of items processed</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item List Ext - Action GSORunAllBulk - Method OnAction - NamedType DoneMsg</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1960582583 - Action 2835142447 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4178721393">
+          <source>Open the planning worksheet to preview and selectively apply calculated values for a set of items.</source>
+          <target state="translated">Opent het planningsvoorstel om berekende waarden voor een reeks artikelen te bekijken en selectief toe te passen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item List Ext - Action GSOWorksheet - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1960582583 - Action 2835142447 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4178721393">
+          <source>Planning Worksheet</source>
+          <target state="translated">Planningsvoorstel</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item List Ext - Action GSOWorksheet - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1960582583 - Action 1586345120 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4178721393">
+          <source>Inventory Planning</source>
+          <target state="translated">Inventory Planning</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension GSO Item List Ext - Action Category_GSO - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2593780857 - Field 745704217 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
+          <source>Exclude from Inventory Planning</source>
+          <target state="translated">Uitsluiten van Inventory Planning</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension GSO Item Ext - Field GSO IP Exclude From Planning - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2593780857 - Field 2219390807 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
+          <source>Planning Service Level % (0 = default)</source>
+          <target state="translated">Serviceniveau planning % (0 = standaard)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension GSO Item Ext - Field GSO Service Level % - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2859081150 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Inventory Planning Calculation Type</source>
+          <target state="translated">Berekeningssoort Inventory Planning</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum GSO Calculation Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2859081150 - EnumValue 4277369802 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dynamic Supply</source>
+          <target state="translated">Dynamisch aanbod</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum GSO Calculation Type - EnumValue Dynamic Supply - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2859081150 - EnumValue 1937357221 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EOQ</source>
+          <target state="translated">EOQ</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum GSO Calculation Type - EnumValue EOQ - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2859081150 - EnumValue 1356249118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Maximum Inventory</source>
+          <target state="translated">Maximale voorraad</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum GSO Calculation Type - EnumValue Maximum Inventory - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2859081150 - EnumValue 1166850056 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Policy Advice</source>
+          <target state="translated">Beleidsadvies</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum GSO Calculation Type - EnumValue Policy Advice - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2859081150 - EnumValue 3345871191 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reorder Point</source>
+          <target state="translated">Bestelpunt</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum GSO Calculation Type - EnumValue Reorder Point - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2859081150 - EnumValue 2152328616 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Safety Stock</source>
+          <target state="translated">Veiligheidsvoorraad</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum GSO Calculation Type - EnumValue Safety Stock - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1846543935 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Inventory Planning Cost Source</source>
+          <target state="translated">Kostenbron Inventory Planning</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum GSO Cost Source - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1846543935 - EnumValue 2885544704 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Last Direct Cost</source>
+          <target state="translated">Laatste directe kosten</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum GSO Cost Source - EnumValue Last Direct Cost - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1846543935 - EnumValue 2838254244 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Standard Cost</source>
+          <target state="translated">Vaste verrekenprijs</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum GSO Cost Source - EnumValue Standard Cost - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1846543935 - EnumValue 381961415 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unit Cost</source>
+          <target state="translated">Kostprijs</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum GSO Cost Source - EnumValue Unit Cost - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3184024936 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Inventory Planning EOQ Write Target</source>
+          <target state="translated">Doelveld EOQ Inventory Planning</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum GSO EOQ Write Target - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3184024936 - EnumValue 3674469202 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Order Multiple</source>
+          <target state="translated">Veelvoud van orderaantal</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum GSO EOQ Write Target - EnumValue Order Multiple - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3184024936 - EnumValue 1141850366 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reorder Quantity</source>
+          <target state="translated">Bestelaantal</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum GSO EOQ Write Target - EnumValue Reorder Quantity - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2061526238 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Inventory Planning Policy Recommendation</source>
+          <target state="translated">Aanbevolen beleid Inventory Planning</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum GSO Policy Recommendation - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2061526238 - EnumValue 3944631703 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fixed Reorder Qty.</source>
+          <target state="translated">Vast bestelaantal</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum GSO Policy Recommendation - EnumValue Fixed Reorder Qty. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2061526238 - EnumValue 1206275391 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Insufficient Data</source>
+          <target state="translated">Onvoldoende gegevens</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum GSO Policy Recommendation - EnumValue Insufficient Data - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2061526238 - EnumValue 140935925 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Lot-for-Lot</source>
+          <target state="translated">Lot-voor-lot</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum GSO Policy Recommendation - EnumValue Lot-for-Lot - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2061526238 - EnumValue 2173882422 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Maximum Qty.</source>
+          <target state="translated">Maximumaantal</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum GSO Policy Recommendation - EnumValue Maximum Qty. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2061526238 - EnumValue 146219450 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Order</source>
+          <target state="translated">Order</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum GSO Policy Recommendation - EnumValue Order - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3501665129 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Inventory Planning Result Code</source>
+          <target state="translated">Resultaatcode Inventory Planning</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum GSO Result Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3501665129 - EnumValue 3429287649 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cap Applied</source>
+          <target state="translated">Bovengrens toegepast</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum GSO Result Code - EnumValue Cap Applied - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3501665129 - EnumValue 2248886284 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Error</source>
+          <target state="translated">Fout</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum GSO Result Code - EnumValue Error - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3501665129 - EnumValue 963147798 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Excluded by Item Setting</source>
+          <target state="translated">Uitgesloten door artikelinstelling</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum GSO Result Code - EnumValue Excluded - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3501665129 - EnumValue 2073639854 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Insufficient Demand Data</source>
+          <target state="translated">Onvoldoende vraaggegevens</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum GSO Result Code - EnumValue Insufficient Demand Data - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3501665129 - EnumValue 4278434639 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Blocked</source>
+          <target state="translated">Artikel geblokkeerd</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum GSO Result Code - EnumValue Item Blocked - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3501665129 - EnumValue 799054929 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Make-to-Order Skipped</source>
+          <target state="translated">Op-order-produceren overgeslagen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum GSO Result Code - EnumValue Make-to-Order Skipped - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3501665129 - EnumValue 3883276324 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No Lead Time Data</source>
+          <target state="translated">Geen levertijdgegevens</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum GSO Result Code - EnumValue No Lead Time Data - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3501665129 - EnumValue 2200678191 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Not an Inventory Item</source>
+          <target state="translated">Geen voorraadartikel</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum GSO Result Code - EnumValue Not an Inventory Item - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3501665129 - EnumValue 2079045816 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>OK</source>
+          <target state="translated">OK</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum GSO Result Code - EnumValue OK - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3501665129 - EnumValue 2226277383 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Zero Demand</source>
+          <target state="translated">Geen vraag</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum GSO Result Code - EnumValue Zero Demand - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3501665129 - EnumValue 2207472249 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Zero Holding Rate</source>
+          <target state="translated">Voorraadkostenpercentage nul</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum GSO Result Code - EnumValue Zero Holding Rate - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3501665129 - EnumValue 3105158753 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Zero Ordering Cost</source>
+          <target state="translated">Bestelkosten nul</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum GSO Result Code - EnumValue Zero Ordering Cost - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3501665129 - EnumValue 3027107253 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Zero Result</source>
+          <target state="translated">Resultaat nul</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum GSO Result Code - EnumValue Zero Result - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3501665129 - EnumValue 1520781489 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Zero Unit Cost</source>
+          <target state="translated">Kostprijs nul</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum GSO Result Code - EnumValue Zero Unit Cost - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 2756813717 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Inventory Planning - Admin</source>
+          <target state="translated">Inventory Planning - Beheerder</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet GSO - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3211364689 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Inventory Planning - User</source>
+          <target state="translated">Inventory Planning - Gebruiker</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet GSO - User - Property Caption</note>
+        </trans-unit>
+      </group>
+    </body>
+  </file>
+</xliff>

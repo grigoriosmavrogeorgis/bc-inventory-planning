@@ -17,7 +17,8 @@
     "el-GR",
     "es-ES",
     "fr-FR",
-    "it-IT"
+    "it-IT",
+    "nl-NL"
   ],
   "logo": "logo/icon.png",
   "dependencies": [],

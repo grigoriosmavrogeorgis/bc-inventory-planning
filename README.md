@@ -232,4 +232,4 @@ localization, correct them from your environment's extension list.
 
 ## License
 
-MIT — same as the four standalone apps.
+Copyright (c) 2026 GMSOFT LIMITED. All rights reserved. The source is public to read, but it is not open source. See [LICENSE](LICENSE). The app itself is free to use under the [End-User Licence Agreement](https://gmsoftdynamics.com/eula/).

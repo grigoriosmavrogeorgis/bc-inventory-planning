@@ -15,7 +15,7 @@ date: "2026-12-14"
 | Platform | Microsoft Dynamics 365 Business Central online, version 29.0 (2026 release wave 2) or later |
 | Dependencies | None |
 | Languages | English (US, UK), German, French, Spanish, Italian, Greek |
-| Source code | MIT licence, https://github.com/grigoriosmavrogeorgis/bc-inventory-planning |
+| Licence | Free to use under the GMSOFT End-User Licence Agreement, https://gmsoftdynamics.com/eula/. Not open source. |
 
 Inventory Planning calculates the planning parameters that Business Central's planning engine needs: safety stock, reorder point, economic order quantity (EOQ), maximum inventory and a recommended reordering policy. It reads the demand that is already posted in the Item Ledger, writes the results to the standard fields on the Item Card, and records how every number was reached.
 

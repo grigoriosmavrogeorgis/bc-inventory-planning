@@ -235,7 +235,7 @@ For T-ALT with **Round Up Results** off: safety stock 8.75254, reorder point 78.
 |---|---|---|---|
 | I1 | Planner with only the User permission set runs Calculate All on T-ALT | Succeeds | |
 | I2 | A user with no Inventory Planning permission set opens the setup page | Access refused | |
-| I3 | Switch the web client to German, Greek, French, Spanish, Italian | Captions and tooltips on the setup, worksheet, log and Item Card actions are translated | |
+| I3 | Switch the web client to German, Greek, French, Spanish, Italian, Dutch | Captions and tooltips on the setup, worksheet, log and Item Card actions are translated | |
 
 ## B12. Exit criteria
 

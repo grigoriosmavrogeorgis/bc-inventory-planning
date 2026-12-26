@@ -23,7 +23,7 @@ For developers and partners. It describes the app as built from the `main` branc
 | Namespace | `GMSoft.InventoryPlanning` |
 | Affix | `GSO ` (mandatory affix in `AppSourceCop.json`) |
 | Features | `NoImplicitWith`, `TranslationFile` |
-| Locales | en-US (source), en-GB, de-DE, el-GR, es-ES, fr-FR, it-IT |
+| Locales | en-US (source), en-GB, de-DE, el-GR, es-ES, fr-FR, it-IT, nl-NL |
 | Dependencies | None |
 | Resource exposure | Debugging, source download and source in symbols all disallowed |
 | Internals visible to | Inventory Planning Tests (`372ec610-8920-4fd0-9532-82a542268c45`) |
